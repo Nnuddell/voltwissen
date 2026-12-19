@@ -1,0 +1,445 @@
+{
+  "packId": "03-bauelemente",
+  "title": "Bauelemente & Felder",
+  "description": "Widerstände & Farbcode, Kondensatoren, Spulen, Transformatoren und Halbleiter-Grundlagen.",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "bauelemente",
+      "title": "Bauelemente & Felder",
+      "shortTitle": "Bauelemente",
+      "description": "Farbcode, Sonderwiderstände, Kondensator, Spule, Trafo & Halbleiter.",
+      "icon": "cpu",
+      "color": "emerald",
+      "order": 3
+    }
+  ],
+  "articles": [
+    {
+      "id": "widerstaende-farbcode",
+      "categoryId": "bauelemente",
+      "title": "Widerstände, Farbcode & Sonderbauformen",
+      "subtitle": "4-Ring-Farbcode ablesen sowie NTC, PTC, LDR und VDR unterscheiden",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Farbcode", "Widerstand", "E12", "NTC", "PTC", "LDR", "VDR", "Heißleiter", "Kaltleiter", "Potenziometer"],
+      "keyTakeaway": "Beim 4-Ring-Widerstand geben Ring 1 & 2 die Ziffern an, Ring 3 den Multiplikator (Anzahl Nullen) und Ring 4 die Toleranz (Gold = ±5 %).",
+      "summary": "Kompakte Farbcode-Tabelle, E-Reihen sowie Aufbau und Einsatz von temperatur-, licht- und spannungsabhängigen Widerständen.",
+      "sections": [
+        {
+          "heading": "Widerstandsfarbcode (4-Ring-System)",
+          "paragraphs": [
+            "Bedrahtete Widerstände sind oft zu klein für lesbaren Text. Stattdessen zeigen Farbringe ihren Nennwert und die Toleranz an. Der Toleranzring (meist Gold oder Silber) steht etwas abgesetzt auf der rechten Seite."
+          ],
+          "table": {
+            "caption": "Farbcode-Tabelle nach IEC 60062",
+            "headers": ["Farbe", "Ziffer (Ring 1/2)", "Multiplikator (Ring 3)", "Toleranz (Ring 4)"],
+            "rows": [
+              ["Schwarz", "0", "× 1 Ω (10⁰)", "—"],
+              ["Braun", "1", "× 10 Ω (10¹)", "± 1 %"],
+              ["Rot", "2", "× 100 Ω (10²)", "± 2 %"],
+              ["Orange", "3", "× 1 kΩ (10³)", "—"],
+              ["Gelb", "4", "× 10 kΩ (10⁴)", "—"],
+              ["Grün", "5", "× 100 kΩ (10⁵)", "± 0,5 %"],
+              ["Blau", "6", "× 1 MΩ (10⁶)", "± 0,25 %"],
+              ["Violett", "7", "× 10 MΩ (10⁷)", "± 0,1 %"],
+              ["Grau", "8", "—", "± 0,05 %"],
+              ["Weiß", "9", "—", "—"],
+              ["Gold", "—", "× 0,1 Ω", "± 5 %"],
+              ["Silber", "—", "× 0,01 Ω", "± 10 %"]
+            ]
+          },
+          "callout": {
+            "variant": "tip",
+            "title": "Lesebeispiel",
+            "body": "Braun – Schwarz – Rot – Gold = 1 – 0 – ×100 Ω – ±5 % = 1 000 Ω (1 kΩ) ± 5 %. Bei 5-Ring-Widerständen (Präzision) stehen die ersten DREI Ringe für Ziffern."
+          }
+        },
+        {
+          "heading": "Sonderwiderstände (nichtlinear)",
+          "table": {
+            "caption": "Die vier wichtigsten Sonderwiderstände in der Ausbildung",
+            "headers": ["Typ", "Name", "Verhalten", "Typischer Einsatz"],
+            "rows": [
+              ["NTC", "Heißleiter", "Temperatur ↑ → Widerstand ↓", "Temperaturfühler, Einschaltstrombegrenzung"],
+              ["PTC", "Kaltleiter", "Temperatur ↑ → Widerstand ↑", "Motorschutz (Thermistor), Überstromschutz"],
+              ["LDR", "Fotowiderstand", "Licht ↑ → Widerstand ↓", "Dämmerungsschalter, Helligkeitssensor"],
+              ["VDR", "Varistor", "Spannung ↑ → Widerstand ↓", "Überspannungsschutz (SPD Typ 2/3)"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kondensator-e-feld",
+      "categoryId": "bauelemente",
+      "title": "Kondensator & elektrisches Feld",
+      "subtitle": "Kapazität, Zeitkonstante τ und Lade-/Entladekurve verstehen",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 7,
+      "tags": ["Kondensator", "Kapazität", "Farad", "RC", "Zeitkonstante", "tau", "Elko", "elektrisches Feld"],
+      "keyTakeaway": "Ein Kondensator sperrt Gleichstrom im eingeschwungenen Zustand, speichert Energie im elektrischen Feld und gilt nach 5 · τ (τ = R · C) als praktisch voll geladen.",
+      "summary": "Aufbau, Formelzeichen, Schaltung von Kondensatoren (umgekehrt zu Widerständen!), Zeitkonstante τ sowie Sicherheitsregeln beim Umgang mit Elektrolytkondensatoren.",
+      "sections": [
+        {
+          "heading": "Kapazität und Bauformen",
+          "paragraphs": [
+            "Ein Kondensator besteht aus zwei leitenden Flächen (Elektroden), die durch ein isolierendes Dielektrikum getrennt sind. Er speichert elektrische Ladung im elektrischen Feld. Die Kapazität C wird in Farad (F) angegeben – in der Praxis meist µF, nF oder pF."
+          ],
+          "formulas": [
+            {
+              "label": "Grundgleichung des Kondensators",
+              "latex": "C = \\frac{Q}{U} \\qquad E = \\frac{1}{2} \\cdot C \\cdot U^2"
+            },
+            {
+              "label": "Parallelschaltung (Kapazitäten addieren sich!)",
+              "latex": "C_{\\text{ges}} = C_1 + C_2 + \\dots"
+            },
+            {
+              "label": "Reihenschaltung (wie parallele Widerstände!)",
+              "latex": "\\frac{1}{C_{\\text{ges}}} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\dots"
+            }
+          ],
+          "callout": {
+            "variant": "exam",
+            "title": "Merkhilfe: genau umgekehrt wie Widerstände!",
+            "body": "Werden Kondensatoren parallel geschaltet, vergrößert sich die wirksame Plattenfläche → C_ges wird größer. In Reihe vergrößert sich der Plattenabstand → C_ges wird kleiner!"
+          }
+        },
+        {
+          "heading": "Lade- und Entladekurve (RC-Glied)",
+          "paragraphs": [
+            "Wird ein entladener Kondensator über einen Widerstand R an eine Gleichspannung U₀ geschaltet, steigt seine Spannung exponentiell an. Die Geschwindigkeit bestimmt die Zeitkonstante τ (Tau)."
+          ],
+          "diagramId": "rc-charge-curve",
+          "diagramCaption": "Ladekurve eines Kondensators: 63 % nach 1·τ, praktisch voll (99,3 %) nach 5·τ",
+          "formulas": [
+            {
+              "label": "Zeitkonstante Tau",
+              "latex": "\\tau = R \\cdot C \\quad [1\\,\\text{s} = 1\\,\\Omega \\cdot 1\\,\\text{F}]"
+            },
+            {
+              "label": "Faustwerte beim Laden",
+              "latex": "t = 1\\tau \\Rightarrow 63{,}2\\,\\% \\qquad t = 5\\tau \\Rightarrow 99{,}3\\,\\%\\;(\\text{voll})"
+            }
+          ],
+          "callout": {
+            "variant": "warning",
+            "title": "Gefahr bei Elkos & Frequenzumrichtern!",
+            "body": "Elektrolytkondensatoren (Elkos) sind gepolt – Verpolung kann zum Bersten führen. Große Zwischenkreiskondensatoren können auch nach dem Abschalten lebensgefährliche Spannungen halten: Wartezeit beachten und vor Arbeiten entladen & Spannungsfreiheit prüfen!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spule-magnetfeld-trafo",
+      "categoryId": "bauelemente",
+      "title": "Spule, Magnetfeld & Transformator",
+      "subtitle": "Induktivität, Selbstinduktion und das Übersetzungsverhältnis beim Trafo",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 6,
+      "tags": ["Spule", "Induktivität", "Henry", "Magnetfeld", "Lenz", "Transformator", "Trafo", "Übersetzung"],
+      "keyTakeaway": "Eine Spule wirkt Stromänderungen entgegen (Selbstinduktion). Ein Transformator funktioniert ausschließlich mit Wechselspannung!",
+      "summary": "Magnetisches Feld einer Spule, Induktivität L in Henry, Selbstinduktion nach Lenz sowie Berechnungen am idealen Transformator (Spannung, Windungszahl, Strom).",
+      "sections": [
+        {
+          "heading": "Spule und Induktivität L",
+          "paragraphs": [
+            "Fließt Strom durch einen Leiter, entsteht ein Magnetfeld. Wickelt man den Leiter zu einer Spule, bündelt sich das Feld. Ein Eisenkern verstärkt die magnetische Wirkung erheblich. Die Induktivität L wird in Henry (H) gemessen."
+          ],
+          "bullets": [
+            "Bei reinem Gleichstrom (eingeschwungen) wirkt eine Spule nur noch mit ihrem kleinen ohmschen Drahtwiderstand R_Cu.",
+            "Lenzsche Regel: Bei Stromänderungen (z. B. Abschalten einer Schützspule) entsteht eine hohe Selbstinduktionsspannung, die der Änderung entgegenwirkt.",
+            "Freilaufdioden (bei DC) oder RC-Löschglieder (bei AC) schützen Schaltkontakte und Halbleiter vor diesen Spannungsspitzen."
+          ]
+        },
+        {
+          "heading": "Der Transformator (Trafo)",
+          "paragraphs": [
+            "Ein Transformator besteht aus mindestens zwei Spulen (Primär- und Sekundärwicklung) auf einem gemeinsamen Eisenkern. Da eine Induktionsspannung nur bei sich änderndem Magnetfeld entsteht, arbeitet der Trafo ausschließlich mit Wechselspannung."
+          ],
+          "formulas": [
+            {
+              "label": "Übersetzungsverhältnis (idealer Trafo)",
+              "latex": "\\ddot{u} = \\frac{U_1}{U_2} = \\frac{N_1}{N_2} = \\frac{I_2}{I_1}",
+              "note": "Achtung: Die Ströme verhalten sich umgekehrt proportional zu den Spannungen (Leistungserhaltung P₁ ≈ P₂)!"
+            },
+            {
+              "label": "Beispiel: Kleinspannung",
+              "latex": "U_2 = U_1 \\cdot \\frac{N_2}{N_1}"
+            }
+          ],
+          "callout": {
+            "variant": "exam",
+            "title": "Wichtige Trafo-Regel",
+            "body": "Wird die Spannung heruntertransformiert (z. B. von 230 V auf 23 V, Faktor 10), steigt der mögliche Sekundärstrom im gleichen Verhältnis (Faktor 10). Ein Sicherheitstrafo nach EN 61558 sorgt zudem für sichere galvanische Trennung."
+          }
+        }
+      ]
+    },
+    {
+      "id": "halbleiter-grundlagen",
+      "categoryId": "bauelemente",
+      "title": "Halbleiter: Diode, LED, Gleichrichter & Transistor",
+      "subtitle": "Vom p-n-Übergang bis zur Vorwiderstandsberechnung bei LEDs",
+      "difficulty": "basis",
+      "readTimeMinutes": 7,
+      "tags": ["Halbleiter", "Diode", "LED", "Vorwiderstand", "Gleichrichter", "B2U", "Transistor", "MOSFET", "Anode", "Kathode"],
+      "keyTakeaway": "Eine Diode lässt Strom nur in Durchlassrichtung (Anode → Kathode) passieren. LEDs benötigen zwingend einen Vorwiderstand oder eine Konstantstromquelle!",
+      "summary": "Funktionsweise von Si-Diode, LED-Vorwiderstandsberechnung, Brückengleichrichter (B2U) sowie Transistor und MOSFET als elektronische Schalter.",
+      "sections": [
+        {
+          "heading": "Diode und Durchlassspannung",
+          "paragraphs": [
+            "Halbleiter wie Silizium (Si) leiten Strom erst nach gezieltem Dotieren (p- und n-Schicht). Am p-n-Übergang wirkt die Diode wie ein elektrisches Rückschlagventil:"
+          ],
+          "bullets": [
+            "Durchlassrichtung: Plus an Anode (A), Minus an Kathode (K, Ringmarkierung am Gehäuse). Ab ca. 0,7 V (Silizium) bzw. 0,3 V (Schottky/Germanium) wird sie leitend.",
+            "Sperrrichtung: Plus an Kathode, Minus an Anode. Es fließt praktisch kein Strom (solange die Sperrspannung nicht überschritten wird)."
+          ]
+        },
+        {
+          "heading": "LED mit Vorwiderstand",
+          "paragraphs": [
+            "Leuchtdioden (LEDs) haben je nach Farbe eine feste Flussspannung U_LED (rot ≈ 1,8–2,0 V; grün/gelb ≈ 2,1 V; blau/weiß ≈ 3,0–3,3 V). Direkt an einer Spannungsquelle angeschlossen würden sie sofort durch einen zu hohen Strom zerstört."
+          ],
+          "diagramId": "led-resistor",
+          "diagramCaption": "Reihenschaltung aus Vorwiderstand R_V und LED (Anode an +, Kathode an −)",
+          "formulas": [
+            {
+              "label": "Vorwiderstand berechnen",
+              "latex": "R_{\\text{V}} = \\frac{U_{\\text{ges}} - U_{\\text{LED}}}{I_{\\text{LED}}}"
+            }
+          ],
+          "callout": {
+            "variant": "tip",
+            "title": "Nächstgrößeren E-Wert wählen!",
+            "body": "Berechnest du z. B. 510 Ω und hast nur 470 Ω oder 560 Ω da, wähle für sicheren LED-Schutz immer den nächstgrößeren Normwert (560 Ω), damit der zulässige Strom nicht überschritten wird."
+          }
+        },
+        {
+          "heading": "Brückengleichrichter & Transistor",
+          "bullets": [
+            "Brückengleichrichter (B2U): Nutzt 4 Dioden, um beide Halbwellen einer Wechselspannung in pulsierende Gleichspannung umzuwandeln. Ein Ladekondensator glättet diese Spannung danach.",
+            "Transistor (NPN / PNP) als Schalter: Ein kleiner Basisstrom I_B steuert einen großen Kollektor-Emitter-Strom I_C. In der modernen Leistungselektronik übernehmen meist MOSFETs diese Aufgabe fast verlustfrei."
+          ]
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-be-01",
+      "categoryId": "bauelemente",
+      "articleId": "widerstaende-farbcode",
+      "difficulty": "basis",
+      "question": "Welchen Nennwert hat ein 4-Ring-Widerstand mit der Farbfolge Gelb – Violett – Rot – Gold?",
+      "options": ["470 Ω ± 5 %", "4,7 kΩ ± 5 %", "47 kΩ ± 5 %", "4,7 kΩ ± 1 %"],
+      "correctIndex": 1,
+      "explanation": "Gelb = 4, Violett = 7, Rot = ×100 Ω, Gold = ±5 %. Also 47 × 100 Ω = 4 700 Ω = 4,7 kΩ ± 5 %."
+    },
+    {
+      "id": "q-be-02",
+      "categoryId": "bauelemente",
+      "articleId": "widerstaende-farbcode",
+      "difficulty": "basis",
+      "question": "Wie verhält sich ein NTC-Widerstand (Heißleiter) bei steigender Temperatur?",
+      "options": [
+        "Sein Widerstand steigt stark an.",
+        "Sein Widerstand sinkt.",
+        "Er bleibt exakt konstant.",
+        "Er erzeugt eine Wechselspannung."
+      ],
+      "correctIndex": 1,
+      "explanation": "NTC steht für Negative Temperature Coefficient: Wird er wärmer, leitet er besser (R sinkt)."
+    },
+    {
+      "id": "q-be-03",
+      "categoryId": "bauelemente",
+      "articleId": "widerstaende-farbcode",
+      "difficulty": "fortgeschritten",
+      "question": "Welcher Sonderwiderstand wird klassisch als Überspannungsschutz (z. B. in Überspannungsschutzgeräten) eingesetzt?",
+      "options": ["NTC", "LDR", "VDR (Varistor)", "Potenziometer"],
+      "correctIndex": 2,
+      "explanation": "Ein VDR (Voltage Dependent Resistor) wird bei unzulässig hoher Spannung blitzschnell niederohmig und leitet die Überspannung ab."
+    },
+    {
+      "id": "q-be-04",
+      "categoryId": "bauelemente",
+      "articleId": "kondensator-e-feld",
+      "difficulty": "basis",
+      "question": "Zwei Kondensatoren mit je 100 µF werden parallel geschaltet. Wie groß ist die Gesamtkapazität?",
+      "options": ["50 µF", "100 µF", "200 µF", "10 000 µF"],
+      "correctIndex": 2,
+      "explanation": "Bei der Parallelschaltung von Kondensatoren addieren sich die Kapazitäten: C_ges = 100 µF + 100 µF = 200 µF."
+    },
+    {
+      "id": "q-be-05",
+      "categoryId": "bauelemente",
+      "articleId": "kondensator-e-feld",
+      "difficulty": "fortgeschritten",
+      "question": "Nach welcher Zeitspanne gilt ein Kondensator im RC-Kreis als praktisch vollständig geladen (99,3 %)?",
+      "options": ["Nach 1 · τ", "Nach 2 · τ", "Nach 3 · τ", "Nach 5 · τ"],
+      "correctIndex": 3,
+      "explanation": "Nach 1·τ sind ca. 63 % erreicht, nach 5·τ (τ = R · C) ca. 99,3 % – in der Praxis gilt der Kondensator dann als voll geladen."
+    },
+    {
+      "id": "q-be-06",
+      "categoryId": "bauelemente",
+      "articleId": "kondensator-e-feld",
+      "difficulty": "basis",
+      "question": "Worauf muss bei Elektrolytkondensatoren (Elkos) beim Einbau besonders geachtet werden?",
+      "options": [
+        "Sie dürfen nur senkrecht liegen",
+        "Auf die richtige Polarität (+ / −) und Spannungsfestigkeit",
+        "Sie benötigen immer einen Kühlkörper",
+        "Sie arbeiten nur bei Wechselspannung"
+      ],
+      "correctIndex": 1,
+      "explanation": "Standard-Elkos sind gepolt. Falsche Polung oder Überspannung zerstört die Isolationsschicht und kann zum Platzen führen."
+    },
+    {
+      "id": "q-be-07",
+      "categoryId": "bauelemente",
+      "articleId": "spule-magnetfeld-trafo",
+      "difficulty": "basis",
+      "question": "Warum funktioniert ein Transformator nicht mit reiner Gleichspannung?",
+      "options": [
+        "Gleichstrom fließt nicht durch Kupferdraht",
+        "Nur ein sich zeitlich änderndes Magnetfeld induziert eine Spannung in der Sekundärspule",
+        "Gleichstrom macht den Eisenkern zu schwer",
+        "Die Sekundärspannung wäre sonst unendlich klein"
+      ],
+      "correctIndex": 1,
+      "explanation": "Induktion setzt eine Magnetfeldänderung voraus. Eine konstante Gleichspannung erzeugt ein statisches Feld und führt nur zu hoher Erwärmung der Primärwicklung."
+    },
+    {
+      "id": "q-be-08",
+      "categoryId": "bauelemente",
+      "articleId": "spule-magnetfeld-trafo",
+      "difficulty": "fortgeschritten",
+      "question": "Ein Trafo (230 V → 23 V) liefert sekundär 5 A. Wie groß ist idealerweise der Primärstrom I₁?",
+      "options": ["50 A", "5 A", "0,5 A", "0,05 A"],
+      "correctIndex": 2,
+      "explanation": "P₁ = P₂ ⇒ I₁ = I₂ · (U₂ / U₁) = 5 A · (23 / 230) = 0,5 A."
+    },
+    {
+      "id": "q-be-09",
+      "categoryId": "bauelemente",
+      "articleId": "spule-magnetfeld-trafo",
+      "difficulty": "pruefung",
+      "question": "Wozu dient eine Freilaufdiode parallel zu einer Gleichstrom-Relaisspule?",
+      "options": [
+        "Zur Helligkeitsregelung des Relais",
+        "Zum Abbau der hohen Selbstinduktionsspannung beim Abschalten",
+        "Zur Verdoppelung der Anzugsspannung",
+        "Zur Verpolungssicherung der Sicherung"
+      ],
+      "correctIndex": 1,
+      "explanation": "Beim Abschalten induziert das zusammenbrechende Magnetfeld eine hohe Gegenspannung. Die Freilaufdiode schließt diesen Strom sicher über die Spule kurz und schützt den Transistor/Kontakt."
+    },
+    {
+      "id": "q-be-10",
+      "categoryId": "bauelemente",
+      "articleId": "halbleiter-grundlagen",
+      "difficulty": "basis",
+      "question": "Ab welcher ungefähren Durchlassspannung wird eine normale Silizium-Diode leitend?",
+      "options": ["ca. 0,1 V", "ca. 0,7 V", "ca. 3,0 V", "ca. 12 V"],
+      "correctIndex": 1,
+      "explanation": "Silizium-Dioden benötigen in Durchlassrichtung typisch ca. 0,7 V (Schottky-Dioden ca. 0,3 V)."
+    },
+    {
+      "id": "q-be-11",
+      "categoryId": "bauelemente",
+      "articleId": "halbleiter-grundlagen",
+      "difficulty": "basis",
+      "question": "Wie viele Dioden enthält ein klassischer Brückengleichrichter (B2U)?",
+      "options": ["1 Diode", "2 Dioden", "4 Dioden", "6 Dioden"],
+      "correctIndex": 2,
+      "explanation": "Die Einphasen-Brückenschaltung B2U besteht aus 4 Dioden und richtet beide Halbwellen gleich."
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-led-vorwiderstand",
+      "categoryId": "bauelemente",
+      "articleId": "halbleiter-grundlagen",
+      "difficulty": "basis",
+      "title": "LED-Vorwiderstand berechnen",
+      "prompt": "Eine LED mit U_LED = {{U_led}} V und Nennstrom I_LED = {{I_mA}} mA soll an einer Gleichspannung von U_ges = {{U_ges}} V betrieben werden. Berechne den benötigten Vorwiderstand R_V in Ω.",
+      "hintLatex": "R_{\\text{V}} = \\frac{U_{\\text{ges}} - U_{\\text{LED}}}{I_{\\text{LED}}}",
+      "unit": "Ω",
+      "variables": {
+        "U_ges": { "pick": [5, 9, 12, 15, 24] },
+        "U_led": { "pick": [1.8, 2.0, 2.1, 3.0, 3.2] },
+        "I_mA": { "pick": [10, 15, 20, 25] }
+      },
+      "derived": {
+        "U_r": "U_ges - U_led",
+        "I_A": "I_mA / 1000"
+      },
+      "constraints": ["U_r > 1"],
+      "answerExpression": "U_r / I_A",
+      "answerDecimals": 0,
+      "steps": [
+        { "label": "Spannung am Vorwiderstand", "latex": "U_{\\text{V}} = {{U_ges}} - {{U_led}} = {{U_r:1}}\\,\\text{V}" },
+        { "label": "Strom in Ampere", "text": "I = {{I_mA}} mA = {{I_A:3}} A" },
+        { "label": "Einsetzen", "latex": "R_{\\text{V}} = \\frac{{{U_r:1}}\\,\\text{V}}{{{I_A:3}}\\,\\text{A}} = {{answer:0}}\\,\\Omega" }
+      ]
+    },
+    {
+      "id": "calc-rc-tau",
+      "categoryId": "bauelemente",
+      "articleId": "kondensator-e-feld",
+      "difficulty": "fortgeschritten",
+      "title": "Zeitkonstante τ eines RC-Glieds",
+      "prompt": "Ein Kondensator mit C = {{C_uF}} µF wird über einen Widerstand R = {{R_k}} kΩ geladen. Berechne die Zeitkonstante τ in Millisekunden (ms).",
+      "hintLatex": "\\tau = R \\cdot C \\qquad (\\text{k}\\Omega \\cdot \\mu\\text{F} = \\text{ms})",
+      "unit": "ms",
+      "variables": {
+        "R_k": { "pick": [1, 2.2, 4.7, 5, 10, 15, 22] },
+        "C_uF": { "pick": [10, 22, 47, 100, 220, 470] }
+      },
+      "derived": {
+        "R": "R_k * 1000",
+        "C": "C_uF * 0.000001",
+        "tau_s": "R * C",
+        "voll_ms": "tau_s * 5000"
+      },
+      "answerExpression": "tau_s * 1000",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Umrechnen in Basiseinheiten", "text": "R = {{R:0}} Ω, C = {{C_uF}} × 10⁻⁶ F" },
+        { "label": "Formel", "latex": "\\tau = R \\cdot C" },
+        { "label": "Einsetzen", "latex": "\\tau = {{R_k}}\\,\\text{k}\\Omega \\cdot {{C_uF}}\\,\\mu\\text{F} = {{answer:1}}\\,\\text{ms}" },
+        { "label": "Hinweis (Vollladezeit)", "text": "Nach 5 · τ = {{voll_ms:1}} ms ist der Kondensator praktisch voll geladen." }
+      ]
+    },
+    {
+      "id": "calc-trafo-u2",
+      "categoryId": "bauelemente",
+      "articleId": "spule-magnetfeld-trafo",
+      "difficulty": "basis",
+      "title": "Sekundärspannung eines Transformators",
+      "prompt": "Ein idealer Transformator mit N₁ = {{N1}} Primärwindungen und N₂ = {{N2}} Sekundärwindungen liegt an U₁ = {{U1}} V. Berechne die Leerlauf-Sekundärspannung U₂ in Volt.",
+      "hintLatex": "U_2 = U_1 \\cdot \\frac{N_2}{N_1}",
+      "unit": "V",
+      "variables": {
+        "U1": { "pick": [230, 400] },
+        "N1": { "pick": [800, 1000, 1200, 1600, 2000] },
+        "N2": { "pick": [50, 80, 100, 120, 160, 200, 240] }
+      },
+      "derived": {
+        "ue": "N1 / N2"
+      },
+      "answerExpression": "U1 * (N2 / N1)",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Übersetzungsverhältnis", "latex": "\\ddot{u} = \\frac{N_1}{N_2} = \\frac{{{N1}}}{{{N2}}} = {{ue:2}}" },
+        { "label": "Formel", "latex": "U_2 = U_1 \\cdot \\frac{N_2}{N_1}" },
+        { "label": "Einsetzen", "latex": "U_2 = {{U1}} \\cdot \\frac{{{N2}}}{{{N1}}} = {{answer:2}}\\,\\text{V}" }
+      ]
+    }
+  ]
+}

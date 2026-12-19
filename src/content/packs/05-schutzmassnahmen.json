@@ -1,0 +1,387 @@
+{
+  "packId": "05-schutzmassnahmen",
+  "title": "Schutzmaßnahmen & Sicherheit",
+  "description": "Die 5 Sicherheitsregeln, Netzformen & Aderfarben, Schutzklassen, IP-Schutzarten, LS/RCD und Erstprüfung nach DIN VDE 0100-600.",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "schutzmassnahmen",
+      "title": "Schutzmaßnahmen & Sicherheit",
+      "shortTitle": "Sicherheit / VDE",
+      "description": "5 Sicherheitsregeln, Netzformen, LS/RCD, IP-Schutzarten & VDE 0100-600.",
+      "icon": "shield-check",
+      "color": "rose",
+      "order": 5
+    }
+  ],
+  "articles": [
+    {
+      "id": "fuenf-sicherheitsregeln",
+      "categoryId": "schutzmassnahmen",
+      "title": "Die 5 Sicherheitsregeln (DIN VDE 0105-100)",
+      "subtitle": "Lebensrettende Reihenfolge vor dem Arbeiten an elektrischen Anlagen",
+      "difficulty": "basis",
+      "readTimeMinutes": 5,
+      "tags": ["Sicherheitsregeln", "Freischalten", "Spannungsfreiheit", "Erden", "Kurzschließen", "VDE 0105"],
+      "keyTakeaway": "Die 5 Sicherheitsregeln müssen in EXAKTER Reihenfolge vor Beginn der Arbeit angewendet und am Ende rückwärts wieder aufgehoben werden!",
+      "summary": "Alle 5 Sicherheitsregeln nach DIN VDE 0105-100 mit konkreter Umsetzung in der Niederspannungspraxis und häufigen Prüfungsfallen.",
+      "sections": [
+        {
+          "heading": "Reihenfolge sicher auswendig lernen",
+          "diagramId": "five-safety-rules",
+          "diagramCaption": "Die 5 Sicherheitsregeln in verbindlicher Reihenfolge",
+          "table": {
+            "caption": "Umsetzung in der Praxis (Niederspannung ≤ 1 kV)",
+            "headers": ["Nr.", "Sicherheitsregel", "Praktische Umsetzung"],
+            "rows": [
+              ["1", "Freischalten", "Allpolig abschalten (LS-Schalter, Trenner, Sicherung herausnehmen)"],
+              ["2", "Gegen Wiedereinschalten sichern", "Schloss / Sperre anbringen und Warnschild „Nicht schalten – Es wird gearbeitet!“"],
+              ["3", "Spannungsfreiheit feststellen", "Mit geeignetem zweipoligem Spannungsprüfer (Duspol) alle Leiter gegen einander & PE prüfen!"],
+              ["4", "Erden und kurzschließen", "In Anlagen > 1 kV immer Pflicht; in Niederspannung bei Rückspannungsgefahr (z. B. Notstrom/PV)"],
+              ["5", "Benachbarte, unter Spannung stehende Teile abdecken oder abschranken", "Isoliermatten, Abdecktücher, Schutzplatten anbringen"]
+            ]
+          },
+          "callout": {
+            "variant": "warning",
+            "title": "Niemals mit Phasenprüfer („Lügenstift“)!",
+            "body": "Zum Feststellen der Spannungsfreiheit ist ein zweipoliger Spannungsprüfer (z. B. Duspol nach DIN EN 61243-3) Pflicht – kein einpoliger Phasenprüfer und kein Multimeter auf falscher Einstellung. Prüfe den Prüfer kurz vorher und nachher an einer bekannten Spannungsquelle!"
+          }
+        },
+        {
+          "heading": "Wiederinbetriebnahme (umgekehrte Reihenfolge)",
+          "paragraphs": [
+            "Nach Abschluss der Arbeiten, Werkzeugkontrolle und Warnung aller Personen werden die Regeln rückwärts (5 → 4 → 3 → 2 → 1) aufgehoben."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netzformen-aderfarben",
+      "categoryId": "schutzmassnahmen",
+      "title": "Netzformen & genormte Aderfarben",
+      "subtitle": "TN-C, TN-S, TN-C-S, TT und IT sicher unterscheiden",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 7,
+      "tags": ["Netzform", "TN-C", "TN-S", "TN-C-S", "TT", "IT", "PEN", "Aderfarben", "PE", "Neutralleiter", "10 mm2"],
+      "keyTakeaway": "Erster Buchstabe = Transformator-Sternpunkt (T = geerdet, I = isoliert). Zweiter Buchstabe = Körper der Anlage (T = lokal geerdet, N = mit Sternpunkt verbunden).",
+      "summary": "Bedeutung aller Buchstabenkombinationen in Niederspannungsnetzen, das in Deutschland übliche TN-C-S-System, PEN-Auftrennung (min. 10 mm² Cu) und Aderkennzeichnung.",
+      "sections": [
+        {
+          "heading": "Bedeutung der Kennbuchstaben (DIN VDE 0100-100)",
+          "table": {
+            "caption": "Codebuchstaben der Netzsysteme",
+            "headers": ["Position", "Buchstabe", "Bedeutung"],
+            "rows": [
+              ["1. Stelle (Quelle)", "T", "Sternpunkt direkt geerdet (Terre)"],
+              ["1. Stelle (Quelle)", "I", "Sternpunkt isoliert oder hochohmig geerdet (Isolé)"],
+              ["2. Stelle (Anlage)", "T", "Körper direkt mit eigenem Erder verbunden"],
+              ["2. Stelle (Anlage)", "N", "Körper über Schutzleiter mit dem Sternpunkt verbunden"],
+              ["3./4. Stelle (nur TN)", "C / S", "C = kombiniert (PEN), S = getrennt (PE und N separat)"]
+            ]
+          },
+          "diagramId": "tn-cs-network",
+          "diagramCaption": "TN-C-S-Netz: Vom Netzbetreiber als 4-Leiter (PEN), ab Hausanschluss getrennt als PE und N"
+        },
+        {
+          "heading": "Wichtige Regeln für PEN und RCD",
+          "bullets": [
+            "Mindestquerschnitt für einen PEN-Leiter (fest verlegt): 10 mm² Cu oder 16 mm² Al!",
+            "Einmal aufgetrennt (in PE und N), dürfen PE und N hinter der Trennstelle NIEMALS wieder zusammengeführt werden.",
+            "Ein RCD (FI-Schalter) funktioniert NICHT im reinen TN-C-Netz (der PEN darf nicht geschaltet/getrennt werden).",
+            "Im IT-Netz (z. B. OP-Säle) führt der erste Körperschluss noch nicht zur Abschaltung – eine Isolationsüberwachung meldet ihn."
+          ]
+        },
+        {
+          "heading": "Genormte Aderfarben (DIN VDE 0293-308)",
+          "table": {
+            "caption": "Farben im 5-adrigen Kabel (z. B. NYM-J 5×1,5)",
+            "headers": ["Leiter", "Funktion", "Farbe"],
+            "rows": [
+              ["L1 / L2 / L3", "Außenleiter (Phase)", "Braun / Schwarz / Grau"],
+              ["N", "Neutralleiter", "Blau (hellblau)"],
+              ["PE / PEN", "Schutzleiter / PEN", "Grün-Gelb (ausschließlich dafür!)"]
+            ]
+          },
+          "callout": {
+            "variant": "warning",
+            "title": "Grün-Gelb ist tabu für andere Zwecke!",
+            "body": "Eine grün-gelbe Ader darf niemals als geschalteter Draht, Korrespondierende oder Phase verwendet oder mit Klebeband umgefärbt werden."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schutzklassen-ls-rcd",
+      "categoryId": "schutzmassnahmen",
+      "title": "Schutzklassen, IP-Schutzarten, LS & RCD",
+      "subtitle": "Personen-, Leitungs- und Geräteschutz nach DIN VDE 0100",
+      "difficulty": "basis",
+      "readTimeMinutes": 7,
+      "tags": ["Schutzklasse", "IP", "IP44", "IP65", "LS-Schalter", "B16", "C16", "RCD", "FI-Schalter", "30 mA"],
+      "keyTakeaway": "LS-Schalter schützen die LEITUNG (Überlast & Kurzschluss). RCD (FI-Schalter ≤ 30 mA) schützen den MENSCHEN vor tödlichen Fehlerströmen!",
+      "summary": "Schutzklassen I–III, IP-Kennziffern für Fremdkörper- und Wasserschutz, Auslösecharakteristik von LS-Schaltern (B/C) sowie RCD-Typen (A/AC/B/F).",
+      "sections": [
+        {
+          "heading": "Schutzklassen elektrischer Betriebsmittel",
+          "table": {
+            "caption": "Schutzklassen I bis III",
+            "headers": ["Klasse", "Prinzip", "Schutzleiter PE?", "Typisches Beispiel"],
+            "rows": [
+              ["SK I", "Schutzerdung aller leitfähigen Gehäuseteile", "Ja (Pflicht!)", "Waschmaschine, Herd, Metallleuchte"],
+              ["SK II", "Schutzisolierung (doppelt / verstärkt, Symbol: Doppelquadrat)", "Nein (darf nicht!)", "Handbohrmaschine, Föhn, TV-Stecker"],
+              ["SK III", "Schutzkleinspannung (SELV/PELV ≤ 50 V AC / 120 V DC)", "Nein (SELV)", "Bad-Spiegelbeleuchtung 12 V, Spielzeug"]
+            ]
+          }
+        },
+        {
+          "heading": "IP-Schutzarten (z. B. IP44, IP65)",
+          "bullets": [
+            "1. Kennziffer (Berührungs- & Fremdkörperschutz): 0 = kein Schutz · 2 = Finger (>12,5 mm) · 4 = kleine Körper (>1 mm) · 5 = staubgeschützt · 6 = staubdicht.",
+            "2. Kennziffer (Wasserschutz): 0 = kein Schutz · 4 = Spritzwasser (z. B. Feuchtraum IP44) · 5 = Strahlwasser (IP65) · 7 = zeitweiliges Untertauchen (IP67)."
+          ]
+        },
+        {
+          "heading": "LS-Schalter (Leitungsschutzschalter)",
+          "paragraphs": [
+            "Ein LS-Schalter enthält zwei Auslöser: einen Bimetall-Auslöser (thermisch, verzögert gegen Überlast) und einen Magnetauslöser (sofort gegen Kurzschluss)."
+          ],
+          "table": {
+            "caption": "Häufigste Auslösecharakteristiken",
+            "headers": ["Typ", "Magnetische Schnellauslösung", "Typischer Einsatz"],
+            "rows": [
+              ["B", "3 × I_N bis 5 × I_N (z. B. B16: 48–80 A)", "Steckdosen, Licht, Wohnungsbau"],
+              ["C", "5 × I_N bis 10 × I_N (z. B. C16: 80–160 A)", "Motoren, Trafos, höhere Einschaltströme"]
+            ]
+          }
+        },
+        {
+          "heading": "RCD (Fehlerstromschutzschalter / FI)",
+          "bullets": [
+            "Vergleicht die Summe der hin- und zurückfließenden Ströme über einen Summenstromwandler. Fließt ein Fehlerstrom (z. B. über einen Menschen) zur Erde ab, löst er ab I_ΔN aus.",
+            "Personenschutz: I_ΔN ≤ 30 mA (Steckdosen bis 32 A im Laienbereich, Feuchträume, Außenbereich).",
+            "Brandschutz: I_ΔN ≤ 300 mA.",
+            "Typ A (Standard in Deutschland): erkennt sinusförmige Wechsel- und pulsierende Gleichfehlerströme. Typ F/B: zusätzlich für Frequenzumrichter, Wärmepumpen & Wallboxen mit glatten DC-Fehlerströmen."
+          ],
+          "callout": {
+            "variant": "exam",
+            "title": "RCD schützt NICHT vor Überlast/Kurzschluss!",
+            "body": "Ein reiner FI/RCD hat keinen Überstromauslöser – er muss immer mit einer passenden Vorsicherung oder einem LS-Schalter kombiniert werden (außer es ist ein kombinierter FI/LS = RCBO)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "erstpruefung-vde-0100-600",
+      "categoryId": "schutzmassnahmen",
+      "title": "Erstprüfung nach DIN VDE 0100-600",
+      "subtitle": "Besichtigen, Erproben, Messen – Ablauf und Grenzwerte für die Prüfung",
+      "difficulty": "pruefung",
+      "readTimeMinutes": 7,
+      "tags": ["Erstprüfung", "VDE 0100-600", "Besichtigen", "Erproben", "Messen", "Riso", "Isolationswiderstand", "Z_S", "Schleifenimpedanz", "R_PE"],
+      "keyTakeaway": "Merke dir die Reihenfolge BEM: 1. Besichtigen → 2. Erproben → 3. Messen (und abschließend dokumentieren!).",
+      "summary": "Der vollständige Prüfablauf bei Inbetriebnahme elektrischer Anlagen samt aller wichtigen Messgrenzwerte für Isolationswiderstand, Schutzleiter, Schleifenimpedanz und RCD.",
+      "sections": [
+        {
+          "heading": "Ablauf der Erstprüfung",
+          "bullets": [
+            "1. Besichtigen (spannungsfrei!): Richtige Auswahl der Betriebsmittel, Leitungsführung, Kennzeichnung, Klemmstellen, Berührungsschutz.",
+            "2. Messen & Erproben (sinnvolle Reihenfolge – zuerst spannungsfrei, dann unter Spannung!): Niederohmigkeit PE, Isolationswiderstand R_iso, Polarität, Drehfeld, Schleifenimpedanz Z_S, RCD-Auslösung, Funktionsprüfung.",
+            "3. Protokollieren: Alle Messwerte im Prüfprotokoll mit Gerätetyp, Datum und Unterschrift festhalten."
+          ]
+        },
+        {
+          "heading": "Wichtige Grenzwerte für die Gesellenprüfung",
+          "table": {
+            "caption": "Mindest- und Höchstwerte (Niederspannung 230/400 V)",
+            "headers": ["Prüfung", "Prüfspannung / Bedingung", "Grenzwert"],
+            "rows": [
+              ["Isolationswiderstand R_iso (230/400 V)", "500 V DC (Verbraucher abklemmen!)", "≥ 1,0 MΩ"],
+              ["Isolationswiderstand SELV / PELV", "250 V DC", "≥ 0,5 MΩ"],
+              ["Schutzleiter-Niederohmigkeit R_PE", "≥ 200 mA DC", "Durchgängig, typ. < 1 Ω"],
+              ["RCD-Auslösezeit (1 × I_ΔN)", "Wechsel-/Pulsstrom", "≤ 300 ms"],
+              ["RCD-Auslösezeit (5 × I_ΔN)", "z. B. 150 mA bei 30-mA-RCD", "≤ 40 ms"],
+              ["RCD-Auslösestrom (Typ A)", "Rampe bis Auslösung", "0,5 · I_ΔN < I_aus ≤ 1,0 · I_ΔN (15–30 mA)"],
+              ["Spannungsfall / Drehfeld", "Rechtsdrehfeld (L1→L2→L3)", "Rechtsdrehfeld an CEE-Dosen"]
+            ]
+          },
+          "callout": {
+            "variant": "exam",
+            "title": "Schleifenimpedanz & Abschaltbedingung",
+            "body": "Bei einem B16-LS muss im Fehlerfall sicher mindestens 5 × 16 A = 80 A Kurzschlussstrom fließen. Wegen Netz- und Erwärmungstoleranzen rechnet man mit Faktor 1,5 (bzw. Z_S ≤ 2/3 · U_0 / I_a): Praktisch gilt bei B16 etwa Z_S ≤ 1,92 Ω (theoretisch 230 / 80 = 2,875 Ω)."
+          }
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-sm-01",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "fuenf-sicherheitsregeln",
+      "difficulty": "basis",
+      "question": "Wie lautet die 3. Sicherheitsregel nach DIN VDE 0105-100?",
+      "options": [
+        "Freischalten",
+        "Gegen Wiedereinschalten sichern",
+        "Spannungsfreiheit feststellen",
+        "Erden und kurzschließen"
+      ],
+      "correctIndex": 2,
+      "explanation": "Reihenfolge: 1. Freischalten, 2. Gegen Wiedereinschalten sichern, 3. Spannungsfreiheit feststellen, 4. Erden und kurzschließen, 5. Benachbarte unter Spannung stehende Teile abdecken."
+    },
+    {
+      "id": "q-sm-02",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "fuenf-sicherheitsregeln",
+      "difficulty": "basis",
+      "question": "Welches Mess-/Prüfgerät ist zum normgerechten Feststellen der Spannungsfreiheit vorgeschrieben?",
+      "options": [
+        "Einpoliger Phasenprüfer („Schraubendreher mit Glimmlampe“)",
+        "Zweipoliger Spannungsprüfer (z. B. Duspol nach EN 61243-3)",
+        "Isolationsmessgerät",
+        "Berührungsloser Spannungsstift"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nur ein zweipoliger Spannungsprüfer bietet ausreichende Sicherheit und erkennt auch kapazitiv eingekoppelte Spannungen sowie fehlende Neutralleiter."
+    },
+    {
+      "id": "q-sm-03",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "netzformen-aderfarben",
+      "difficulty": "fortgeschritten",
+      "question": "Welchen Mindestquerschnitt muss ein fest verlegter PEN-Leiter aus Kupfer haben?",
+      "options": ["1,5 mm² Cu", "2,5 mm² Cu", "6 mm² Cu", "10 mm² Cu"],
+      "correctIndex": 3,
+      "explanation": "Aus mechanischen und Sicherheitsgründen (PEN-Bruch-Gefahr) beträgt der Mindestquerschnitt 10 mm² Cu (oder 16 mm² Al)."
+    },
+    {
+      "id": "q-sm-04",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "netzformen-aderfarben",
+      "difficulty": "basis",
+      "question": "Welche Farbe hat ausschließlich der Schutzleiter (PE) bzw. PEN-Leiter?",
+      "options": ["Blau", "Braun", "Grün-Gelb", "Grau"],
+      "correctIndex": 2,
+      "explanation": "Grün-Gelb ist weltweit ausschließlich für PE bzw. PEN reserviert und darf für keinen anderen Leiterzweck verwendet werden."
+    },
+    {
+      "id": "q-sm-05",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "netzformen-aderfarben",
+      "difficulty": "pruefung",
+      "question": "Was bedeutet der erste Buchstabe „T“ in der Netzbezeichnung TN-C-S?",
+      "options": [
+        "Transformator-Sternpunkt direkt geerdet",
+        "Trennbar von Hand",
+        "Temperaturüberwacht",
+        "Teilisoliertes Gehäuse"
+      ],
+      "correctIndex": 0,
+      "explanation": "T (franz. Terre = Erde) an 1. Stelle heißt: Der Sternpunkt der Stromquelle (Trafo) ist direkt geerdet."
+    },
+    {
+      "id": "q-sm-06",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "netzformen-aderfarben",
+      "difficulty": "pruefung",
+      "question": "In welcher Netzform darf ein herkömmlicher RCD (FI-Schalter) NICHT betrieben werden?",
+      "options": ["TN-S-Netz", "TN-C-S-Netz (im S-Teil)", "Reines TN-C-Netz", "TT-Netz"],
+      "correctIndex": 2,
+      "explanation": "Im TN-C-Netz wird der Schutzleiter zusammen mit dem Neutralleiter als PEN geführt. Ein RCD dürfte den Schutzleiter niemals schalten und würde den Fehlerstrom nicht erfassen."
+    },
+    {
+      "id": "q-sm-07",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "schutzklassen-ls-rcd",
+      "difficulty": "basis",
+      "question": "Was bedeutet das Doppelquadrat-Symbol auf dem Typenschild einer Handbohrmaschine?",
+      "options": [
+        "Schutzklasse I – Schutzleiter anschließen",
+        "Schutzklasse II – schutzisoliert (kein PE-Anschluss)",
+        "Schutzklasse III – Schutzkleinspannung",
+        "Wasserdicht nach IP68"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Symbol eines Quadrats im Quadrat steht für Schutzklasse II (doppelte oder verstärkte Isolierung); ein Schutzleiter darf hier nicht angeschlossen werden."
+    },
+    {
+      "id": "q-sm-08",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "schutzklassen-ls-rcd",
+      "difficulty": "basis",
+      "question": "Wovor schützt eine Schutzart IP44?",
+      "options": [
+        "Staubdicht und dauerhaftes Untertauchen",
+        "Fremdkörper > 1 mm und allseitiges Spritzwasser",
+        "Nur Berührung mit dem Handrücken, kein Wasserschutz",
+        "Explosionsschutz in Gasumgebung"
+      ],
+      "correctIndex": 1,
+      "explanation": "1. Ziffer 4 = feste Fremdkörper ≥ 1,0 mm (und Draht); 2. Ziffer 4 = allseitiges Spritzwasser (Standard für Feuchträume)."
+    },
+    {
+      "id": "q-sm-09",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "schutzklassen-ls-rcd",
+      "difficulty": "fortgeschritten",
+      "question": "In welchem Strombereich löst der magnetische Kurzschlussauslöser eines LS-Schalters B16 unverzögert aus?",
+      "options": ["16 A bis 24 A", "48 A bis 80 A (3–5 × I_N)", "80 A bis 160 A (5–10 × I_N)", "Ab 30 mA"],
+      "correctIndex": 1,
+      "explanation": "Charakteristik B löst magnetisch zwischen 3 × I_N und 5 × I_N aus: bei 16 A also zwischen 48 A und 80 A."
+    },
+    {
+      "id": "q-sm-10",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "schutzklassen-ls-rcd",
+      "difficulty": "basis",
+      "question": "Welcher Bemessungsdifferenzstrom I_ΔN ist für den Personenschutz (z. B. Steckdosenstromkreise) vorgeschrieben?",
+      "options": ["≤ 300 mA", "≤ 100 mA", "≤ 30 mA", "≤ 16 A"],
+      "correctIndex": 2,
+      "explanation": "Für den zusätzlichen Schutz (Personenschutz) darf I_ΔN höchstens 30 mA betragen. 300 mA dient dem Brandschutz."
+    },
+    {
+      "id": "q-sm-11",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "erstpruefung-vde-0100-600",
+      "difficulty": "pruefung",
+      "question": "Welcher Mindestwert gilt für den Isolationswiderstand R_iso eines 230/400-V-Stromkreises bei 500 V DC Prüfspannung?",
+      "options": ["≥ 0,1 MΩ", "≥ 0,5 MΩ", "≥ 1,0 MΩ", "≥ 10,0 MΩ"],
+      "correctIndex": 2,
+      "explanation": "Nach DIN VDE 0100-600 muss R_iso bei 230/400 V (500 V DC Prüfspannung) mindestens 1,0 MΩ betragen (SELV/PELV: ≥ 0,5 MΩ bei 250 V DC)."
+    },
+    {
+      "id": "q-sm-12",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "erstpruefung-vde-0100-600",
+      "difficulty": "pruefung",
+      "question": "Welche maximale Auslösezeit darf ein Standard-RCD (30 mA) bei Prüfung mit 5 × I_ΔN (150 mA) höchstens benötigen?",
+      "options": ["≤ 40 ms", "≤ 150 ms", "≤ 300 ms", "≤ 400 ms"],
+      "correctIndex": 0,
+      "explanation": "Bei 1 × I_ΔN gilt ≤ 300 ms, bei 5 × I_ΔN (150 mA) muss der RCD innerhalb von ≤ 40 ms abschalten!"
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-schleifenimpedanz-ik",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "erstpruefung-vde-0100-600",
+      "difficulty": "pruefung",
+      "title": "Kurzschlussstrom aus Schleifenimpedanz Z_S",
+      "prompt": "Bei der Erstprüfung einer 230-V-Steckdose misst du eine Schleifenimpedanz von Z_S = {{Z_S:2}} Ω (U_0 = 230 V). Berechne den daraus folgenden einpoligen Kurzschlussstrom I_K in Ampere.",
+      "hintLatex": "I_{\\text{K}} = \\frac{U_0}{Z_{\\text{S}}}",
+      "unit": "A",
+      "variables": {
+        "U0": { "pick": [230] },
+        "Z_S": { "pick": [0.46, 0.58, 0.72, 0.92, 1.15, 1.28, 1.53, 1.84, 2.3] }
+      },
+      "answerExpression": "U0 / Z_S",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Formel (Ohmsches Gesetz)", "latex": "I_{\\text{K}} = \\frac{U_0}{Z_{\\text{S}}}" },
+        { "label": "Einsetzen", "latex": "I_{\\text{K}} = \\frac{230\\,\\text{V}}{{{Z_S:2}}\\,\\Omega} = {{answer:1}}\\,\\text{A}" },
+        { "label": "Bewertung (Beispiel B16)", "text": "Ein B16-LS benötigt mindestens 80 A (mit Faktor 1,5 Sicherheit: ≥ 120 A)." }
+      ]
+    }
+  ]
+}

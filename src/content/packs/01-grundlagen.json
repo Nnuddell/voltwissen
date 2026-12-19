@@ -1,0 +1,482 @@
+{
+  "packId": "01-grundlagen",
+  "title": "Grundlagen der Elektrotechnik",
+  "description": "Strom, Spannung, Widerstand, Ohmsches Gesetz, Leistung, Arbeit und Wirkungsgrad.",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "grundlagen",
+      "title": "Grundlagen der Elektrotechnik",
+      "shortTitle": "Grundlagen",
+      "description": "Basisgrößen, Einheiten, Ohmsches Gesetz, Leistung & Wirkungsgrad.",
+      "icon": "zap",
+      "color": "amber",
+      "order": 1
+    }
+  ],
+  "articles": [
+    {
+      "id": "strom-spannung-widerstand",
+      "categoryId": "grundlagen",
+      "title": "Strom, Spannung, Widerstand & Leitwert",
+      "subtitle": "Die vier Grundgrößen und Einheitenvorsätze sicher beherrschen",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Stromstärke", "Spannung", "Widerstand", "Leitwert", "Einheiten", "Vorsätze", "Ampere", "Volt", "Ohm"],
+      "keyTakeaway": "Spannung (U) treibt den Strom (I) an – der Widerstand (R) bremst ihn. Ohne geschlossenen Stromkreis fließt kein Strom.",
+      "summary": "Überblick über elektrische Grundgrößen, ihre Formelzeichen, Maßeinheiten, den Leitwert G sowie alle wichtigen Zehnerpotenzen (p bis G) für Ausbildung und Prüfung.",
+      "sections": [
+        {
+          "heading": "Die vier wichtigsten Grundgrößen",
+          "paragraphs": [
+            "In der Elektrotechnik hilft der Vergleich mit einem Wasserkreislauf: Die Pumpe erzeugt den Druck (Spannung), das Wasser fließt durch die Leitung (Stromstärke) und eine Engstelle bremst den Durchfluss (Widerstand).",
+            "Jede physikalische Größe hat ein genormtes Formelzeichen (kursiv geschrieben) und eine SI-Einheit."
+          ],
+          "table": {
+            "caption": "Elektrische Grundgrößen im Überblick",
+            "headers": ["Größe", "Zeichen", "Einheit", "Einheitenzeichen", "Kurzbedeutung"],
+            "rows": [
+              ["Spannung", "U", "Volt", "V", "Ursache / Potentialdifferenz"],
+              ["Stromstärke", "I", "Ampere", "A", "Ladung pro Zeit (I = Q / t)"],
+              ["Widerstand", "R", "Ohm", "Ω", "Hemmung des Stromflusses"],
+              ["Leitwert", "G", "Siemens", "S", "Kehrwert des Widerstands (G = 1 / R)"]
+            ]
+          },
+          "formulas": [
+            {
+              "label": "Elektrischer Strom (Ladung pro Zeit)",
+              "latex": "I = \\frac{Q}{t} \\quad [1\\,\\text{A} = 1\\,\\text{C/s}]",
+              "note": "Q ist die elektrische Ladung in Coulomb (C), t die Zeit in Sekunden (s)."
+            },
+            {
+              "label": "Elektrischer Leitwert",
+              "latex": "G = \\frac{1}{R} \\quad \\Leftrightarrow \\quad R = \\frac{1}{G}",
+              "note": "Ein kleiner Widerstand entspricht einem hohen Leitwert (guter Leiter)."
+            }
+          ]
+        },
+        {
+          "heading": "Technische vs. physikalische Stromrichtung",
+          "paragraphs": [
+            "In metallischen Leitern bewegen sich negativ geladene Elektronen. Deshalb unterscheidet man zwei Betrachtungsweisen:"
+          ],
+          "bullets": [
+            "Technische Stromrichtung: Vom Pluspol (+) über den Verbraucher zum Minuspol (−). Sie gilt in allen Schaltplänen und bei der Hand-Regel-Anwendung.",
+            "Physikalische Stromrichtung (Elektronenfluss): Vom Minuspol (−) zum Pluspol (+)."
+          ],
+          "callout": {
+            "variant": "exam",
+            "title": "Prüfungs-Tipp",
+            "body": "Pfeile für Strom I in Schaltplänen werden immer in der technischen Stromrichtung (+ nach −) gezeichnet. Spannungspfeile U zeigen vom höheren zum niedrigeren Potential (von + nach −)."
+          }
+        },
+        {
+          "heading": "Einheitenvorsätze (Zehnerpotenzen)",
+          "paragraphs": [
+            "Fast jeder Rechenfehler in der Gesellenprüfung entsteht durch vergessene Umrechnung von mA in A oder kΩ in Ω. Rechne vor dem Einsetzen in Formeln konsequent in die Basiseinheiten V, A, Ω und W um."
+          ],
+          "table": {
+            "caption": "Wichtige Vorsätze für die Elektrotechnik",
+            "headers": ["Vorsatz", "Zeichen", "Zehnerpotenz", "Faktor", "Typisches Beispiel"],
+            "rows": [
+              ["Giga", "G", "10⁹", "1 000 000 000", "2,4 GHz (WLAN)"],
+              ["Mega", "M", "10⁶", "1 000 000", "1,0 MΩ (Isolationswiderstand)"],
+              ["Kilo", "k", "10³", "1 000", "2,3 kW / 10 kΩ"],
+              ["Milli", "m", "10⁻³", "0,001", "30 mA (RCD) / 20 ms"],
+              ["Mikro", "µ", "10⁻⁶", "0,000 001", "100 µF (Elko)"],
+              ["Nano", "n", "10⁻⁹", "0,000 000 001", "100 nF (Abblockkondensator)"],
+              ["Piko", "p", "10⁻¹²", "0,000 000 000 001", "22 pF (Quarz-Lastkondensator)"]
+            ]
+          },
+          "callout": {
+            "variant": "tip",
+            "title": "Schnelle Umrechnung",
+            "body": "mA → A: durch 1 000 teilen (30 mA = 0,03 A). kΩ → Ω: mal 1 000 (4,7 kΩ = 4 700 Ω). µF → F: mal 10⁻⁶ (47 µF = 0,000 047 F)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ohmsches-gesetz",
+      "categoryId": "grundlagen",
+      "title": "Ohmsches Gesetz & URI-Dreieck",
+      "subtitle": "Zusammenhang von Spannung, Widerstand und Stromstärke sicher umstellen",
+      "difficulty": "basis",
+      "readTimeMinutes": 5,
+      "tags": ["Ohm", "URI", "Dreieck", "Kennlinie", "U=R*I", "Umstellen", "Widerstand"],
+      "keyTakeaway": "Das Ohmsche Gesetz lautet U = R · I: Bei konstantem Widerstand ist der Strom direkt proportional zur Spannung.",
+      "summary": "Das Fundament jeder elektrotechnischen Berechnung: Alle drei Umstellungen im URI-Dreieck, lineare vs. nichtlineare Kennlinien und typische Fehlerquellen.",
+      "sections": [
+        {
+          "heading": "Das URI-Dreieck",
+          "paragraphs": [
+            "Halte im Dreieck einfach die gesuchte Größe zu: Was nebeneinander steht, wird multipliziert; was übereinander steht, wird dividiert."
+          ],
+          "diagramId": "uri-triangle",
+          "diagramCaption": "URI-Dreieck: U = R · I, I = U / R und R = U / I",
+          "formulas": [
+            {
+              "label": "Spannung berechnen",
+              "latex": "U = R \\cdot I"
+            },
+            {
+              "label": "Stromstärke berechnen",
+              "latex": "I = \\frac{U}{R}"
+            },
+            {
+              "label": "Widerstand berechnen",
+              "latex": "R = \\frac{U}{I}"
+            }
+          ]
+        },
+        {
+          "heading": "Lineare und nichtlineare Widerstände",
+          "paragraphs": [
+            "Streng genommen gilt das Ohmsche Gesetz (R = konstant) nur für lineare Widerstände bei gleichbleibender Temperatur, z. B. Metallschicht- oder Kohleschichtwiderstände.",
+            "Viele reale Bauelemente haben eine gekrümmte U-I-Kennlinie:"
+          ],
+          "bullets": [
+            "Glühlampe (Wolfram-Kaltleiter): Der Widerstand steigt stark mit der Erwärmung – der Einschaltstrom ist bis zu 10× größer als der Nennstrom.",
+            "NTC (Heißleiter): Der Widerstand sinkt bei steigender Temperatur.",
+            "Diode / LED: Nichtlineare Kennlinie, leitet erst ab der Durchlassspannung (z. B. ca. 0,7 V bei Silizium)."
+          ],
+          "callout": {
+            "variant": "warning",
+            "title": "Typischer Rechenfehler",
+            "body": "Wer 12 V / 20 mA einfach als 12 / 20 = 0,6 Ω rechnet, liegt um Faktor 1 000 daneben! Richtig: 12 V / 0,02 A = 600 Ω."
+          }
+        },
+        {
+          "heading": "Beispiel aus der Praxis",
+          "paragraphs": [
+            "Ein Heizwiderstand von R = 46 Ω wird an 230 V angeschlossen. Wie groß ist der Strom?"
+          ],
+          "formulas": [
+            {
+              "label": "Rechnung",
+              "latex": "I = \\frac{U}{R} = \\frac{230\\,\\text{V}}{46\\,\\Omega} = 5\\,\\text{A}"
+            }
+          ],
+          "callout": {
+            "variant": "info",
+            "title": "Daumenregel für 230 V",
+            "body": "Je kleiner der Widerstand, desto größer der Strom. Bei einem Kurzschluss (R → 0 Ω) steigt I sprunghaft auf sehr hohe Werte, bis Sicherung oder LS-Schalter auslösen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "leistung-arbeit-wirkungsgrad",
+      "categoryId": "grundlagen",
+      "title": "Elektrische Leistung, Arbeit & Wirkungsgrad",
+      "subtitle": "Vom PUI-Gesetz über Stromkosten in kWh bis zur Verlustleistung",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Leistung", "Watt", "Arbeit", "kWh", "Stromkosten", "Wirkungsgrad", "Verlustleistung", "PUI", "eta"],
+      "keyTakeaway": "Leistung ist Energie pro Zeit (P = U · I). Arbeit ist Leistung mal Zeit (W = P · t). Der Wirkungsgrad η ist immer kleiner als 1 (100 %).",
+      "summary": "Alle Leistungsformeln im Gleichstromkreis, Berechnung von elektrischer Arbeit in Joule und kWh, Stromkosten sowie Wirkungsgrad und Verlustleistung von Geräten.",
+      "sections": [
+        {
+          "heading": "Elektrische Leistung P",
+          "paragraphs": [
+            "Die elektrische Leistung gibt an, wie viel elektrische Energie pro Sekunde in eine andere Energieform (Wärme, Licht, Bewegung) umgewandelt wird. Die Einheit ist Watt (W)."
+          ],
+          "formulas": [
+            {
+              "label": "Grundformel (PUI)",
+              "latex": "P = U \\cdot I \\quad [1\\,\\text{W} = 1\\,\\text{V} \\cdot 1\\,\\text{A}]"
+            },
+            {
+              "label": "Mit dem Ohmschen Gesetz kombiniert",
+              "latex": "P = I^2 \\cdot R = \\frac{U^2}{R}",
+              "note": "Sehr praktisch, wenn entweder U oder I nicht gegeben ist."
+            }
+          ],
+          "callout": {
+            "variant": "exam",
+            "title": "Leitungsverluste steigen quadratisch!",
+            "body": "Weil P_V = I² · R gilt, vervierfacht doppelter Strom die Wärmeverlustleistung in einer Leitung. Deshalb werden lange Übertragungsleitungen mit Hochspannung (und kleinem Strom) betrieben."
+          }
+        },
+        {
+          "heading": "Elektrische Arbeit W und Stromkosten",
+          "paragraphs": [
+            "Die elektrische Arbeit (Energie) entspricht dem Produkt aus Leistung und Betriebsdauer. Der Stromzähler zu Hause misst in Kilowattstunden (kWh)."
+          ],
+          "formulas": [
+            {
+              "label": "Elektrische Arbeit",
+              "latex": "W = P \\cdot t \\quad [1\\,\\text{J} = 1\\,\\text{Ws}]"
+            },
+            {
+              "label": "Umrechnung Joule ↔ kWh",
+              "latex": "1\\,\\text{kWh} = 1000\\,\\text{W} \\cdot 3600\\,\\text{s} = 3{,}6\\,\\text{MJ}"
+            },
+            {
+              "label": "Stromkosten berechnen",
+              "latex": "K = W_{\\text{kWh}} \\cdot \\text{Strompreis pro kWh}"
+            }
+          ]
+        },
+        {
+          "heading": "Wirkungsgrad η und Verlustleistung",
+          "paragraphs": [
+            "Kein reales Gerät wandelt 100 % der aufgenommenen (zugeführten) Leistung P₁ in nutzbare (abgegebene) Leistung P₂ / P_ab um. Der Rest geht als Verlustleistung P_V (meist Wärme) verloren."
+          ],
+          "formulas": [
+            {
+              "label": "Wirkungsgrad (als Dezimalzahl oder in %)",
+              "latex": "\\eta = \\frac{P_{\\text{ab}}}{P_{\\text{zu}}} = \\frac{P_2}{P_1} \\qquad (\\eta_{\\%} = \\eta \\cdot 100\\,\\%)"
+            },
+            {
+              "label": "Leistungsbilanz",
+              "latex": "P_{\\text{zu}} = P_{\\text{ab}} + P_{\\text{V}}"
+            },
+            {
+              "label": "Gesamtwirkungsgrad in Reihe geschalteter Wandler",
+              "latex": "\\eta_{\\text{ges}} = \\eta_1 \\cdot \\eta_2 \\cdot \\eta_3",
+              "note": "Hier müssen die einzelnen Wirkungsgrade als Dezimalzahlen (z. B. 0,90 · 0,85) multipliziert werden!"
+            }
+          ],
+          "callout": {
+            "variant": "tip",
+            "title": "Typenschild-Falle beim Motor",
+            "body": "Auf dem Typenschild eines Elektromotors steht immer die mechanisch abgegebene Nennleistung P_ab (z. B. 3 kW). Die elektrisch aufgenommene Leistung P_zu = P_ab / η ist also größer!"
+          }
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-gr-01",
+      "categoryId": "grundlagen",
+      "articleId": "strom-spannung-widerstand",
+      "difficulty": "basis",
+      "question": "Welche Einheit gehört zum elektrischen Leitwert G?",
+      "options": ["Ohm (Ω)", "Siemens (S)", "Coulomb (C)", "Watt (W)"],
+      "correctIndex": 1,
+      "explanation": "Der elektrische Leitwert G = 1 / R wird in Siemens (S) angegeben."
+    },
+    {
+      "id": "q-gr-02",
+      "categoryId": "grundlagen",
+      "articleId": "strom-spannung-widerstand",
+      "difficulty": "basis",
+      "question": "Welcher Angabe entsprechen 450 mA in der Basiseinheit Ampere?",
+      "options": ["0,045 A", "0,45 A", "4,5 A", "45 A"],
+      "correctIndex": 1,
+      "explanation": "Der Vorsatz Milli (m) steht für 10⁻³ (geteilt durch 1 000): 450 mA / 1 000 = 0,45 A."
+    },
+    {
+      "id": "q-gr-03",
+      "categoryId": "grundlagen",
+      "articleId": "strom-spannung-widerstand",
+      "difficulty": "basis",
+      "question": "In welcher Richtung wird die technische Stromrichtung in Schaltplänen eingezeichnet?",
+      "options": [
+        "Vom Minuspol (−) zum Pluspol (+)",
+        "Vom Pluspol (+) über den Verbraucher zum Minuspol (−)",
+        "Immer von links nach rechts",
+        "Abhängig vom verwendeten Metall"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die technische Stromrichtung verläuft per Definition vom Pluspol (+) über den Verbraucher zum Minuspol (−), entgegengesetzt zur Elektronenbewegung."
+    },
+    {
+      "id": "q-gr-04",
+      "categoryId": "grundlagen",
+      "articleId": "ohmsches-gesetz",
+      "difficulty": "basis",
+      "question": "An einem Widerstand von 200 Ω liegt eine Spannung von 12 V an. Wie groß ist der Strom I?",
+      "latex": "I = \\frac{U}{R}",
+      "options": ["6 mA", "60 mA", "16,7 mA", "0,6 A"],
+      "correctIndex": 1,
+      "explanation": "I = 12 V / 200 Ω = 0,06 A. Multipliziert mit 1 000 ergibt das 60 mA."
+    },
+    {
+      "id": "q-gr-05",
+      "categoryId": "grundlagen",
+      "articleId": "ohmsches-gesetz",
+      "difficulty": "basis",
+      "question": "Was passiert mit dem Strom durch einen linearen Widerstand, wenn die Spannung verdoppelt wird?",
+      "options": [
+        "Er halbiert sich",
+        "Er bleibt gleich",
+        "Er verdoppelt sich",
+        "Er vervierfacht sich"
+      ],
+      "correctIndex": 2,
+      "explanation": "Laut Ohmschem Gesetz I = U / R ist der Strom bei konstantem R direkt proportional zur Spannung U."
+    },
+    {
+      "id": "q-gr-06",
+      "categoryId": "grundlagen",
+      "articleId": "leistung-arbeit-wirkungsgrad",
+      "difficulty": "basis",
+      "question": "Ein Heizlüfter zieht an 230 V einen Strom von 8 A. Welche Leistung nimmt er auf?",
+      "options": ["28,75 W", "920 W", "1 840 W", "3 680 W"],
+      "correctIndex": 2,
+      "explanation": "P = U · I = 230 V · 8 A = 1 840 W (1,84 kW)."
+    },
+    {
+      "id": "q-gr-07",
+      "categoryId": "grundlagen",
+      "articleId": "leistung-arbeit-wirkungsgrad",
+      "difficulty": "fortgeschritten",
+      "question": "Wie verändert sich die Verlustleistung in einer Leitung, wenn sich der fließende Strom verdoppelt?",
+      "latex": "P_{\\text{V}} = I^2 \\cdot R_{\\text{L}}",
+      "options": [
+        "Sie bleibt gleich",
+        "Sie verdoppelt sich",
+        "Sie verdreifacht sich",
+        "Sie vervierfacht sich"
+      ],
+      "correctIndex": 3,
+      "explanation": "Da der Strom quadratisch in P_V = I² · R eingeht, bewirkt 2× Strom die 2² = 4-fache Verlustleistung."
+    },
+    {
+      "id": "q-gr-08",
+      "categoryId": "grundlagen",
+      "articleId": "leistung-arbeit-wirkungsgrad",
+      "difficulty": "fortgeschritten",
+      "question": "Wie viel elektrische Arbeit in Joule (Ws) entspricht genau 1 kWh?",
+      "options": ["1 000 J", "3 600 J", "360 000 J", "3 600 000 J"],
+      "correctIndex": 3,
+      "explanation": "1 kWh = 1 000 W · 3 600 s = 3 600 000 Ws = 3 600 000 J = 3,6 MJ."
+    },
+    {
+      "id": "q-gr-09",
+      "categoryId": "grundlagen",
+      "articleId": "leistung-arbeit-wirkungsgrad",
+      "difficulty": "pruefung",
+      "question": "Auf dem Typenschild eines Motors stehen P = 4 kW und η = 80 %. Welche Aussage stimmt?",
+      "options": [
+        "Der Motor nimmt elektrisch 3,2 kW auf.",
+        "Der Motor nimmt elektrisch 5,0 kW auf und gibt 4,0 kW mechanisch ab.",
+        "Die Verlustleistung beträgt 0,8 kW.",
+        "Der Motor kann nur an Gleichspannung betrieben werden."
+      ],
+      "correctIndex": 1,
+      "explanation": "Auf dem Typenschild steht stets die abgegebene Leistung P_ab. Daher gilt P_zu = P_ab / η = 4 kW / 0,80 = 5,0 kW. Die Verlustleistung ist 5 − 4 = 1,0 kW."
+    },
+    {
+      "id": "q-gr-10",
+      "categoryId": "grundlagen",
+      "articleId": "leistung-arbeit-wirkungsgrad",
+      "difficulty": "pruefung",
+      "question": "Ein Motor (η₁ = 0,90) treibt ein Getriebe (η₂ = 0,80) an. Wie groß ist der Gesamtwirkungsgrad?",
+      "options": ["72 %", "85 %", "70 %", "170 %"],
+      "correctIndex": 0,
+      "explanation": "Bei in Reihe geschalteten Energiewandlern werden die Wirkungsgrade multipliziert: η_ges = 0,90 · 0,80 = 0,72 = 72 %."
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-ohm-r",
+      "categoryId": "grundlagen",
+      "articleId": "ohmsches-gesetz",
+      "difficulty": "basis",
+      "title": "Widerstand aus Spannung und Strom (mA)",
+      "prompt": "An einem Widerstand liegt eine Gleichspannung von U = {{U}} V an. Es fließt ein Strom von I = {{I_mA}} mA. Berechne den Widerstand R in Ω.",
+      "hintLatex": "R = \\frac{U}{I} \\qquad (\\text{I zuerst von mA in A umrechnen!})",
+      "unit": "Ω",
+      "variables": {
+        "U": { "pick": [5, 9, 12, 15, 24, 30, 48] },
+        "I_mA": { "pick": [10, 15, 20, 25, 40, 50, 80, 100, 120, 200, 250] }
+      },
+      "derived": {
+        "I_A": "I_mA / 1000"
+      },
+      "answerExpression": "U / I_A",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Gegeben", "text": "U = {{U}} V, I = {{I_mA}} mA = {{I_A:3}} A" },
+        { "label": "Formel", "latex": "R = \\frac{U}{I}" },
+        { "label": "Einsetzen", "latex": "R = \\frac{{{U}}\\,\\text{V}}{{{I_A:3}}\\,\\text{A}}" },
+        { "label": "Ergebnis", "text": "R = {{answer:1}} Ω" }
+      ]
+    },
+    {
+      "id": "calc-ohm-i",
+      "categoryId": "grundlagen",
+      "articleId": "ohmsches-gesetz",
+      "difficulty": "basis",
+      "title": "Stromstärke in mA berechnen",
+      "prompt": "Ein Widerstand von R = {{R_k}} kΩ wird an eine Spannung von U = {{U}} V angeschlossen. Wie groß ist der Strom I in mA?",
+      "hintLatex": "I = \\frac{U}{R} \\qquad (1\\,\\text{k}\\Omega = 1000\\,\\Omega,\\; I_{\\text{mA}} = I_{\\text{A}} \\cdot 1000)",
+      "unit": "mA",
+      "variables": {
+        "U": { "pick": [5, 9, 12, 18, 24, 36] },
+        "R_k": { "pick": [0.5, 1, 1.2, 1.5, 2.2, 3.3, 4.7, 6.8, 10] }
+      },
+      "derived": {
+        "R": "R_k * 1000",
+        "I_A": "U / R"
+      },
+      "answerExpression": "I_A * 1000",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Gegeben", "text": "U = {{U}} V, R = {{R_k}} kΩ = {{R:0}} Ω" },
+        { "label": "Formel", "latex": "I = \\frac{U}{R}" },
+        { "label": "Einsetzen", "latex": "I = \\frac{{{U}}\\,\\text{V}}{{{R:0}}\\,\\Omega} = {{I_A:5}}\\,\\text{A}" },
+        { "label": "In mA umrechnen", "text": "I = {{answer:2}} mA" }
+      ]
+    },
+    {
+      "id": "calc-leistung-kosten",
+      "categoryId": "grundlagen",
+      "articleId": "leistung-arbeit-wirkungsgrad",
+      "difficulty": "fortgeschritten",
+      "title": "Stromkosten einer Anlage berechnen",
+      "prompt": "Ein elektrischer Heizkörper mit einer Leistung von P = {{P}} W läuft täglich t = {{t}} Stunden lang an d = {{d}} Tagen. Der Strompreis beträgt {{preis:2}} €/kWh. Berechne die Stromkosten in €.",
+      "hintLatex": "W = \\frac{P}{1000} \\cdot t_{\\text{ges}} \\qquad K = W \\cdot \\text{Preis}",
+      "unit": "€",
+      "variables": {
+        "P": { "pick": [800, 1200, 1500, 2000, 2400, 3000] },
+        "t": { "pick": [2, 3, 4, 5, 6, 8] },
+        "d": { "pick": [5, 10, 14, 20, 30] },
+        "preis": { "pick": [0.3, 0.32, 0.35, 0.38, 0.4] }
+      },
+      "derived": {
+        "P_kW": "P / 1000",
+        "t_ges": "t * d",
+        "W_kWh": "P_kW * t_ges"
+      },
+      "answerExpression": "W_kWh * preis",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Gesamtlaufzeit", "text": "t_ges = {{t}} h × {{d}} = {{t_ges}} h" },
+        { "label": "Leistung in kW", "text": "P = {{P}} W = {{P_kW:2}} kW" },
+        { "label": "Arbeit", "latex": "W = {{P_kW:2}}\\,\\text{kW} \\cdot {{t_ges}}\\,\\text{h} = {{W_kWh:2}}\\,\\text{kWh}" },
+        { "label": "Kosten", "text": "K = {{W_kWh:2}} kWh × {{preis:2}} €/kWh = {{answer:2}} €" }
+      ]
+    },
+    {
+      "id": "calc-wirkungsgrad",
+      "categoryId": "grundlagen",
+      "articleId": "leistung-arbeit-wirkungsgrad",
+      "difficulty": "fortgeschritten",
+      "title": "Wirkungsgrad eines Motors berechnen",
+      "prompt": "Ein Elektromotor nimmt eine elektrische Leistung von P_zu = {{P_zu}} W auf und hat eine Verlustleistung von P_V = {{P_V}} W. Berechne den Wirkungsgrad η in Prozent (%).",
+      "hintLatex": "\\eta = \\frac{P_{\\text{zu}} - P_{\\text{V}}}{P_{\\text{zu}}} \\cdot 100\\,\\%",
+      "unit": "%",
+      "variables": {
+        "P_zu": { "pick": [1000, 1250, 1500, 2000, 2500, 3000, 4000, 5000] },
+        "P_V": { "pick": [150, 200, 250, 300, 400, 450, 500, 600, 750] }
+      },
+      "derived": {
+        "P_ab": "P_zu - P_V"
+      },
+      "constraints": ["P_V < P_zu * 0.45", "P_ab > 0"],
+      "answerExpression": "(P_ab / P_zu) * 100",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Abgegebene Leistung", "latex": "P_{\\text{ab}} = P_{\\text{zu}} - P_{\\text{V}} = {{P_zu}} - {{P_V}} = {{P_ab}}\\,\\text{W}" },
+        { "label": "Formel", "latex": "\\eta = \\frac{P_{\\text{ab}}}{P_{\\text{zu}}} \\cdot 100\\,\\%" },
+        { "label": "Einsetzen", "latex": "\\eta = \\frac{{{P_ab}}}{{{P_zu}}} \\cdot 100\\,\\% = {{answer:1}}\\,\\text{\\%}" }
+      ]
+    }
+  ]
+}

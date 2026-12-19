@@ -1,0 +1,331 @@
+{
+  "packId": "06-messtechnik",
+  "title": "Messtechnik & Praxis",
+  "description": "Richtig messen mit Multimeter & Duspol, Leitungsdimensionierung & Spannungsfall sowie Schaltzeichen & Grundschaltungen.",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "messtechnik",
+      "title": "Messtechnik & Praxis",
+      "shortTitle": "Messtechnik",
+      "description": "Multimeter, Duspol, Spannungsfall, Querschnitt & Grundschaltungen.",
+      "icon": "gauge",
+      "color": "cyan",
+      "order": 6
+    }
+  ],
+  "articles": [
+    {
+      "id": "richtig-messen",
+      "categoryId": "messtechnik",
+      "title": "Richtig messen: Multimeter & Duspol",
+      "subtitle": "Messgeräte sicher anschließen – Kurzschlüsse und Schäden vermeiden",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Messen", "Multimeter", "Duspol", "Strommessung", "Spannungsmessung", "Widerstandsmessung", "CAT III", "CAT IV"],
+      "keyTakeaway": "Spannung wird PARALLEL (hochohmig) gemessen, Strom IN REIHE (niederohmig) und Widerstand / Durchgang IMMER spannungsfrei!",
+      "summary": "Anschlussprinzip von Volt- und Amperemeter, wichtige Sicherheiten bei Messkategorien CAT II–IV sowie Einsatz von Duspol und Stromzange.",
+      "sections": [
+        {
+          "heading": "Anschluss von Messgeräten",
+          "diagramId": "multimeter-measurement",
+          "diagramCaption": "Spannungsmessung parallel zum Verbraucher, Strommessung in Reihe im aufgetrennten Strompfad",
+          "bullets": [
+            "Spannungsmessung (Voltmeter): Messleitungen PARALLEL zum Bauteil. Innenwiderstand sehr groß (typ. 10 MΩ), sodass kaum Strom über das Messgerät fließt.",
+            "Strommessung (Amperemeter): Stromkreis auftrennen und Messgerät IN REIHE schalten. Innenwiderstand extrem klein – niemals parallel an eine Spannungsquelle klemmen (sonst Kurzschluss & defekte Messgerätesicherung!).",
+            "Widerstands- und Durchgangsprüfung: Ausschließlich im SPANNUNGSFREIEN Zustand (und bei Schaltungen ggf. ein Bein auslöten, um Paralleleffekte zu vermeiden)."
+          ],
+          "callout": {
+            "variant": "tip",
+            "title": "Praxistipp: Stromzange nutzen",
+            "body": "Mit einer Stromzange misst du Ströme berührungslos um einen EINZELNEN Leiter – ohne den Stromkreis aufzutrennen! Um beide Adern (L + N) gleichzeitig heben sich die Magnetfelder auf und die Zange zeigt 0 A."
+          }
+        },
+        {
+          "heading": "Messkategorien (CAT II bis CAT IV)",
+          "table": {
+            "caption": "Wo darf welches Messgerät eingesetzt werden?",
+            "headers": ["Kategorie", "Einsatzbereich"],
+            "rows": [
+              ["CAT II", "Geräte und Steckdosenstromkreise (z. B. Haushaltsgeräte)"],
+              ["CAT III", "Gebäudeinstallation / Unterverteiler / feste Verbraucher"],
+              ["CAT IV", "Quelle der Installation (Hausanschlusskasten, Zählerschrank, Freileitung)"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spannungsfall-querschnitt",
+      "categoryId": "messtechnik",
+      "title": "Leitungswiderstand, Spannungsfall & Querschnitt",
+      "subtitle": "Kupferleitungen normgerecht berechnen (γ = 56 m/(Ω·mm²))",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 7,
+      "tags": ["Spannungsfall", "Querschnitt", "Leitungswiderstand", "Kupfer", "56", "gamma", "DIN 18015", "VDE 0100-520"],
+      "keyTakeaway": "Einphasig muss der Strom hin UND zurück (Faktor 2), im Drehstrom gilt Faktor √3. Ab Zähler sind maximal 3 % Spannungsfall zulässig (DIN 18015).",
+      "summary": "Formeln für Leitungswiderstand und Spannungsfall bei Wechsel- und Drehstrom, Material-Leitfähigkeit γ (Kupfer/Aluminium) sowie zulässige Norm-Grenzwerte.",
+      "sections": [
+        {
+          "heading": "Leitungswiderstand & Leitfähigkeit",
+          "paragraphs": [
+            "Jede Leitung hat einen kleinen ohmschen Widerstand, der proportional zur Länge und umgekehrt proportional zum Querschnitt ist:"
+          ],
+          "formulas": [
+            {
+              "label": "Widerstand eines einzelnen Leiters (einfache Länge l)",
+              "latex": "R_{\\text{L}} = \\frac{l}{\\gamma \\cdot A} = \\frac{\\rho \\cdot l}{A}",
+              "note": "Für Kupfer gilt γ = 56 m/(Ω·mm²), für Aluminium γ = 35 m/(Ω·mm²)."
+            }
+          ]
+        },
+        {
+          "heading": "Spannungsfall ΔU berechnen",
+          "formulas": [
+            {
+              "label": "Wechselstrom (1-phasig, Hin- und Rückleiter = 2 · l)",
+              "latex": "\\Delta U = \\frac{2 \\cdot l \\cdot I \\cdot \\cos\\varphi}{\\gamma \\cdot A}"
+            },
+            {
+              "label": "Drehstrom (3-phasig, Verkettungsfaktor √3)",
+              "latex": "\\Delta U = \\frac{\\sqrt{3} \\cdot l \\cdot I \\cdot \\cos\\varphi}{\\gamma \\cdot A}"
+            },
+            {
+              "label": "Prozentualer Spannungsfall",
+              "latex": "\\Delta u_{\\%} = \\frac{\\Delta U}{U_{\\text{N}}} \\cdot 100\\,\\%"
+            }
+          ],
+          "callout": {
+            "variant": "exam",
+            "title": "Zulässige Grenzwerte (DIN 18015 / VDE 0100-520)",
+            "body": "Hauptleitung (HAK → Zähler): max. 0,5 %. Ab Zähler bis Verbraucher: max. 3 % (bei 230 V also 6,9 V, bei 400 V also 12 V). Nach VDE 0100-520 für Licht max. 3 %, sonstige Verbraucher max. 5 %."
+          }
+        },
+        {
+          "heading": "Wichtig: Spannungsfall ≠ Strombelastbarkeit!",
+          "paragraphs": [
+            "Ein größerer Querschnitt verbessert den Spannungsfall, aber die Leitung muss zusätzlich nach Verlegeart, Häufung und Umgebungstemperatur abgesichert werden (z. B. typ. B16 für 1,5 mm² bei kurzer Verlegung in Wand – bei Dämmung oder Bündelung oft 2,5 mm² nötig!)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schaltzeichen-grundschaltungen",
+      "categoryId": "messtechnik",
+      "title": "Schaltzeichen & Installations-Grundschaltungen",
+      "subtitle": "DIN EN 60617 sicher erkennen + Selbsthaltung & Wechselschaltung",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Schaltzeichen", "DIN EN 60617", "Wechselschaltung", "Kreuzschaltung", "Stromstoßschaltung", "Selbsthaltung", "Schütz", "Öffner", "Schließer"],
+      "keyTakeaway": "Öffner (NC, 11–12 / 21–22) werden als AUS-Taster für Drahtbruchsicherheit verwendet; Schließer (NO, 13–14) als EIN- und Selbsthaltekontakt.",
+      "summary": "Die wichtigsten genormten Schaltzeichen auf einen Blick, Installationsschaltungen für Beleuchtung sowie das Prinzip der Schütz-Selbsthaltung in der Steuerungstechnik.",
+      "sections": [
+        {
+          "heading": "Wichtige Schaltzeichen (DIN EN 60617)",
+          "diagramId": "circuit-symbols",
+          "diagramCaption": "Übersicht häufiger Bauelement-Schaltzeichen für Schaltpläne und Prüfungen"
+        },
+        {
+          "heading": "Beleuchtungs-Grundschaltungen",
+          "table": {
+            "caption": "Übersicht der Schaltungen im Gebäude",
+            "headers": ["Schaltung", "Schaltstellen", "Einsatz / Merkmal"],
+            "rows": [
+              ["Ausschaltung", "1", "Einfache Ein-/Ausschaltung (Phase L immer schalten, nie N!)"],
+              ["Serienschaltung", "1 (2 Wippen)", "Zwei getrennte Lampengruppen von einem Ort schalten"],
+              ["Wechselschaltung", "2", "Zwei Korrespondierende zwischen 2 Wechselschaltern (Flur)"],
+              ["Kreuzschaltung", "3 oder mehr", "Kreuzschalter zwischen zwei Wechselschaltern"],
+              ["Stromstoßschaltung", "Beliebig viele Taster", "Ideal für Treppenhäuser; alle Taster parallel an Spule A1/A2"]
+            ]
+          }
+        },
+        {
+          "heading": "Schütz-Selbsthaltung & Drahtbruchsicherheit",
+          "bullets": [
+            "Der AUS-Taster ist IMMER ein Öffner (NC): Reißt ein Draht oder bricht der Kontakt, fällt das Schütz sofort sicher ab (Drahtbruchsicherheit).",
+            "Der EIN-Taster ist ein Schließer (NO). Parallel zu ihm liegt ein Hilfsschließer (13–14) desselben Schützes als Selbsthaltekontakt.",
+            "Bei der „Ausschaltvorrang“-Schaltung sitzt der AUS-Öffner in Reihe vor dem EIN-Taster: Werden beide gleichzeitig gedrückt, bleibt die Anlage sicher AUS!"
+          ]
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-mt-01",
+      "categoryId": "messtechnik",
+      "articleId": "richtig-messen",
+      "difficulty": "basis",
+      "question": "Wie wird ein Amperemeter (Multimeter im Strommessbereich) an einen Stromkreis angeschlossen?",
+      "options": [
+        "Parallel zum Verbraucher",
+        "In Reihe in den aufgetrennten Stromkreis",
+        "Direkt zwischen L und N der Steckdose",
+        "Im spannungsfreien Zustand"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ein Amperemeter ist sehr niederohmig und wird in Reihe geschaltet. Paralleles Anschließen an eine Spannungsquelle verursacht einen Kurzschluss!"
+    },
+    {
+      "id": "q-mt-02",
+      "categoryId": "messtechnik",
+      "articleId": "richtig-messen",
+      "difficulty": "basis",
+      "question": "Was ist vor jeder Widerstandsmessung in einer elektrischen Anlage zwingend sicherzustellen?",
+      "options": [
+        "Alle Verbraucher müssen eingeschaltet sein",
+        "Die Anlage muss vollständig spannungsfrei sein",
+        "Die Stromzange muss zusätzlich angeschlossen werden",
+        "Das Multimeter muss auf AC stehen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Widerstands- und Durchgangsmessungen sind nur im spannungsfreien Zustand zulässig – sonst entstehen Fehlmessungen und Schäden am Messgerät."
+    },
+    {
+      "id": "q-mt-03",
+      "categoryId": "messtechnik",
+      "articleId": "richtig-messen",
+      "difficulty": "fortgeschritten",
+      "question": "Warum zeigt eine Stromzange 0 A an, wenn man sie um eine komplette Verlängerungsleitung (L und N zusammen) klemmt?",
+      "options": [
+        "Die Batterie der Zange ist leer",
+        "Die Magnetfelder von Hin- und Rückstrom heben sich gegenseitig auf",
+        "Wechselstrom erzeugt kein Magnetfeld",
+        "Die Isolierung schirmt das Magnetfeld vollständig ab"
+      ],
+      "correctIndex": 1,
+      "explanation": "In L und N fließt derselbe Strom in entgegengesetzter Richtung → die Magnetfelder kompensieren sich. Man muss immer genau EINEN Leiter umschließen."
+    },
+    {
+      "id": "q-mt-04",
+      "categoryId": "messtechnik",
+      "articleId": "richtig-messen",
+      "difficulty": "pruefung",
+      "question": "Welche Messkategorie (CAT) ist mindestens für Messungen direkt am Zählerschrank / Hausanschlusskasten erforderlich?",
+      "options": ["CAT I", "CAT II", "CAT III", "CAT IV"],
+      "correctIndex": 3,
+      "explanation": "CAT IV gilt für die Quelle der Installation (Hausanschluss, Zählerschrank), da hier die höchsten möglichen Überspannungsimpulse auftreten."
+    },
+    {
+      "id": "q-mt-05",
+      "categoryId": "messtechnik",
+      "articleId": "spannungsfall-querschnitt",
+      "difficulty": "basis",
+      "question": "Welchen Leitfähigkeitswert γ verwendet man in der Elektrotechnik standardmäßig für Kupfer?",
+      "options": ["35 m/(Ω·mm²)", "42 m/(Ω·mm²)", "56 m/(Ω·mm²)", "100 m/(Ω·mm²)"],
+      "correctIndex": 2,
+      "explanation": "Für Kupfer gilt γ = 56 m/(Ω·mm²) (bei 20 °C). Für Aluminium rechnet man mit γ = 35 m/(Ω·mm²)."
+    },
+    {
+      "id": "q-mt-06",
+      "categoryId": "messtechnik",
+      "articleId": "spannungsfall-querschnitt",
+      "difficulty": "fortgeschritten",
+      "question": "Welcher maximale Spannungsfall darf laut DIN 18015 zwischen Zähler und Verbraucher in einem 230-V-Endstromkreis auftreten?",
+      "options": ["0,5 % (1,15 V)", "3 % (6,9 V)", "10 % (23 V)", "15 % (34,5 V)"],
+      "correctIndex": 1,
+      "explanation": "Ab Zähler bis Verbraucher gilt max. 3 % (230 V · 0,03 = 6,9 V). Für die Hauptleitung vor dem Zähler gelten max. 0,5 %."
+    },
+    {
+      "id": "q-mt-07",
+      "categoryId": "messtechnik",
+      "articleId": "spannungsfall-querschnitt",
+      "difficulty": "fortgeschritten",
+      "question": "Welcher Längenfaktor steht im Zähler der Spannungsfall-Formel bei einer einphasigen Wechselstromleitung?",
+      "options": ["1 · l", "√2 · l", "√3 · l", "2 · l (Hin- und Rückleiter)"],
+      "correctIndex": 3,
+      "explanation": "Einphasig muss der Strom über den Außenleiter hin und über den Neutralleiter zurück fließen → doppelte einfache Leitungslänge 2 · l."
+    },
+    {
+      "id": "q-mt-08",
+      "categoryId": "messtechnik",
+      "articleId": "schaltzeichen-grundschaltungen",
+      "difficulty": "basis",
+      "question": "Welcher Leiter muss bei einer einfachen Beleuchtungs-Ausschaltung geschaltet werden?",
+      "options": ["Der Neutralleiter (N)", "Der Schutzleiter (PE)", "Der Außenleiter (L)", "Beliebig L oder N"],
+      "correctIndex": 2,
+      "explanation": "Es muss stets der Außenleiter (L) geschaltet werden, damit die Leuchte im ausgeschalteten Zustand spannungsfrei ist."
+    },
+    {
+      "id": "q-mt-09",
+      "categoryId": "messtechnik",
+      "articleId": "schaltzeichen-grundschaltungen",
+      "difficulty": "basis",
+      "question": "Welche Klemmenbezeichnung gehört typischerweise zu einem Schließer-Hilfskontakt (NO) an einem Schütz?",
+      "options": ["11 – 12", "13 – 14", "21 – 22", "A1 – A2"],
+      "correctIndex": 1,
+      "explanation": "Die Endziffern 3–4 kennzeichnen einen Schließer (NO, z. B. 13–14). Endziffern 1–2 stehen für einen Öffner (NC), A1–A2 für die Spule."
+    },
+    {
+      "id": "q-mt-10",
+      "categoryId": "messtechnik",
+      "articleId": "schaltzeichen-grundschaltungen",
+      "difficulty": "fortgeschritten",
+      "question": "Warum wird der AUS-Taster einer Schütz-Selbsthaltung immer als Öffner (NC) ausgeführt?",
+      "options": [
+        "Weil Öffner billiger sind",
+        "Wegen der Drahtbruchsicherheit – bei einem Leitungsbruch schaltet die Anlage sicher ab",
+        "Weil Schließer nur bis 24 V zugelassen sind",
+        "Um den Einschaltstrom zu erhöhen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bei einem Drahtbruch unterbricht der Stromkreis zum Schütz genauso wie beim Drücken des AUS-Tasters – die Maschine läuft nicht unkontrolliert weiter oder an."
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-spannungsfall-1ph",
+      "categoryId": "messtechnik",
+      "articleId": "spannungsfall-querschnitt",
+      "difficulty": "fortgeschritten",
+      "title": "Spannungsfall einphasige Kupferleitung",
+      "prompt": "Eine einphasige Kupferleitung (γ = 56 m/(Ω·mm²)) hat eine einfache Länge von l = {{l}} m und einen Querschnitt von A = {{A:1}} mm². Es fließt ein Strom von I = {{I}} A bei cos φ = 1. Berechne den Spannungsfall ΔU in Volt.",
+      "hintLatex": "\\Delta U = \\frac{2 \\cdot l \\cdot I}{\\gamma \\cdot A} \\qquad (\\gamma_{\\text{Cu}} = 56)",
+      "unit": "V",
+      "variables": {
+        "l": { "pick": [15, 20, 25, 30, 35, 40, 50] },
+        "A": { "pick": [1.5, 2.5, 4, 6] },
+        "I": { "pick": [6, 8, 10, 12, 14, 16] }
+      },
+      "derived": {
+        "gamma": "56",
+        "prozent": "((2 * l * I) / (gamma * A)) / 230 * 100"
+      },
+      "answerExpression": "(2 * l * I) / (gamma * A)",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Formel (Hin- & Rückleiter)", "latex": "\\Delta U = \\frac{2 \\cdot l \\cdot I}{\\gamma \\cdot A}" },
+        { "label": "Einsetzen", "latex": "\\Delta U = \\frac{2 \\cdot {{l}} \\cdot {{I}}}{56 \\cdot {{A:1}}} = {{answer:2}}\\,\\text{V}" },
+        { "label": "Anteil an 230 V", "text": "Das entspricht {{prozent:2}} % (Grenzwert ab Zähler: 3 % = 6,9 V)." }
+      ]
+    },
+    {
+      "id": "calc-spannungsfall-3ph",
+      "categoryId": "messtechnik",
+      "articleId": "spannungsfall-querschnitt",
+      "difficulty": "pruefung",
+      "title": "Spannungsfall Drehstrom-Kupferleitung",
+      "prompt": "Eine Drehstrom-Kupferleitung (γ = 56) versorgt eine Maschine über l = {{l}} m mit A = {{A:1}} mm². Der Strom beträgt I = {{I}} A bei cos φ = {{cosphi:2}}. Berechne den Spannungsfall ΔU in Volt.",
+      "hintLatex": "\\Delta U = \\frac{\\sqrt{3} \\cdot l \\cdot I \\cdot \\cos\\varphi}{\\gamma \\cdot A}",
+      "unit": "V",
+      "variables": {
+        "l": { "pick": [20, 30, 40, 50, 60, 80] },
+        "A": { "pick": [2.5, 4, 6, 10] },
+        "I": { "pick": [10, 12, 16, 20, 25] },
+        "cosphi": { "pick": [0.8, 0.85, 0.9, 0.95] }
+      },
+      "derived": {
+        "gamma": "56",
+        "prozent": "((sqrt(3) * l * I * cosphi) / (gamma * A)) / 400 * 100"
+      },
+      "answerExpression": "(sqrt(3) * l * I * cosphi) / (gamma * A)",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Formel (Drehstrom)", "latex": "\\Delta U = \\frac{\\sqrt{3} \\cdot l \\cdot I \\cdot \\cos\\varphi}{\\gamma \\cdot A}" },
+        { "label": "Einsetzen", "latex": "\\Delta U = \\frac{1{,}732 \\cdot {{l}} \\cdot {{I}} \\cdot {{cosphi:2}}}{56 \\cdot {{A:1}}} = {{answer:2}}\\,\\text{V}" },
+        { "label": "Anteil an 400 V", "text": "Das entspricht {{prozent:2}} % (Grenzwert ab Zähler: 3 % = 12,0 V)." }
+      ]
+    }
+  ]
+}

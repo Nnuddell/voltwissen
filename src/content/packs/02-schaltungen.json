@@ -1,0 +1,387 @@
+{
+  "packId": "02-schaltungen",
+  "title": "Schaltungen & Netzwerke",
+  "description": "Reihenschaltung, Parallelschaltung, gemischte Netzwerke sowie Kirchhoffsche Regeln.",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "schaltungen",
+      "title": "Schaltungen & Netzwerke",
+      "shortTitle": "Schaltungen",
+      "description": "Reihen-, Parallel- und gemischte Schaltungen, Teilerregeln & Kirchhoff.",
+      "icon": "git-branch",
+      "color": "sky",
+      "order": 2
+    }
+  ],
+  "articles": [
+    {
+      "id": "reihenschaltung",
+      "categoryId": "schaltungen",
+      "title": "Reihenschaltung & Spannungsteiler",
+      "subtitle": "Unverzweigter Stromkreis – ein Strom, viele Teilspannungen",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Reihenschaltung", "Spannungsteiler", "Teilspannung", "Gesamtwiderstand", "R_ges"],
+      "keyTakeaway": "In der Reihenschaltung ist der Strom überall gleich groß. Die Teilspannungen verhalten sich wie die Widerstände und ergeben addiert die Gesamtspannung.",
+      "summary": "Alle Gesetze der Reihenschaltung, Berechnung des Gesamtwiderstands, Teilspannungen sowie der unbelastete Spannungsteiler in Praxis und Prüfung.",
+      "sections": [
+        {
+          "heading": "Aufbau und Grundgesetze",
+          "paragraphs": [
+            "Bei der Reihenschaltung (Serienschaltung) werden Verbraucher hintereinander geschaltet. Der Strom hat nur einen einzigen Weg – fällt ein Bauteil aus (Unterbrechung), fließt im gesamten Kreis kein Strom mehr."
+          ],
+          "diagramId": "series-circuit",
+          "diagramCaption": "Reihenschaltung aus R₁ und R₂ mit gemeinsamem Strom I",
+          "formulas": [
+            {
+              "label": "Stromstärke (überall gleich)",
+              "latex": "I_{\\text{ges}} = I_1 = I_2 = \\dots = I_n"
+            },
+            {
+              "label": "Gesamtspannung (Summe der Teilspannungen)",
+              "latex": "U_{\\text{ges}} = U_1 + U_2 + \\dots + U_n"
+            },
+            {
+              "label": "Gesamtwiderstand (Summe der Einzelwiderstände)",
+              "latex": "R_{\\text{ges}} = R_1 + R_2 + \\dots + R_n"
+            }
+          ]
+        },
+        {
+          "heading": "Der unbelastete Spannungsteiler",
+          "paragraphs": [
+            "An jedem Widerstand fällt eine Teilspannung ab, die proportional zu seinem Anteil am Gesamtwiderstand ist: Am größeren Widerstand fällt immer die größere Spannung ab!"
+          ],
+          "formulas": [
+            {
+              "label": "Spannungsteilerregel",
+              "latex": "U_1 = U_{\\text{ges}} \\cdot \\frac{R_1}{R_1 + R_2} \\qquad \\frac{U_1}{U_2} = \\frac{R_1}{R_2}"
+            }
+          ],
+          "callout": {
+            "variant": "warning",
+            "title": "Unbelastet vs. belastet",
+            "body": "Schließt man am Abgriff eines Spannungsteilers einen niederohmigen Verbraucher (Last) an, sinkt der Gesamtwiderstand des unteren Zweigs und die abgegriffene Spannung bricht ein! Diese Formel gilt exakt nur unbelastet."
+          }
+        },
+        {
+          "heading": "Typische Anwendungen in der Praxis",
+          "bullets": [
+            "Vorwiderstand für LEDs (begrenzt den Strom und nimmt die überschüssige Spannung auf)",
+            "Messbereichserweiterung von Voltmetern",
+            "Spannungsteiler zur Sensormessung (z. B. NTC oder LDR an Mikrocontrollern)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallelschaltung",
+      "categoryId": "schaltungen",
+      "title": "Parallelschaltung & Stromteiler",
+      "subtitle": "Verzweigter Stromkreis – eine Spannung, mehrere Strompfade",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Parallelschaltung", "Stromteiler", "Zweigstrom", "Leitwert", "R_ges", "Steckdosen"],
+      "keyTakeaway": "In der Parallelschaltung liegt an allen Zweigen dieselbe Spannung an. Der Gesamtwiderstand ist IMMER kleiner als der kleinste Einzelwiderstand.",
+      "summary": "Regeln der Parallelschaltung, Produkt-durch-Summe-Formel für zwei Widerstände, Sonderfall gleicher Widerstände und Stromteilerregel.",
+      "sections": [
+        {
+          "heading": "Aufbau und Grundgesetze",
+          "paragraphs": [
+            "In der Hausinstallation sind Lampen und Steckdosen fast immer parallel geschaltet. So erhält jedes Gerät 230 V und funktioniert unabhängig von den anderen Verbrauchern."
+          ],
+          "diagramId": "parallel-circuit",
+          "diagramCaption": "Parallelschaltung aus R₁ und R₂ an gemeinsamer Spannung U",
+          "formulas": [
+            {
+              "label": "Spannung (an allen Zweigen gleich)",
+              "latex": "U_{\\text{ges}} = U_1 = U_2 = \\dots = U_n"
+            },
+            {
+              "label": "Gesamtstrom (Summe der Zweigströme)",
+              "latex": "I_{\\text{ges}} = I_1 + I_2 + \\dots + I_n"
+            },
+            {
+              "label": "Gesamtwiderstand (allgemein über Leitwerte)",
+              "latex": "\\frac{1}{R_{\\text{ges}}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots + \\frac{1}{R_n} \\quad (G_{\\text{ges}} = G_1 + G_2 + \\dots)"
+            }
+          ]
+        },
+        {
+          "heading": "Schnelle Rechentricks für die Prüfung",
+          "formulas": [
+            {
+              "label": "Genau 2 Widerstände (Produkt durch Summe)",
+              "latex": "R_{\\text{ges}} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}"
+            },
+            {
+              "label": "n gleich große Widerstände",
+              "latex": "R_{\\text{ges}} = \\frac{R}{n}",
+              "note": "Beispiel: Zwei 100-Ω-Widerstände parallel ergeben 50 Ω."
+            },
+            {
+              "label": "Stromteilerregel (für 2 Zweige)",
+              "latex": "I_1 = I_{\\text{ges}} \\cdot \\frac{R_2}{R_1 + R_2}",
+              "note": "Achtung: Im Zähler steht der jeweils ANDERE Widerstand! Durch den kleineren Widerstand fließt der größere Strom."
+            }
+          ],
+          "callout": {
+            "variant": "exam",
+            "title": "Plausibilitätskontrolle",
+            "body": "Kontrolliere dein Ergebnis sofort: R_ges muss in der Parallelschaltung immer kleiner sein als der kleinste Einzelwiderstand. Bei 30 Ω || 60 Ω ist 20 Ω richtig – käme 90 Ω heraus, hast du addiert statt parallel berechnet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemischte-schaltungen-kirchhoff",
+      "categoryId": "schaltungen",
+      "title": "Gemischte Schaltungen & Kirchhoffsche Regeln",
+      "subtitle": "Komplexe Netzwerke Schritt für Schritt vereinfachen und prüfen",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 7,
+      "tags": ["Kirchhoff", "Knotenregel", "Maschenregel", "gemischte Schaltung", "Gruppenschaltung", "Ersatzwiderstand"],
+      "keyTakeaway": "Knotenregel: Zufließende Ströme = abfließende Ströme. Maschenregel: In jedem geschlossenen Umlauf ist die Summe aller Spannungen null.",
+      "summary": "Systematische Vorgehensweise beim Berechnen von Serien-Parallel-Kombinationen sowie die 1. und 2. Kirchhoffsche Regel mit Kontrollbeispielen.",
+      "sections": [
+        {
+          "heading": "1. Kirchhoffsche Regel (Knotenregel)",
+          "paragraphs": [
+            "An jedem Verzweigungspunkt (Knoten) einer Schaltung kann weder elektrische Ladung entstehen noch verschwinden."
+          ],
+          "formulas": [
+            {
+              "label": "Knotenregel",
+              "latex": "\\sum I_{\\text{zu}} = \\sum I_{\\text{ab}}"
+            }
+          ]
+        },
+        {
+          "heading": "2. Kirchhoffsche Regel (Maschenregel)",
+          "paragraphs": [
+            "Durchläuft man eine geschlossene Schleife (Masche) im Stromkreis und berücksichtigt die Pfeilrichtungen, addieren sich alle Quell- und Teilspannungen zu null."
+          ],
+          "formulas": [
+            {
+              "label": "Maschenregel",
+              "latex": "\\sum U = 0 \\quad \\text{bzw.} \\quad U_{\\text{Quelle}} = U_1 + U_2 + \\dots"
+            }
+          ]
+        },
+        {
+          "heading": "Kochrezept für gemischte Schaltungen",
+          "bullets": [
+            "1. Eindeutige Teil-Reihenschaltungen oder Teil-Parallelschaltungen suchen und benennen (z. B. R₂₃).",
+            "2. Schrittweise von innen nach außen zu einem einzigen Ersatzwiderstand R_ges zusammenfassen.",
+            "3. Gesamtstrom I_ges = U_ges / R_ges berechnen.",
+            "4. Rückwärts wieder auffächern: Bekannte Ströme und Spannungen über Ohmsches Gesetz sowie Knoten- und Maschenregel ermitteln.",
+            "5. Plausibilität checken: Stimmen die Summen in jedem Knoten und jeder Masche?"
+          ],
+          "callout": {
+            "variant": "tip",
+            "title": "Sauber zeichnen spart Punkte",
+            "body": "Skizziere in der Prüfung für jeden Vereinfachungsschritt ein kleines Ersatzschaltbild mit R₂₃ oder R₁₂₃. So behältst du den Überblick und sicherst Teilpunkte, selbst bei einem Tippfehler."
+          }
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-sc-01",
+      "categoryId": "schaltungen",
+      "articleId": "reihenschaltung",
+      "difficulty": "basis",
+      "question": "Welche Größe ist in einer Reihenschaltung an jedem Widerstand gleich groß?",
+      "options": ["Spannung U", "Stromstärke I", "Leistung P", "Teilwiderstand R"],
+      "correctIndex": 1,
+      "explanation": "Im unverzweigten Stromkreis (Reihenschaltung) muss dieselbe Stromstärke I durch alle Bauteile fließen."
+    },
+    {
+      "id": "q-sc-02",
+      "categoryId": "schaltungen",
+      "articleId": "reihenschaltung",
+      "difficulty": "basis",
+      "question": "Drei Widerstände (10 Ω, 20 Ω, 30 Ω) liegen in Reihe an 12 V. Welche Spannung fällt an dem 30-Ω-Widerstand ab?",
+      "options": ["2 V", "4 V", "6 V", "12 V"],
+      "correctIndex": 2,
+      "explanation": "R_ges = 10 + 20 + 30 = 60 Ω. I = 12 V / 60 Ω = 0,2 A. U₃ = 0,2 A · 30 Ω = 6 V (genau die Hälfte, da 30 Ω die Hälfte von 60 Ω ist)."
+    },
+    {
+      "id": "q-sc-03",
+      "categoryId": "schaltungen",
+      "articleId": "reihenschaltung",
+      "difficulty": "fortgeschritten",
+      "question": "Was passiert mit der Ausgangsspannung eines unbelasteten Spannungsteilers, wenn eine niederohmige Last parallel zu R₂ geschaltet wird?",
+      "options": [
+        "Sie bleibt exakt gleich",
+        "Sie steigt deutlich an",
+        "Sie sinkt ab (Spannungseinbruch)",
+        "Sie wechselt die Polarität"
+      ],
+      "correctIndex": 2,
+      "explanation": "Durch die parallele Last wird der untere Gesamtwiderstand kleiner. Dadurch fällt dort weniger und am oberen Widerstand R₁ mehr Spannung ab."
+    },
+    {
+      "id": "q-sc-04",
+      "categoryId": "schaltungen",
+      "articleId": "parallelschaltung",
+      "difficulty": "basis",
+      "question": "Zwei Widerstände von 60 Ω und 30 Ω werden parallel geschaltet. Wie groß ist R_ges?",
+      "options": ["90 Ω", "45 Ω", "20 Ω", "15 Ω"],
+      "correctIndex": 2,
+      "explanation": "R_ges = (60 · 30) / (60 + 30) = 1 800 / 90 = 20 Ω. Zur Kontrolle: 20 Ω < 30 Ω."
+    },
+    {
+      "id": "q-sc-05",
+      "categoryId": "schaltungen",
+      "articleId": "parallelschaltung",
+      "difficulty": "basis",
+      "question": "Vier gleiche Widerstände zu je 120 Ω sind parallel geschaltet. Wie groß ist der Gesamtwiderstand?",
+      "options": ["480 Ω", "30 Ω", "60 Ω", "120 Ω"],
+      "correctIndex": 1,
+      "explanation": "Bei n gleichen parallelen Widerständen gilt R_ges = R / n = 120 Ω / 4 = 30 Ω."
+    },
+    {
+      "id": "q-sc-06",
+      "categoryId": "schaltungen",
+      "articleId": "parallelschaltung",
+      "difficulty": "basis",
+      "question": "Warum werden Lampen und Steckdosen in einer Wohnung parallel statt in Reihe geschaltet?",
+      "options": [
+        "Weil man dann weniger Leitungsmaterial braucht",
+        "Damit jedes Gerät 230 V erhält und unabhängig geschaltet werden kann",
+        "Damit der Gesamtstrom immer null bleibt",
+        "Weil Wechselstrom keine Reihenschaltung zulässt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nur bei Parallelschaltung liegt an jedem Verbraucher die volle Netzspannung an; fällt ein Gerät aus, laufen die anderen weiter."
+    },
+    {
+      "id": "q-sc-07",
+      "categoryId": "schaltungen",
+      "articleId": "parallelschaltung",
+      "difficulty": "fortgeschritten",
+      "question": "Durch eine Parallelschaltung aus R₁ = 10 Ω und R₂ = 40 Ω fließen insgesamt 5 A. Welcher Strom fließt durch R₁?",
+      "options": ["1 A", "2,5 A", "4 A", "5 A"],
+      "correctIndex": 2,
+      "explanation": "Stromteiler: I₁ = I_ges · R₂ / (R₁ + R₂) = 5 A · 40 / 50 = 4 A. Durch den kleineren Widerstand fließt der größere Strom!"
+    },
+    {
+      "id": "q-sc-08",
+      "categoryId": "schaltungen",
+      "articleId": "gemischte-schaltungen-kirchhoff",
+      "difficulty": "basis",
+      "question": "Was besagt die 1. Kirchhoffsche Regel (Knotenregel)?",
+      "options": [
+        "Die Summe aller Spannungen in einer Masche ist null.",
+        "Die Summe der zufließenden Ströme ist gleich der Summe der abfließenden Ströme.",
+        "Der Gesamtwiderstand ist immer die Summe aller Einzelwiderstände.",
+        "Leistung ist immer Produkt aus Spannung und Widerstand."
+      ],
+      "correctIndex": 1,
+      "explanation": "An einem Knotenpunkt sammelt sich keine Ladung: ∑ I_zu = ∑ I_ab."
+    },
+    {
+      "id": "q-sc-09",
+      "categoryId": "schaltungen",
+      "articleId": "gemischte-schaltungen-kirchhoff",
+      "difficulty": "fortgeschritten",
+      "question": "Ein 10-Ω-Widerstand liegt in Reihe zu einer Parallelschaltung aus zwei 20-Ω-Widerständen. Wie groß ist R_ges?",
+      "options": ["50 Ω", "30 Ω", "20 Ω", "15 Ω"],
+      "correctIndex": 2,
+      "explanation": "Zuerst die Parallelschaltung: R₂₃ = 20 Ω / 2 = 10 Ω. Danach in Reihe: R_ges = 10 Ω + 10 Ω = 20 Ω."
+    },
+    {
+      "id": "q-sc-10",
+      "categoryId": "schaltungen",
+      "articleId": "gemischte-schaltungen-kirchhoff",
+      "difficulty": "pruefung",
+      "question": "An einem Knoten fließen I₁ = 2,4 A und I₂ = 1,8 A zu. Ein abgehender Zweig führt I₃ = 3,1 A. Wie groß ist I₄ (ebenfalls abfließend)?",
+      "options": ["0,7 A", "1,1 A", "1,3 A", "4,2 A"],
+      "correctIndex": 1,
+      "explanation": "Nach der Knotenregel: I_zu = 2,4 + 1,8 = 4,2 A. Also I₄ = 4,2 − 3,1 = 1,1 A."
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-reihe-teilspannung",
+      "categoryId": "schaltungen",
+      "articleId": "reihenschaltung",
+      "difficulty": "basis",
+      "title": "Teilspannung in der Reihenschaltung",
+      "prompt": "Zwei Widerstände R₁ = {{R1}} Ω und R₂ = {{R2}} Ω sind in Reihe an eine Spannung von U_ges = {{U}} V angeschlossen. Berechne die Teilspannung U₁ in Volt.",
+      "hintLatex": "U_1 = U_{\\text{ges}} \\cdot \\frac{R_1}{R_1 + R_2}",
+      "unit": "V",
+      "variables": {
+        "U": { "pick": [12, 15, 24, 30, 36, 48] },
+        "R1": { "pick": [10, 20, 30, 40, 50, 60, 80, 100] },
+        "R2": { "pick": [20, 30, 40, 60, 80, 100, 120, 150] }
+      },
+      "derived": {
+        "R_ges": "R1 + R2",
+        "I": "U / R_ges"
+      },
+      "answerExpression": "U * R1 / R_ges",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Gesamtwiderstand", "latex": "R_{\\text{ges}} = {{R1}} + {{R2}} = {{R_ges}}\\,\\Omega" },
+        { "label": "Gesamtstrom", "latex": "I = \\frac{{{U}}\\,\\text{V}}{{{R_ges}}\\,\\Omega} = {{I:3}}\\,\\text{A}" },
+        { "label": "Teilspannung U₁", "latex": "U_1 = U_{\\text{ges}} \\cdot \\frac{R_1}{R_{\\text{ges}}} = {{U}} \\cdot \\frac{{{R1}}}{{{R_ges}}} = {{answer:2}}\\,\\text{V}" }
+      ]
+    },
+    {
+      "id": "calc-parallel-rges",
+      "categoryId": "schaltungen",
+      "articleId": "parallelschaltung",
+      "difficulty": "basis",
+      "title": "Ersatzwiderstand einer Parallelschaltung",
+      "prompt": "Zwei Widerstände R₁ = {{R1}} Ω und R₂ = {{R2}} Ω sind parallel geschaltet. Berechne den Gesamtwiderstand R_ges in Ω.",
+      "hintLatex": "R_{\\text{ges}} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}",
+      "unit": "Ω",
+      "variables": {
+        "R1": { "pick": [20, 30, 40, 60, 80, 100, 120] },
+        "R2": { "pick": [30, 40, 60, 80, 100, 120, 150, 200] }
+      },
+      "derived": {
+        "prod": "R1 * R2",
+        "sum": "R1 + R2"
+      },
+      "answerExpression": "(R1 * R2) / (R1 + R2)",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Formel (2 parallele Widerstände)", "latex": "R_{\\text{ges}} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}" },
+        { "label": "Einsetzen", "latex": "R_{\\text{ges}} = \\frac{{{R1}} \\cdot {{R2}}}{{{R1}} + {{R2}}} = \\frac{{{prod}}}{{{sum}}}" },
+        { "label": "Ergebnis & Kontrolle", "text": "R_ges = {{answer:2}} Ω (kleiner als beide Einzelwiderstände ✓)" }
+      ]
+    },
+    {
+      "id": "calc-parallel-iges",
+      "categoryId": "schaltungen",
+      "articleId": "parallelschaltung",
+      "difficulty": "fortgeschritten",
+      "title": "Gesamtstrom einer Parallelschaltung",
+      "prompt": "Zwei Widerstände R₁ = {{R1}} Ω und R₂ = {{R2}} Ω liegen parallel an U = {{U}} V. Berechne den Gesamtstrom I_ges in Ampere.",
+      "hintLatex": "I_{\\text{ges}} = \\frac{U}{R_1} + \\frac{U}{R_2}",
+      "unit": "A",
+      "variables": {
+        "U": { "pick": [12, 24, 36, 48, 230] },
+        "R1": { "pick": [12, 20, 24, 30, 40, 60] },
+        "R2": { "pick": [24, 30, 40, 60, 80, 120] }
+      },
+      "derived": {
+        "I1": "U / R1",
+        "I2": "U / R2"
+      },
+      "answerExpression": "I1 + I2",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Zweigstrom I₁", "latex": "I_1 = \\frac{{{U}}\\,\\text{V}}{{{R1}}\\,\\Omega} = {{I1:2}}\\,\\text{A}" },
+        { "label": "Zweigstrom I₂", "latex": "I_2 = \\frac{{{U}}\\,\\text{V}}{{{R2}}\\,\\Omega} = {{I2:2}}\\,\\text{A}" },
+        { "label": "Knotenregel", "latex": "I_{\\text{ges}} = I_1 + I_2 = {{I1:2}} + {{I2:2}} = {{answer:2}}\\,\\text{A}" }
+      ]
+    }
+  ]
+}

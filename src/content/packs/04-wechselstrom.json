@@ -1,0 +1,405 @@
+{
+  "packId": "04-wechselstrom",
+  "title": "Wechselstrom & Drehstrom",
+  "description": "Sinusgrößen, Effektiv- & Scheitelwert, Blindwiderstände, Leistungsdreieck sowie Stern- & Dreieckschaltung.",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "wechselstrom",
+      "title": "Wechselstrom & Drehstrom",
+      "shortTitle": "Wechsel-/Drehstrom",
+      "description": "Sinus, Effektivwert, Blindleistung, cos φ, Stern & Dreieck (230/400 V).",
+      "icon": "activity",
+      "color": "violet",
+      "order": 4
+    }
+  ],
+  "articles": [
+    {
+      "id": "wechselgroessen-sinus",
+      "categoryId": "wechselstrom",
+      "title": "Wechselgrößen: Sinus, Frequenz & Effektivwert",
+      "subtitle": "Warum unser 230-V-Netz Spitzen von 325 V erreicht",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Wechselstrom", "Sinus", "Frequenz", "Periodendauer", "50 Hz", "Effektivwert", "Scheitelwert", "325 V"],
+      "keyTakeaway": "Im europäischen Netz beträgt f = 50 Hz (T = 20 ms). Der angegebene Nennwert 230 V ist der Effektivwert – der Scheitelwert beträgt Û = 230 V · √2 ≈ 325 V.",
+      "summary": "Zusammenhang von Frequenz und Periodendauer, Bedeutung von Effektivwert und Scheitelwert sowie typische Prüfungsrechnungen am Sinus-Signal.",
+      "sections": [
+        {
+          "heading": "Sinusförmige Wechselspannung",
+          "paragraphs": [
+            "Wechselstrom ändert regelmäßig seine Richtung und Stärke. Im öffentlichen Stromnetz verläuft die Spannung sinusförmig mit einer Frequenz von 50 Hertz (50 vollständige Schwingungen pro Sekunde)."
+          ],
+          "diagramId": "sine-wave",
+          "diagramCaption": "Sinusverlauf über eine Periode T = 20 ms mit Effektivwert U und Scheitelwert Û",
+          "formulas": [
+            {
+              "label": "Frequenz und Periodendauer",
+              "latex": "f = \\frac{1}{T} \\qquad T = \\frac{1}{f} = \\frac{1}{50\\,\\text{Hz}} = 20\\,\\text{ms}"
+            },
+            {
+              "label": "Kreisfrequenz",
+              "latex": "\\omega = 2 \\cdot \\pi \\cdot f \\approx 314\\,\\text{s}^{-1}\\;(\\text{bei }50\\,\\text{Hz})"
+            }
+          ]
+        },
+        {
+          "heading": "Effektivwert vs. Scheitelwert",
+          "paragraphs": [
+            "Normale Messgeräte (Multimeter im AC-Modus, Duspol) und Steckdosen-Angaben zeigen immer den Effektivwert U an. Er erzeugt an einem ohmschen Widerstand exakt dieselbe Wärmeleistung wie eine gleich große Gleichspannung."
+          ],
+          "formulas": [
+            {
+              "label": "Scheitelwert (Spitzenwert) beim Sinus",
+              "latex": "\\hat{U} = U \\cdot \\sqrt{2} \\approx 230\\,\\text{V} \\cdot 1{,}414 \\approx 325\\,\\text{V}"
+            },
+            {
+              "label": "Effektivwert aus dem Scheitelwert",
+              "latex": "U = \\frac{\\hat{U}}{\\sqrt{2}} \\approx 0{,}707 \\cdot \\hat{U}"
+            }
+          ],
+          "callout": {
+            "variant": "exam",
+            "title": "Isolations- & Bauteildimensionierung",
+            "body": "Bauteile (wie Kondensatoren nach einem Brückengleichrichter am 230-V-Netz) müssen mindestens den Scheitelwert von 325 V (plus Netzüberspannungstoleranz → z. B. 400 V DC) aushalten!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blindwiderstaende-leistung",
+      "categoryId": "wechselstrom",
+      "title": "Blindwiderstände, Impedanz & Leistungsdreieck",
+      "subtitle": "Wirk-, Blind- und Scheinleistung sowie cos φ anschaulich erklärt",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 7,
+      "tags": ["Blindwiderstand", "XL", "XC", "Impedanz", "Leistungsdreieck", "Wirkleistung", "Blindleistung", "Scheinleistung", "cos phi"],
+      "keyTakeaway": "Spulen (X_L) und Kondensatoren (X_C) verschieben Strom und Spannung gegeneinander. Daraus entstehen Blindleistung Q und der Leistungsfaktor cos φ = P / S.",
+      "summary": "Berechnung von induktivem und kapazitivem Blindwiderstand, Phasenverschiebung, Leistungsdreieck (P, Q, S) und Kompensation von Blindleistung.",
+      "sections": [
+        {
+          "heading": "Induktiver und kapazitiver Blindwiderstand",
+          "paragraphs": [
+            "Im Wechselstromkreis setzen nicht nur ohmsche Widerstände R dem Strom etwas entgegen, sondern auch Spulen (X_L) und Kondensatoren (X_C). Ihr Widerstand hängt von der Frequenz ab:"
+          ],
+          "formulas": [
+            {
+              "label": "Induktiver Blindwiderstand (Spule)",
+              "latex": "X_{\\text{L}} = 2 \\cdot \\pi \\cdot f \\cdot L = \\omega \\cdot L",
+              "note": "Steigt mit der Frequenz f. Strom eilt der Spannung um 90° hinterher."
+            },
+            {
+              "label": "Kapazitiver Blindwiderstand (Kondensator)",
+              "latex": "X_{\\text{C}} = \\frac{1}{2 \\cdot \\pi \\cdot f \\cdot C} = \\frac{1}{\\omega \\cdot C}",
+              "note": "Sinkt mit der Frequenz f. Strom eilt der Spannung um 90° voraus."
+            },
+            {
+              "label": "Scheinwiderstand (Impedanz) in R-L-Reihenschaltung",
+              "latex": "Z = \\sqrt{R^2 + X_{\\text{L}}^2}"
+            }
+          ]
+        },
+        {
+          "heading": "Das Leistungsdreieck (P, Q, S)",
+          "paragraphs": [
+            "Weil Strom und Spannung bei Spulen und Kondensatoren phasenverschoben sind (Winkel φ), entsteht neben der nutzbaren Wirkleistung P eine Blindleistung Q, die nur zwischen Quelle und Verbraucher hin- und herpendelt."
+          ],
+          "diagramId": "power-triangle",
+          "diagramCaption": "Leistungsdreieck: S² = P² + Q² mit cos φ = P / S",
+          "formulas": [
+            {
+              "label": "Wirkleistung P (Einheit: W)",
+              "latex": "P = U \\cdot I \\cdot \\cos\\varphi"
+            },
+            {
+              "label": "Blindleistung Q (Einheit: var)",
+              "latex": "Q = U \\cdot I \\cdot \\sin\\varphi"
+            },
+            {
+              "label": "Scheinleistung S (Einheit: VA)",
+              "latex": "S = U \\cdot I = \\sqrt{P^2 + Q^2}"
+            },
+            {
+              "label": "Leistungsfaktor",
+              "latex": "\\cos\\varphi = \\frac{P}{S}"
+            }
+          ],
+          "callout": {
+            "variant": "tip",
+            "title": "Blindleistungskompensation in der Praxis",
+            "body": "Motoren und Trafos wirken induktiv. Um Leitungen zu entlasten, schaltet man Kondensatoren (kapazitiv) parallel, um cos φ nahe an 0,9 bis 1,0 zu bringen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "drehstrom-stern-dreieck",
+      "categoryId": "wechselstrom",
+      "title": "Drehstrom: Stern- & Dreieckschaltung",
+      "subtitle": "230 V / 400 V, Verkettungsfaktor √3 und Motor-Typenschild sicher lesen",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 8,
+      "tags": ["Drehstrom", "Sternschaltung", "Dreieckschaltung", "400 V", "230 V", "Wurzel 3", "Motor", "Typenschild", "L1", "L2", "L3"],
+      "keyTakeaway": "Im 400-V-Drehstromnetz gilt U_L = √3 · U_S (400 V ≈ 1,732 · 230 V). In Sternschaltung ist der Strom kleiner, in Dreieckschaltung liegen 400 V direkt am Strang.",
+      "summary": "Aufbau unseres dreiphasigen Netzes (120° Phasenverschiebung), vollständiger Vergleich von Stern- und Dreieckschaltung, Drehstromleistung und richtige Motor-Verschaltung.",
+      "sections": [
+        {
+          "heading": "Das 230/400-V-Drehstromnetz",
+          "paragraphs": [
+            "Drei Außenleiter (L1, L2, L3) führen sinusförmige Spannungen, die jeweils um 120° gegeneinander phasenverschoben sind. Zwischen einem Außenleiter und dem Neutralleiter (N) misst man 230 V (Strangspannung), zwischen zwei Außenleitern 400 V (Außenleiterspannung)."
+          ],
+          "diagramId": "star-delta",
+          "diagramCaption": "Sternschaltung (Y) mit Sternpunkt vs. Dreieckschaltung (Δ)",
+          "table": {
+            "caption": "Sternschaltung vs. Dreieckschaltung im direkten Vergleich",
+            "headers": ["Eigenschaft", "Sternschaltung (Y)", "Dreieckschaltung (Δ)"],
+            "rows": [
+              ["Spannung", "U_L = √3 · U_S  (Strang: 230 V)", "U_L = U_S  (Strang: 400 V)"],
+              ["Strom", "I_L = I_S", "I_L = √3 · I_S"],
+              ["Neutralleiter N", "Vorhanden (Sternpunkt)", "Nicht vorhanden"],
+              ["Leistung im Vergleich", "1/3 der Dreieckleistung", "3× so groß wie Sternschaltung"]
+            ]
+          }
+        },
+        {
+          "heading": "Drehstromleistung berechnen",
+          "formulas": [
+            {
+              "label": "Wirkleistung (gilt für Y UND Δ bei symmetrischer Last!)",
+              "latex": "P = \\sqrt{3} \\cdot U_{\\text{L}} \\cdot I_{\\text{L}} \\cdot \\cos\\varphi"
+            },
+            {
+              "label": "Scheinleistung",
+              "latex": "S = \\sqrt{3} \\cdot U_{\\text{L}} \\cdot I_{\\text{L}}"
+            }
+          ]
+        },
+        {
+          "heading": "Motor-Typenschild richtig deuten",
+          "bullets": [
+            "Angabe 230/400 V am Motor: Die Wicklung verträgt maximal 230 V → am normalen 400-V-Drehstromnetz MUSS er in STERN (Y) geschaltet werden! (Dreieck nur am 230-V-FU.)",
+            "Angabe 400/690 V am Motor: Die Wicklung verträgt 400 V → am 400-V-Netz darf er dauerhaft in DREIECK (Δ) laufen (und eignet sich für Stern-Dreieck-Anlauf)."
+          ],
+          "callout": {
+            "variant": "warning",
+            "title": "Häufige Prüfungsfalle!",
+            "body": "Wer einen 230/400-V-Motor direkt in Dreieck an 400 V anschließt, legt 400 V statt der zulässigen 230 V an jede Wicklung – der Motor überhitzt und brennt durch!"
+          }
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-ac-01",
+      "categoryId": "wechselstrom",
+      "articleId": "wechselgroessen-sinus",
+      "difficulty": "basis",
+      "question": "Welche Periodendauer T hat eine Wechselspannung mit der Netzfrequenz f = 50 Hz?",
+      "options": ["2 ms", "10 ms", "20 ms", "50 ms"],
+      "correctIndex": 2,
+      "explanation": "T = 1 / f = 1 / 50 Hz = 0,02 s = 20 ms."
+    },
+    {
+      "id": "q-ac-02",
+      "categoryId": "wechselstrom",
+      "articleId": "wechselgroessen-sinus",
+      "difficulty": "basis",
+      "question": "Welchen Scheitelwert (Spitzenwert) Û erreicht eine sinusförmige 230-V-Netzspannung?",
+      "options": ["ca. 163 V", "ca. 230 V", "ca. 325 V", "ca. 400 V"],
+      "correctIndex": 2,
+      "explanation": "Û = U · √2 = 230 V · 1,414 ≈ 325 V."
+    },
+    {
+      "id": "q-ac-03",
+      "categoryId": "wechselstrom",
+      "articleId": "wechselgroessen-sinus",
+      "difficulty": "basis",
+      "question": "Welchen Wert zeigt ein herkömmliches Multimeter im AC-Messbereich normalerweise an?",
+      "options": ["Den Mittelwert (0 V)", "Den Scheitelwert Û", "Den Effektivwert U", "Den Spitze-Spitze-Wert"],
+      "correctIndex": 2,
+      "explanation": "Wechselspannungsmessgeräte sind auf die Anzeige des Effektivwerts kalibriert (bei nicht-sinusförmigen Signalen braucht man True-RMS)."
+    },
+    {
+      "id": "q-ac-04",
+      "categoryId": "wechselstrom",
+      "articleId": "blindwiderstaende-leistung",
+      "difficulty": "fortgeschritten",
+      "question": "Wie verändert sich der induktive Blindwiderstand X_L einer Spule, wenn die Frequenz f erhöht wird?",
+      "options": [
+        "Er sinkt",
+        "Er steigt proportional zur Frequenz an",
+        "Er bleibt konstant",
+        "Er wird immer null"
+      ],
+      "correctIndex": 1,
+      "explanation": "X_L = 2 · π · f · L. Höhere Frequenz bedeutet höheren induktiven Blindwiderstand."
+    },
+    {
+      "id": "q-ac-05",
+      "categoryId": "wechselstrom",
+      "articleId": "blindwiderstaende-leistung",
+      "difficulty": "fortgeschritten",
+      "question": "Welche Maßeinheit wird für die Blindleistung Q verwendet?",
+      "options": ["Watt (W)", "Voltampere (VA)", "Voltampere reaktiv (var)", "Joule (J)"],
+      "correctIndex": 2,
+      "explanation": "Wirkleistung P in W, Scheinleistung S in VA und Blindleistung Q in var (Voltampere reaktiv)."
+    },
+    {
+      "id": "q-ac-06",
+      "categoryId": "wechselstrom",
+      "articleId": "blindwiderstaende-leistung",
+      "difficulty": "fortgeschritten",
+      "question": "Welchen Wert hat der Leistungsfaktor cos φ bei einem rein ohmschen Verbraucher (z. B. Heizstab)?",
+      "options": ["0", "0,5", "0,85", "1"],
+      "correctIndex": 3,
+      "explanation": "Bei rein ohmschen Lasten sind Strom und Spannung in Phase (φ = 0°), daher cos 0° = 1 und es entsteht keine Blindleistung."
+    },
+    {
+      "id": "q-ac-07",
+      "categoryId": "wechselstrom",
+      "articleId": "drehstrom-stern-dreieck",
+      "difficulty": "basis",
+      "question": "Um welchen Winkel sind die drei Außenleiter L1, L2 und L3 im Drehstromnetz zueinander phasenverschoben?",
+      "options": ["60°", "90°", "120°", "180°"],
+      "correctIndex": 2,
+      "explanation": "Eine volle Periode (360°) verteilt sich gleichmäßig auf drei Phasen: 360° / 3 = 120°."
+    },
+    {
+      "id": "q-ac-08",
+      "categoryId": "wechselstrom",
+      "articleId": "drehstrom-stern-dreieck",
+      "difficulty": "basis",
+      "question": "Welchen Zusammenhang gibt es zwischen Außenleiter- (400 V) und Strangspannung (230 V)?",
+      "options": ["Faktor 2", "Verkettungsfaktor √3 (≈ 1,732)", "Faktor √2 (≈ 1,414)", "Faktor π"],
+      "correctIndex": 1,
+      "explanation": "400 V / 230 V ≈ 1,732 = √3. Das ist der Verkettungsfaktor des Drehstromsystems."
+    },
+    {
+      "id": "q-ac-09",
+      "categoryId": "wechselstrom",
+      "articleId": "drehstrom-stern-dreieck",
+      "difficulty": "pruefung",
+      "question": "Ein Drehstrommotor trägt die Aufschrift „230 / 400 V“. Wie darf er direkt am normalen 400-V-Drehstromnetz betrieben werden?",
+      "options": [
+        "Nur in Dreieckschaltung (Δ)",
+        "Nur in Sternschaltung (Y)",
+        "Mit Stern-Dreieck-Anlauf bis in Dreieck",
+        "Gar nicht"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die niedrigere Zahl (230 V) ist die maximal zulässige Wicklungsspannung! Im 400-V-Netz darf er daher nur in Stern (Y) betrieben werden, damit je Strang 230 V anliegen."
+    },
+    {
+      "id": "q-ac-10",
+      "categoryId": "wechselstrom",
+      "articleId": "drehstrom-stern-dreieck",
+      "difficulty": "pruefung",
+      "question": "Wie ändert sich die Leistungsaufnahme eines symmetrischen Heizverbrauchers, wenn er von Stern- auf Dreieckschaltung am selben 400-V-Netz umgeschaltet wird?",
+      "options": [
+        "Sie bleibt gleich",
+        "Sie wird √3-mal so groß",
+        "Sie verdreifacht sich (3× größer)",
+        "Sie sinkt auf ein Drittel"
+      ],
+      "correctIndex": 2,
+      "explanation": "In Dreieckschaltung liegt an jedem Strang die √3-fache Spannung an, wodurch auch der Strangstrom √3-mal so groß wird → P_Δ = 3 · P_Y (deshalb dient der Stern-Anlauf zur Strombegrenzung!)."
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-ac-scheitelwert",
+      "categoryId": "wechselstrom",
+      "articleId": "wechselgroessen-sinus",
+      "difficulty": "basis",
+      "title": "Scheitelwert einer Sinusspannung",
+      "prompt": "Eine sinusförmige Wechselspannung hat einen Effektivwert von U = {{U}} V. Berechne den Scheitelwert Û in Volt.",
+      "hintLatex": "\\hat{U} = U \\cdot \\sqrt{2}",
+      "unit": "V",
+      "variables": {
+        "U": { "pick": [12, 24, 42, 110, 230, 400] }
+      },
+      "answerExpression": "U * sqrt(2)",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Formel", "latex": "\\hat{U} = U \\cdot \\sqrt{2}" },
+        { "label": "Einsetzen", "latex": "\\hat{U} = {{U}}\\,\\text{V} \\cdot 1{,}414 = {{answer:1}}\\,\\text{V}" }
+      ]
+    },
+    {
+      "id": "calc-ac-xl",
+      "categoryId": "wechselstrom",
+      "articleId": "blindwiderstaende-leistung",
+      "difficulty": "fortgeschritten",
+      "title": "Induktiver Blindwiderstand X_L",
+      "prompt": "Eine Spule mit der Induktivität L = {{L_mH}} mH liegt an einer Wechselspannung mit der Frequenz f = {{f}} Hz. Berechne den induktiven Blindwiderstand X_L in Ω.",
+      "hintLatex": "X_{\\text{L}} = 2 \\cdot \\pi \\cdot f \\cdot L",
+      "unit": "Ω",
+      "variables": {
+        "f": { "pick": [50, 60, 100, 200] },
+        "L_mH": { "pick": [20, 50, 80, 100, 150, 200, 250, 500] }
+      },
+      "derived": {
+        "L": "L_mH / 1000"
+      },
+      "answerExpression": "2 * pi * f * L",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Induktivität umrechnen", "text": "L = {{L_mH}} mH = {{L:3}} H" },
+        { "label": "Formel", "latex": "X_{\\text{L}} = 2 \\cdot \\pi \\cdot f \\cdot L" },
+        { "label": "Einsetzen", "latex": "X_{\\text{L}} = 2 \\cdot \\pi \\cdot {{f}}\\,\\text{Hz} \\cdot {{L:3}}\\,\\text{H} = {{answer:1}}\\,\\Omega" }
+      ]
+    },
+    {
+      "id": "calc-ac-wirkleistung",
+      "categoryId": "wechselstrom",
+      "articleId": "blindwiderstaende-leistung",
+      "difficulty": "fortgeschritten",
+      "title": "Einphasige Wirkleistung mit cos φ",
+      "prompt": "Ein einphasiges Gerät nimmt an U = {{U}} V einen Strom von I = {{I}} A bei einem Leistungsfaktor cos φ = {{cosphi:2}} auf. Berechne die Wirkleistung P in Watt.",
+      "hintLatex": "P = U \\cdot I \\cdot \\cos\\varphi",
+      "unit": "W",
+      "variables": {
+        "U": { "pick": [230] },
+        "I": { "pick": [2, 3.5, 4, 5, 6, 8, 10, 12] },
+        "cosphi": { "pick": [0.75, 0.8, 0.85, 0.9, 0.95] }
+      },
+      "derived": {
+        "S": "U * I"
+      },
+      "answerExpression": "U * I * cosphi",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Scheinleistung", "latex": "S = U \\cdot I = {{U}} \\cdot {{I}} = {{S:1}}\\,\\text{VA}" },
+        { "label": "Wirkleistung", "latex": "P = S \\cdot \\cos\\varphi = {{S:1}} \\cdot {{cosphi:2}} = {{answer:1}}\\,\\text{W}" }
+      ]
+    },
+    {
+      "id": "calc-drehstrom-p",
+      "categoryId": "wechselstrom",
+      "articleId": "drehstrom-stern-dreieck",
+      "difficulty": "pruefung",
+      "title": "Drehstrom-Wirkleistung in kW",
+      "prompt": "Ein Drehstrommotor hängt am 400-V-Netz, zieht einen Außenleiterstrom von I = {{I}} A und hat einen Leistungsfaktor cos φ = {{cosphi:2}}. Berechne die aufgenommene elektrische Wirkleistung P in kW.",
+      "hintLatex": "P = \\sqrt{3} \\cdot U \\cdot I \\cdot \\cos\\varphi \\qquad (\\text{W} \\div 1000 = \\text{kW})",
+      "unit": "kW",
+      "variables": {
+        "U": { "pick": [400] },
+        "I": { "pick": [4, 5.5, 6, 8, 10, 12, 15, 16, 20] },
+        "cosphi": { "pick": [0.8, 0.82, 0.85, 0.88, 0.9] }
+      },
+      "derived": {
+        "P_W": "sqrt(3) * U * I * cosphi"
+      },
+      "answerExpression": "P_W / 1000",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Formel", "latex": "P = \\sqrt{3} \\cdot U_{\\text{L}} \\cdot I_{\\text{L}} \\cdot \\cos\\varphi" },
+        { "label": "In Watt berechnen", "latex": "P = 1{,}732 \\cdot {{U}} \\cdot {{I}} \\cdot {{cosphi:2}} = {{P_W:0}}\\,\\text{W}" },
+        { "label": "In kW umrechnen", "text": "P = {{P_W:0}} W ÷ 1 000 = {{answer:2}} kW" }
+      ]
+    }
+  ]
+}
