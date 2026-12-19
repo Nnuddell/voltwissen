@@ -1,22 +1,30 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   Bookmark,
   Calculator,
   CheckCircle2,
   ClipboardCheck,
   Clock,
   GraduationCap,
+  HelpCircle,
   Info,
   Lightbulb,
+  X,
 } from 'lucide-react';
 import { CATEGORY_COLOR_CLASSES, DifficultyBadge } from '../components/CategoryMeta';
 import { Formula } from '../components/Formula';
 import { ElectroDiagram } from '../components/diagrams/ElectroDiagram';
+import {
+  detectFormulaSymbolsInArticle,
+  detectFormulaSymbolsInLatex,
+  type FormulaSymbolItem,
+} from '../content/symbols';
 import { useApp } from '../context/AppContext';
 import { navigate } from '../lib/router';
-import type { ArticleCallout } from '../types/content';
+import type { ArticleCallout, FormulaItem } from '../types/content';
 
 function CalloutBox({ callout }: { callout: ArticleCallout }) {
   const styles: Record<
@@ -56,11 +64,113 @@ function CalloutBox({ callout }: { callout: ArticleCallout }) {
   );
 }
 
+function FormulaCard({ item }: { item: FormulaItem }) {
+  const symbols = useMemo(() => detectFormulaSymbolsInLatex(item.latex), [item.latex]);
+  const [selectedSymbolId, setSelectedSymbolId] = useState<string | null>(null);
+  const selected: FormulaSymbolItem | undefined = selectedSymbolId
+    ? symbols.find((s) => s.id === selectedSymbolId)
+    : undefined;
+
+  return (
+    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-2.5">
+      {item.label && (
+        <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          {item.label}
+        </div>
+      )}
+      <Formula latex={item.latex} displayMode className="text-slate-900 dark:text-slate-100" />
+      {item.note && (
+        <div className="text-xs text-slate-500 dark:text-slate-400">{item.note}</div>
+      )}
+
+      {symbols.length > 0 && (
+        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 mr-0.5">
+              Zeichen:
+            </span>
+            {symbols.map((sym) => {
+              const active = sym.id === selectedSymbolId;
+              return (
+                <button
+                  key={sym.id}
+                  type="button"
+                  onClick={() => setSelectedSymbolId(active ? null : sym.id)}
+                  title={`Was bedeutet ${sym.name}?`}
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-xs transition cursor-pointer ${
+                    active
+                      ? 'border-amber-400 bg-amber-100/80 dark:bg-amber-900/50 text-amber-950 dark:text-amber-100'
+                      : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-amber-400/70'
+                  }`}
+                >
+                  <Formula latex={sym.latex} className="text-xs" />
+                  <span className="text-[10px] text-slate-400 font-semibold">?</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {selected && (
+            <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 p-3 text-xs space-y-1">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800">
+                    <Formula latex={selected.latex} />
+                  </span>
+                  <span className="font-bold text-slate-900 dark:text-slate-100">
+                    {selected.name}
+                  </span>
+                  {selected.unit && (
+                    <span className="px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium text-[11px]">
+                      {selected.unit}
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSymbolId(null)}
+                  aria-label="Erklärung schließen"
+                  className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
+                {selected.explanation}
+              </p>
+              {selected.example && (
+                <p className="text-slate-500 dark:text-slate-400">
+                  Beispiel: {selected.example}
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={() => navigate('/wissen/zeichen?tab=formeln')}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 hover:underline pt-0.5 cursor-pointer"
+              >
+                Alle Zeichen nachschlagen
+                <ArrowRight className="w-3 h-3" />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ArticlePage({ articleId }: { articleId: string }) {
   const { content, progress, toggleArticleRead, toggleBookmark, markArticleVisited } = useApp();
   const article = content.articleById[articleId];
+  const [showSymbolHelp, setShowSymbolHelp] = useState(false);
+
+  const articleSymbols = useMemo(
+    () => (article ? detectFormulaSymbolsInArticle(article) : []),
+    [article],
+  );
 
   useEffect(() => {
+    setShowSymbolHelp(false);
     if (article) {
       markArticleVisited(article.id);
     }
@@ -99,17 +209,33 @@ export function ArticlePage({ articleId }: { articleId: string }) {
           <ArrowLeft className="w-4 h-4" />
           {category ? category.shortTitle : 'Lexikon'}
         </button>
-        <button
-          onClick={() => toggleBookmark(article.id)}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold border transition cursor-pointer ${
-            isBookmarked
-              ? 'bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-900/40 dark:border-amber-700 dark:text-amber-300'
-              : 'bg-white border-slate-200 text-slate-600 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300'
-          }`}
-        >
-          <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-current' : ''}`} />
-          {isBookmarked ? 'Gespeichert' : 'Merken'}
-        </button>
+        <div className="flex items-center gap-2">
+          {articleSymbols.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowSymbolHelp((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold border transition cursor-pointer ${
+                showSymbolHelp
+                  ? 'bg-sky-50 border-sky-300 text-sky-700 dark:bg-sky-900/40 dark:border-sky-700 dark:text-sky-300'
+                  : 'bg-white border-slate-200 text-slate-600 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300'
+              }`}
+            >
+              <HelpCircle className="w-4 h-4" />
+              Zeichen ({articleSymbols.length})
+            </button>
+          )}
+          <button
+            onClick={() => toggleBookmark(article.id)}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold border transition cursor-pointer ${
+              isBookmarked
+                ? 'bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-900/40 dark:border-amber-700 dark:text-amber-300'
+                : 'bg-white border-slate-200 text-slate-600 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300'
+            }`}
+          >
+            <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-current' : ''}`} />
+            {isBookmarked ? 'Gespeichert' : 'Merken'}
+          </button>
+        </div>
       </div>
 
       {/* Article Header */}
@@ -146,6 +272,50 @@ export function ArticlePage({ articleId }: { articleId: string }) {
           </div>
           <p className="text-sm md:text-base leading-relaxed font-medium">{article.keyTakeaway}</p>
         </div>
+
+        {/* Collapsible Article Symbol Legend */}
+        {showSymbolHelp && articleSymbols.length > 0 && (
+          <div className="rounded-2xl border border-sky-200 dark:border-sky-800/70 bg-sky-50/60 dark:bg-sky-950/30 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+                Zeichen &amp; Symbole in diesem Artikel
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/wissen/zeichen?tab=formeln')}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 dark:text-sky-300 hover:underline cursor-pointer"
+              >
+                Komplette Übersicht
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {articleSymbols.map((sym) => (
+                <div
+                  key={sym.id}
+                  className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 flex items-start gap-2.5"
+                >
+                  <span className="shrink-0 min-w-[44px] text-center px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold text-sm">
+                    <Formula latex={sym.latex} />
+                  </span>
+                  <div className="min-w-0 text-xs space-y-0.5">
+                    <div className="font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                      {sym.name}
+                    </div>
+                    {sym.unit && (
+                      <div className="text-[11px] font-medium text-sky-700 dark:text-sky-400">
+                        {sym.unit}
+                      </div>
+                    )}
+                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {sym.explanation}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Sections */}
@@ -177,20 +347,7 @@ export function ArticlePage({ articleId }: { articleId: string }) {
             {section.formulas && section.formulas.length > 0 && (
               <div className="space-y-2.5">
                 {section.formulas.map((f, fIdx) => (
-                  <div
-                    key={fIdx}
-                    className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm"
-                  >
-                    {f.label && (
-                      <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-                        {f.label}
-                      </div>
-                    )}
-                    <Formula latex={f.latex} displayMode className="text-slate-900 dark:text-slate-100" />
-                    {f.note && (
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-1.5">{f.note}</div>
-                    )}
-                  </div>
+                  <FormulaCard key={fIdx} item={f} />
                 ))}
               </div>
             )}

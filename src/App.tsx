@@ -9,6 +9,7 @@ import { KnowledgePage } from './pages/KnowledgePage';
 import { PracticeHubPage } from './pages/PracticeHubPage';
 import { PracticeSessionPage } from './pages/PracticeSessionPage';
 import { ProgressSettingsPage } from './pages/ProgressSettingsPage';
+import { SymbolsPage } from './pages/SymbolsPage';
 
 function RouterOutlet() {
   const { pathname, query } = useHashRoute();
@@ -18,6 +19,8 @@ function RouterOutlet() {
     page = <DashboardPage />;
   } else if (pathname === '/wissen') {
     page = <KnowledgePage initialFocusSearch={query.get('focus') === 'search'} />;
+  } else if (pathname === '/wissen/zeichen') {
+    page = <SymbolsPage query={query} />;
   } else if (pathname.startsWith('/wissen/kategorie/')) {
     const id = decodeURIComponent(pathname.replace('/wissen/kategorie/', ''));
     page = <CategoryPage categoryId={id} />;

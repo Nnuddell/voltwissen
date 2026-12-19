@@ -5,8 +5,10 @@ import {
   CheckCircle2,
   PlusCircle,
   Search,
+  Shapes,
   X,
 } from 'lucide-react';
+import { CIRCUIT_SYMBOLS, FORMULA_SYMBOLS } from '../content/symbols';
 import { CATEGORY_COLOR_CLASSES, CategoryIcon, DifficultyBadge } from '../components/CategoryMeta';
 import { useApp } from '../context/AppContext';
 import { navigate } from '../lib/router';
@@ -84,6 +86,26 @@ export function KnowledgePage({ initialFocusSearch = false }: { initialFocusSear
           </button>
         )}
       </div>
+
+      {/* Quick access: Symbols & Formula Signs */}
+      <button
+        type="button"
+        onClick={() => navigate('/wissen/zeichen')}
+        className="w-full text-left rounded-2xl border border-amber-300/80 dark:border-amber-700/70 bg-gradient-to-r from-amber-50 to-sky-50 dark:from-amber-950/35 dark:to-sky-950/35 p-4 flex items-center justify-between gap-3 hover:border-amber-400 transition shadow-sm cursor-pointer"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/25 text-amber-700 dark:text-amber-300">
+            <Shapes className="w-5 h-5" />
+          </span>
+          <div className="min-w-0">
+            <div className="font-bold text-sm sm:text-base">Zeichen &amp; Symbole nachschlagen</div>
+            <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1">
+              {CIRCUIT_SYMBOLS.length} Schaltzeichen &amp; {FORMULA_SYMBOLS.length} Formelzeichen (U, η, τ, φ, γ, Ω …) zum Antippen
+            </p>
+          </div>
+        </div>
+        <ArrowRight className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
+      </button>
 
       {/* Filter Chips */}
       <div className="flex gap-2 overflow-x-auto pb-1">

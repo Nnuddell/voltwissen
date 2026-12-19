@@ -1,3 +1,8 @@
+import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { CIRCUIT_SYMBOLS, type CircuitSymbolId } from '../../content/symbols';
+import { navigate } from '../../lib/router';
+import { CircuitSymbolIcon } from './CircuitSymbolIcon';
 import type { DiagramId } from '../../types/content';
 
 interface ElectroDiagramProps {
@@ -371,62 +376,83 @@ function MultimeterMeasurementSvg() {
   );
 }
 
-function CircuitSymbolsSvg() {
-  return (
-    <svg viewBox="0 0 430 198" className="w-full max-w-md mx-auto" role="img" aria-label={DIAGRAM_LABELS['circuit-symbols']}>
-      {/* Row 1 */}
-      {/* Resistor */}
-      <g transform="translate(15, 22)">
-        <line x1="0" y1="22" x2="22" y2="22" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <rect x="22" y="11" width="46" height="22" className="fill-none stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <line x1="68" y1="22" x2="90" y2="22" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <text x="45" y="54" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-semibold" fontSize="11.5">Widerstand</text>
-      </g>
-      {/* Capacitor */}
-      <g transform="translate(160, 22)">
-        <line x1="0" y1="22" x2="38" y2="22" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <line x1="38" y1="6" x2="38" y2="38" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="3" />
-        <line x1="50" y1="6" x2="50" y2="38" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="3" />
-        <line x1="50" y1="22" x2="90" y2="22" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <text x="45" y="54" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-semibold" fontSize="11.5">Kondensator</text>
-      </g>
-      {/* Diode */}
-      <g transform="translate(305, 22)">
-        <line x1="0" y1="22" x2="30" y2="22" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <polygon points="30,8 30,36 56,22" className="fill-none stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <line x1="56" y1="8" x2="56" y2="36" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <line x1="56" y1="22" x2="90" y2="22" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <text x="45" y="54" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-semibold" fontSize="11.5">Diode</text>
-      </g>
+const CORE_CIRCUIT_IDS: CircuitSymbolId[] = [
+  'resistor',
+  'capacitor',
+  'inductor',
+  'led',
+  'lamp',
+  'switch-no',
+  'switch-nc',
+  'fuse',
+];
 
-      {/* Row 2 */}
-      {/* Lamp */}
-      <g transform="translate(15, 110)">
-        <line x1="0" y1="22" x2="27" y2="22" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <circle cx="45" cy="22" r="18" className="fill-none stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <line x1="32" y1="9" x2="58" y2="35" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <line x1="58" y1="9" x2="32" y2="35" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <line x1="63" y1="22" x2="90" y2="22" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.5" />
-        <text x="45" y="56" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-semibold" fontSize="11.5">Leuchte</text>
-      </g>
-      {/* NO contact (Schließer) */}
-      <g transform="translate(160, 110)">
-        <line x1="0" y1="22" x2="28" y2="22" className="stroke-emerald-600 dark:stroke-emerald-400" strokeWidth="2.5" />
-        <line x1="28" y1="22" x2="60" y2="6" className="stroke-emerald-600 dark:stroke-emerald-400" strokeWidth="2.5" />
-        <line x1="62" y1="22" x2="90" y2="22" className="stroke-emerald-600 dark:stroke-emerald-400" strokeWidth="2.5" />
-        <circle cx="28" cy="22" r="3" className="fill-emerald-600 dark:fill-emerald-400" />
-        <circle cx="62" cy="22" r="3" className="fill-emerald-600 dark:fill-emerald-400" />
-        <text x="45" y="56" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-semibold" fontSize="11.5">Schließer (13–14)</text>
-      </g>
-      {/* NC contact (Öffner) */}
-      <g transform="translate(305, 110)">
-        <line x1="0" y1="22" x2="28" y2="22" className="stroke-rose-600 dark:stroke-rose-400" strokeWidth="2.5" />
-        <line x1="28" y1="22" x2="64" y2="12" className="stroke-rose-600 dark:stroke-rose-400" strokeWidth="2.5" />
-        <line x1="60" y1="6" x2="60" y2="22" className="stroke-rose-600 dark:stroke-rose-400" strokeWidth="2.5" />
-        <line x1="60" y1="22" x2="90" y2="22" className="stroke-rose-600 dark:stroke-rose-400" strokeWidth="2.5" />
-        <text x="45" y="56" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-semibold" fontSize="11.5">Öffner (11–12)</text>
-      </g>
-    </svg>
+function InteractiveCircuitSymbols() {
+  const [selectedId, setSelectedId] = useState<CircuitSymbolId>('resistor');
+  const items = CORE_CIRCUIT_IDS.map(
+    (id) => CIRCUIT_SYMBOLS.find((s) => s.id === id)!,
+  ).filter(Boolean);
+  const selected = items.find((s) => s.id === selectedId) ?? items[0];
+
+  return (
+    <div className="space-y-3">
+      <div className="text-[11px] text-center font-medium text-slate-500 dark:text-slate-400">
+        Tippe ein Schaltzeichen an, um Name, Klemmen &amp; Bedeutung zu sehen
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {items.map((item) => {
+          const active = item.id === selected.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setSelectedId(item.id)}
+              className={`rounded-xl border p-2.5 text-center transition cursor-pointer flex flex-col items-center gap-1 ${
+                active
+                  ? 'border-amber-400 bg-amber-50/80 dark:bg-amber-950/35 text-slate-900 dark:text-slate-100 ring-1 ring-amber-400/50'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:border-amber-300'
+              }`}
+            >
+              <CircuitSymbolIcon id={item.id} className="w-full h-11" />
+              <span className="text-[11px] font-semibold leading-tight">{item.shortName}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/60 dark:bg-amber-950/25 p-3.5 text-sm space-y-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-bold text-slate-900 dark:text-slate-100">{selected.name}</span>
+          <span className="px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 dark:bg-amber-400 dark:text-slate-950 text-[11px] font-bold">
+            Kennbuchstabe: {selected.codeLetter}
+          </span>
+          {selected.terminals && (
+            <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+              Klemmen: {selected.terminals}
+            </span>
+          )}
+        </div>
+        <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+          {selected.explanation}
+        </p>
+        {selected.examTip && (
+          <p className="text-xs text-amber-800 dark:text-amber-300 font-medium pt-0.5">
+            Tipp: {selected.examTip}
+          </p>
+        )}
+      </div>
+
+      <div className="flex justify-center pt-1">
+        <button
+          type="button"
+          onClick={() => navigate('/wissen/zeichen?tab=schaltzeichen')}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+        >
+          Alle {CIRCUIT_SYMBOLS.length} Schaltzeichen &amp; Formelzeichen ansehen
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -456,7 +482,7 @@ export function ElectroDiagram({ id, caption }: ElectroDiagramProps) {
       case 'multimeter-measurement':
         return <MultimeterMeasurementSvg />;
       case 'circuit-symbols':
-        return <CircuitSymbolsSvg />;
+        return <InteractiveCircuitSymbols />;
     }
   };
 
