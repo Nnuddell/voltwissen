@@ -53,6 +53,14 @@
               ["CAT IV", "Quelle der Installation (Hausanschlusskasten, Zählerschrank, Freileitung)"]
             ]
           }
+        },
+        {
+          "heading": "Phantomspannungen & Genauigkeitsklassen",
+          "bullets": [
+            "Phantomspannungen erkennen: Ein hochohmiges Multimeter (10 MΩ) zeigt an parallel laufenden, abgeschalteten Adern oft 50–120 V kapazitive Einkopplung! Mit der Lastzuschaltung eines zweipoligen Spannungsprüfers (Duspol) bricht diese Schein-Spannung sofort zusammen.",
+            "Genauigkeitsklasse (z. B. Kl. 1,5 bei analogen Messwerken): Die maximale Abweichung beträgt ±1,5 % VOM MESSBEREICHSENDWERT (nicht vom abgelesenen Wert!). Deshalb Messbereich so wählen, dass der Zeiger möglichst im oberen Drittel steht.",
+            "True-RMS (Echteffektivwert): Für gedimmte Signale, Schaltnetzteile oder Frequenzumrichter immer ein True-RMS-Messgerät verwenden – einfache Mittelwert-Gleichrichter messen dort stark falsch."
+          ]
         }
       ]
     },
@@ -271,6 +279,56 @@
       ],
       "correctIndex": 1,
       "explanation": "Bei einem Drahtbruch unterbricht der Stromkreis zum Schütz genauso wie beim Drücken des AUS-Tasters – die Maschine läuft nicht unkontrolliert weiter oder an."
+    },
+    {
+      "id": "q-mt-11",
+      "categoryId": "messtechnik",
+      "articleId": "richtig-messen",
+      "difficulty": "pruefung",
+      "question": "Wozu dient die Lastzuschaltung (zwei Knöpfe gleichzeitig drücken) an einem zweipoligen Spannungsprüfer (Duspol)?",
+      "options": [
+        "Zur Beleuchtung des Displays",
+        "Zum sicheren Unterdrücken kapazitiver Phantomspannungen und zum kurzen Prüfen der RCD-Auslösung",
+        "Zum Messen von Widerständen",
+        "Zum Erhöhen der Spannung auf 400 V"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die zugeschaltete Last (niederohmiger als 10 MΩ) lässt eingekoppelte Schein-/Phantomspannungen sofort zusammenbrechen und kann bei L gegen PE den 30-mA-RCD kurz auslösen."
+    },
+    {
+      "id": "q-mt-12",
+      "categoryId": "messtechnik",
+      "articleId": "richtig-messen",
+      "difficulty": "fortgeschritten",
+      "question": "Ein analoges Voltmeter (Klasse 2,0) steht im Messbereich 300 V. Wie groß ist der maximal zulässige Anzeigefehler?",
+      "options": ["±2 V", "±6 V (2 % vom Messbereichsendwert)", "±1,5 V", "±0,2 V"],
+      "correctIndex": 1,
+      "explanation": "Die Genauigkeitsklasse bezieht sich auf den Messbereichsendwert (MBE): 2 % von 300 V = ±6 V – egal ob du 50 V oder 280 V abliest!"
+    },
+    {
+      "id": "q-mt-13",
+      "categoryId": "messtechnik",
+      "articleId": "richtig-messen",
+      "difficulty": "fortgeschritten",
+      "question": "Wann benötigt man ein True-RMS-Multimeter (Echteffektivwert)?",
+      "options": [
+        "Nur bei Gleichspannung",
+        "Bei nicht-sinusförmigen Wechselgrößen (z. B. Dimmer, Schaltnetzteil, Frequenzumrichter)",
+        "Nur zum Durchgangsprüfen",
+        "Bei jeder Batterieprüfung"
+      ],
+      "correctIndex": 1,
+      "explanation": "Einfache AC-Multimeter berechnen den Effektivwert nur korrekt für reine Sinusformen. Verzerrte Kurven erfordern True-RMS."
+    },
+    {
+      "id": "q-mt-14",
+      "categoryId": "messtechnik",
+      "articleId": "schaltzeichen-grundschaltungen",
+      "difficulty": "fortgeschritten",
+      "question": "Wie nennt man eine Beleuchtungsschaltung, mit der man eine Lampe von beliebig vielen Orten über Taster schaltet?",
+      "options": ["Serienschaltung", "Ausschaltung", "Stromstoßschaltung", "Spannungsteiler"],
+      "correctIndex": 2,
+      "explanation": "Bei der Stromstoßschaltung liegen beliebig viele Schließer-Taster parallel und steuern gemeinsam die Spule A1/A2 des Stromstoßschalters (Eltako)."
     }
   ],
   "calcTemplates": [

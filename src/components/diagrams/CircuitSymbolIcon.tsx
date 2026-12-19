@@ -190,6 +190,78 @@ export function CircuitSymbolIcon({
             <line x1="44" y1="48" x2="56" y2="48" stroke="#16a34a" strokeWidth="3.2" />
           </>
         );
+      case 'zener-diode':
+        return (
+          <>
+            <line x1="6" y1="30" x2="34" y2="30" stroke={stroke} strokeWidth={sw} />
+            <polygon points="34,14 34,46 62,30" fill="none" stroke={stroke} strokeWidth={sw} />
+            <polyline points="56,12 62,16 62,44 68,48" fill="none" className="stroke-fuchsia-500" strokeWidth="3.2" />
+            <line x1="62" y1="30" x2="94" y2="30" stroke={stroke} strokeWidth={sw} />
+          </>
+        );
+      case 'transistor-npn':
+        return (
+          <>
+            <circle cx="52" cy="30" r="22" fill="none" className="stroke-slate-400" strokeWidth="2" />
+            <line x1="12" y1="30" x2="40" y2="30" stroke={stroke} strokeWidth={sw} />
+            <line x1="40" y1="15" x2="40" y2="45" stroke={stroke} strokeWidth="3.5" />
+            <polyline points="40,22 60,12 60,4" fill="none" stroke={stroke} strokeWidth={sw} />
+            <polyline points="40,38 60,48 60,56" fill="none" stroke={stroke} strokeWidth={sw} />
+            <polygon points="51,47 60,48 56,40" className="fill-amber-500" />
+            <text x="16" y="24" fill={stroke} fontSize="8.5" fontWeight="700">B</text>
+            <text x="66" y="13" fill={stroke} fontSize="8.5" fontWeight="700">C</text>
+            <text x="66" y="53" fill={stroke} fontSize="8.5" fontWeight="700">E</text>
+          </>
+        );
+      case 'mosfet':
+        return (
+          <>
+            <line x1="12" y1="38" x2="36" y2="38" stroke={stroke} strokeWidth={sw} />
+            <line x1="36" y1="14" x2="36" y2="46" stroke={stroke} strokeWidth="2.8" />
+            {/* Broken channel */}
+            <line x1="44" y1="12" x2="44" y2="21" className="stroke-sky-500" strokeWidth="3" />
+            <line x1="44" y1="25" x2="44" y2="35" className="stroke-sky-500" strokeWidth="3" />
+            <line x1="44" y1="39" x2="44" y2="48" className="stroke-sky-500" strokeWidth="3" />
+            <polyline points="44,16 64,16 64,4" fill="none" stroke={stroke} strokeWidth={sw} />
+            <line x1="44" y1="30" x2="64" y2="30" stroke={stroke} strokeWidth="2.2" />
+            <polyline points="64,30 64,56" fill="none" stroke={stroke} strokeWidth={sw} />
+            <line x1="44" y1="44" x2="64" y2="44" stroke={stroke} strokeWidth={sw} />
+            <text x="16" y="32" fill={stroke} fontSize="8.5" fontWeight="700">G</text>
+            <text x="71" y="13" fill={stroke} fontSize="8.5" fontWeight="700">D</text>
+            <text x="71" y="52" fill={stroke} fontSize="8.5" fontWeight="700">S</text>
+          </>
+        );
+      case 'opamp':
+        return (
+          <>
+            <line x1="6" y1="20" x2="26" y2="20" stroke={stroke} strokeWidth={sw} />
+            <line x1="6" y1="40" x2="26" y2="40" stroke={stroke} strokeWidth={sw} />
+            <polygon points="26,8 26,52 74,30" fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+            <line x1="74" y1="30" x2="94" y2="30" stroke={stroke} strokeWidth={sw} />
+            <text x="34" y="24" fill={stroke} fontSize="11" fontWeight="800">+</text>
+            <text x="34" y="44" fill={stroke} fontSize="12" fontWeight="800">−</text>
+          </>
+        );
+      case 'pushbutton-no':
+        return (
+          <>
+            <line x1="6" y1="40" x2="32" y2="40" className="stroke-emerald-600 dark:stroke-emerald-400" strokeWidth={sw} />
+            <line x1="32" y1="40" x2="66" y2="18" className="stroke-emerald-600 dark:stroke-emerald-400" strokeWidth={sw} />
+            <line x1="68" y1="40" x2="94" y2="40" className="stroke-emerald-600 dark:stroke-emerald-400" strokeWidth={sw} />
+            <line x1="48" y1="29" x2="48" y2="10" className="stroke-slate-500" strokeWidth="1.8" strokeDasharray="3 2" />
+            <polyline points="40,10 56,10" fill="none" className="stroke-emerald-600 dark:stroke-emerald-400" strokeWidth="3" />
+          </>
+        );
+      case 'surge-protector':
+        return (
+          <>
+            <line x1="50" y1="4" x2="50" y2="16" stroke={stroke} strokeWidth={sw} />
+            <rect x="34" y="16" width="32" height="28" fill="none" className="stroke-amber-500" strokeWidth={sw} />
+            <polyline points="53,21 43,31 50,31 47,40 57,29 50,29" fill="none" className="stroke-amber-500" strokeWidth="2.2" strokeLinejoin="round" />
+            <line x1="50" y1="44" x2="50" y2="56" stroke="#16a34a" strokeWidth={sw} />
+            <line x1="40" y1="56" x2="60" y2="56" stroke="#16a34a" strokeWidth="2.5" />
+          </>
+        );
     }
   };
 

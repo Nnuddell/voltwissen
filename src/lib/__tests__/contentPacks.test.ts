@@ -13,8 +13,8 @@ function assertLatexValid(latex: string, context: string) {
 describe('built-in content packs', () => {
   const packs = getBuiltInPacks();
 
-  it('loads all 6 built-in packs and validates each schema', () => {
-    expect(packs.length).toBe(6);
+  it('loads all 11 built-in packs and validates each schema', () => {
+    expect(packs.length).toBe(11);
     for (const pack of packs) {
       const res = validateContentPack(pack);
       expect(res.valid, `Pack ${pack.packId}: ${!res.valid ? res.errors.join('; ') : ''}`).toBe(

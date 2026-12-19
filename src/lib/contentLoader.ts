@@ -13,7 +13,19 @@ import {
 } from '../types/content';
 
 const VALID_DIFFICULTIES: readonly Difficulty[] = ['basis', 'fortgeschritten', 'pruefung'];
-const VALID_COLORS = ['amber', 'sky', 'emerald', 'violet', 'rose', 'cyan', 'indigo', 'orange'];
+const VALID_COLORS = [
+  'amber',
+  'sky',
+  'emerald',
+  'violet',
+  'rose',
+  'cyan',
+  'indigo',
+  'orange',
+  'teal',
+  'lime',
+  'fuchsia',
+];
 const VALID_ICONS = [
   'zap',
   'git-branch',
@@ -24,6 +36,9 @@ const VALID_ICONS = [
   'book-open',
   'wrench',
   'lightbulb',
+  'cog',
+  'home',
+  'sun',
 ];
 const VALID_CALLOUTS = ['info', 'warning', 'exam', 'tip'];
 

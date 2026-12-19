@@ -244,6 +244,31 @@
             "title": "Typenschild-Falle beim Motor",
             "body": "Auf dem Typenschild eines Elektromotors steht immer die mechanisch abgegebene Nennleistung P_ab (z. B. 3 kW). Die elektrisch aufgenommene Leistung P_zu = P_ab / η ist also größer!"
           }
+        },
+        {
+          "heading": "Widerstand aus Leistung berechnen & Praxiswerte",
+          "paragraphs": [
+            "Bei rein ohmschen Geräten (z. B. Heizstab, Kochplatte) lässt sich der Betriebswiderstand direkt über U² / P bestimmen:"
+          ],
+          "formulas": [
+            {
+              "label": "Widerstand aus Nennspannung und Leistung",
+              "latex": "R = \\frac{U^2}{P}",
+              "note": "Bei 230 V: Ein 2 300-W-Heizgerät hat im Betrieb R = 230² / 2 300 = 23 Ω."
+            }
+          ],
+          "table": {
+            "caption": "Typische Leistungen im Haushalt & in der Werkstatt",
+            "headers": ["Gerät", "Typische Leistung P", "Strom an 230 V (ca.)"],
+            "rows": [
+              ["LED-Lampe", "5–15 W", "0,02–0,07 A"],
+              ["Laptop / Monitor", "40–100 W", "0,2–0,4 A"],
+              ["Bohrmaschine / Winkelschleifer", "600–2 000 W", "2,6–8,7 A"],
+              ["Wasserkocher / Heizlüfter", "2 000–2 400 W", "8,7–10,4 A"],
+              ["Waschmaschine (Heizphase)", "2 000–2 300 W", "8,7–10 A"],
+              ["Elektroherd (gesamt, Drehstrom)", "8 000–11 000 W", "3×12–16 A"]
+            ]
+          }
         }
       ]
     }
@@ -370,6 +395,52 @@
       "options": ["72 %", "85 %", "70 %", "170 %"],
       "correctIndex": 0,
       "explanation": "Bei in Reihe geschalteten Energiewandlern werden die Wirkungsgrade multipliziert: η_ges = 0,90 · 0,80 = 0,72 = 72 %."
+    },
+    {
+      "id": "q-gr-11",
+      "categoryId": "grundlagen",
+      "articleId": "leistung-arbeit-wirkungsgrad",
+      "difficulty": "fortgeschritten",
+      "question": "Welchen Betriebswiderstand R hat ein 230-V-Heizstab mit einer Nennleistung von 2 300 W?",
+      "latex": "R = \\frac{U^2}{P}",
+      "options": ["10 Ω", "23 Ω", "100 Ω", "230 Ω"],
+      "correctIndex": 1,
+      "explanation": "R = U² / P = (230 V)² / 2 300 W = 52 900 / 2 300 = 23 Ω."
+    },
+    {
+      "id": "q-gr-12",
+      "categoryId": "grundlagen",
+      "articleId": "strom-spannung-widerstand",
+      "difficulty": "basis",
+      "question": "Welchem Wert entsprechen 0,0047 F in der gebräuchlichen Einheit µF?",
+      "options": ["47 µF", "470 µF", "4 700 µF", "4,7 µF"],
+      "correctIndex": 2,
+      "explanation": "1 F = 1 000 000 µF (10⁶). Also 0,0047 · 10⁶ = 4 700 µF."
+    },
+    {
+      "id": "q-gr-13",
+      "categoryId": "grundlagen",
+      "articleId": "ohmsches-gesetz",
+      "difficulty": "fortgeschritten",
+      "question": "Warum zieht eine kalte Glühlampe beim Einschalten einen viel höheren Strom als im Dauerbetrieb?",
+      "options": [
+        "Weil der Schalter anfangs prellt",
+        "Weil der Wolfram-Glühdraht ein Kaltleiter (PTC) ist und kalt einen viel kleineren Widerstand hat",
+        "Weil die Netzspannung kurzzeitig auf 400 V springt",
+        "Weil der Neutralleiter fehlt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bei Zimmertemperatur ist der Widerstand einer Glühlampe etwa 10× kleiner als bei ca. 2 500 °C – deshalb fließt ein hoher Einschaltstromstoß."
+    },
+    {
+      "id": "q-gr-14",
+      "categoryId": "grundlagen",
+      "articleId": "leistung-arbeit-wirkungsgrad",
+      "difficulty": "pruefung",
+      "question": "Ein Gerät nimmt P_zu = 500 W auf und hat einen Wirkungsgrad von η = 75 %. Wie groß ist die Verlustleistung P_V?",
+      "options": ["75 W", "125 W", "375 W", "425 W"],
+      "correctIndex": 1,
+      "explanation": "P_ab = 500 W · 0,75 = 375 W. Die Verlustleistung ist P_V = P_zu − P_ab = 500 − 375 = 125 W."
     }
   ],
   "calcTemplates": [
@@ -476,6 +547,30 @@
         { "label": "Abgegebene Leistung", "latex": "P_{\\text{ab}} = P_{\\text{zu}} - P_{\\text{V}} = {{P_zu}} - {{P_V}} = {{P_ab}}\\,\\text{W}" },
         { "label": "Formel", "latex": "\\eta = \\frac{P_{\\text{ab}}}{P_{\\text{zu}}} \\cdot 100\\,\\%" },
         { "label": "Einsetzen", "latex": "\\eta = \\frac{{{P_ab}}}{{{P_zu}}} \\cdot 100\\,\\% = {{answer:1}}\\,\\text{\\%}" }
+      ]
+    },
+    {
+      "id": "calc-p-u2r",
+      "categoryId": "grundlagen",
+      "articleId": "leistung-arbeit-wirkungsgrad",
+      "difficulty": "fortgeschritten",
+      "title": "Widerstand eines Heizgeräts aus U & P",
+      "prompt": "Ein ohmsches Heizgerät für U = {{U}} V hat eine Nennleistung von P = {{P}} W. Berechne den Betriebswiderstand R in Ω.",
+      "hintLatex": "R = \\frac{U^2}{P}",
+      "unit": "Ω",
+      "variables": {
+        "U": { "pick": [12, 24, 230] },
+        "P": { "pick": [50, 100, 200, 500, 1000, 1500, 2000, 2300] }
+      },
+      "derived": {
+        "U2": "U * U"
+      },
+      "constraints": ["U2 / P >= 0.5", "U2 / P <= 200"],
+      "answerExpression": "U2 / P",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Formel umstellen", "latex": "P = \\frac{U^2}{R} \\;\\Rightarrow\\; R = \\frac{U^2}{P}" },
+        { "label": "Einsetzen", "latex": "R = \\frac{{{U}}^2}{{{P}}} = \\frac{{{U2}}}{{{P}}} = {{answer:2}}\\,\\Omega" }
       ]
     }
   ]

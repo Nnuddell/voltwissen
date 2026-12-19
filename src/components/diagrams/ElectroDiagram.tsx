@@ -23,6 +23,12 @@ const DIAGRAM_LABELS: Record<DiagramId, string> = {
   'tn-cs-network': 'Schematische Darstellung eines TN-C-S-Netzes mit Auftrennung von PEN in PE und N',
   'multimeter-measurement': 'Spannungsmessung parallel zum Verbraucher und Strommessung in Reihe',
   'circuit-symbols': 'Wichtige Schaltzeichen nach DIN EN 60617',
+  'self-holding-circuit': 'Schütz-Selbsthaltung mit Ausschaltvorrang (S0 Öffner, S1 Schließer, K1 Selbsthaltekontakt)',
+  'logic-gates': 'Sechs genormte IEC-Logikgatter: UND, ODER, NICHT, NAND, NOR und XOR',
+  'bathroom-zones': 'Schutzbereiche 0, 1 und 2 im Bad nach DIN VDE 0100-701',
+  'install-zones': 'Waagerechte und senkrechte Installationszonen nach DIN 18015-3',
+  'bridge-rectifier': 'B2U-Brückengleichrichter mit vier Dioden und Glättungskondensator',
+  'pv-wallbox-overview': 'Übersicht Photovoltaik-Anlage mit DC-SPD, Wechselrichter, Verteilung und Wallbox',
 };
 
 function UriTriangleSvg() {
@@ -456,6 +462,232 @@ function InteractiveCircuitSymbols() {
   );
 }
 
+function SelfHoldingCircuitSvg() {
+  return (
+    <svg viewBox="0 0 420 228" className="w-full max-w-md mx-auto" role="img" aria-label={DIAGRAM_LABELS['self-holding-circuit']}>
+      {/* Top +24V / L1 rail and bottom 0V / N rail */}
+      <line x1="40" y1="22" x2="380" y2="22" className="stroke-amber-500" strokeWidth="3" />
+      <text x="26" y="26" textAnchor="end" className="fill-amber-600 dark:fill-amber-400 font-bold" fontSize="11">L1</text>
+      <line x1="40" y1="204" x2="380" y2="204" className="stroke-sky-500" strokeWidth="3" />
+      <text x="26" y="208" textAnchor="end" className="fill-sky-600 dark:fill-sky-400 font-bold" fontSize="11">N</text>
+
+      {/* Main vertical path: S0 (NC) -> S1 (NO) -> K1 coil */}
+      <line x1="150" y1="22" x2="150" y2="42" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+      {/* S0 NC (11-12) */}
+      <line x1="150" y1="42" x2="142" y2="74" className="stroke-rose-600 dark:stroke-rose-400" strokeWidth="2.8" />
+      <line x1="142" y1="70" x2="154" y2="70" className="stroke-rose-600 dark:stroke-rose-400" strokeWidth="2.5" />
+      <line x1="136" y1="58" x2="122" y2="58" className="stroke-rose-500" strokeWidth="1.5" strokeDasharray="3 2" />
+      <line x1="122" y1="52" x2="122" y2="64" className="stroke-rose-500" strokeWidth="2" />
+      <text x="115" y="55" textAnchor="end" className="fill-rose-600 dark:fill-rose-400 font-bold" fontSize="11">S0 AUS</text>
+      <text x="115" y="68" textAnchor="end" className="fill-slate-500 dark:fill-slate-400" fontSize="10">Öffner 11–12</text>
+
+      {/* Node between S0 and S1/K1 */}
+      <line x1="150" y1="70" x2="150" y2="96" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+      <circle cx="150" cy="88" r="3.5" className="fill-slate-700 dark:fill-slate-200" />
+      <circle cx="150" cy="144" r="3.5" className="fill-slate-700 dark:fill-slate-200" />
+
+      {/* S1 NO (13-14) */}
+      <line x1="150" y1="96" x2="150" y2="104" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+      <line x1="150" y1="132" x2="136" y2="102" className="stroke-emerald-600 dark:stroke-emerald-400" strokeWidth="2.8" />
+      <line x1="142" y1="117" x2="122" y2="117" className="stroke-emerald-500" strokeWidth="1.5" strokeDasharray="3 2" />
+      <line x1="122" y1="111" x2="122" y2="123" className="stroke-emerald-500" strokeWidth="2" />
+      <text x="115" y="114" textAnchor="end" className="fill-emerald-600 dark:fill-emerald-400 font-bold" fontSize="11">S1 EIN</text>
+      <text x="115" y="127" textAnchor="end" className="fill-slate-500 dark:fill-slate-400" fontSize="10">Schließer 13–14</text>
+      <line x1="150" y1="132" x2="150" y2="158" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+
+      {/* Parallel self-holding contact K1 (13-14) */}
+      <polyline points="150,88 265,88 265,104" fill="none" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+      <line x1="265" y1="132" x2="251" y2="102" className="stroke-sky-600 dark:stroke-sky-400" strokeWidth="2.8" />
+      <text x="280" y="114" className="fill-sky-600 dark:fill-sky-400 font-bold" fontSize="11">K1 (Selbsthaltung)</text>
+      <text x="280" y="127" className="fill-slate-500 dark:fill-slate-400" fontSize="10">Hilfsschließer 13–14</text>
+      <polyline points="265,132 265,144 150,144" fill="none" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+
+      {/* K1 Coil */}
+      <rect x="128" y="158" width="44" height="28" rx="2" className="fill-amber-50 dark:fill-slate-800 stroke-amber-600 dark:stroke-amber-400" strokeWidth="2.5" />
+      <text x="150" y="177" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 font-bold" fontSize="12">K1</text>
+      <text x="180" y="167" className="fill-slate-500 dark:fill-slate-400" fontSize="10">A1</text>
+      <text x="180" y="186" className="fill-slate-500 dark:fill-slate-400" fontSize="10">A2</text>
+      <line x1="150" y1="186" x2="150" y2="204" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+
+      {/* Callout badge */}
+      <rect x="230" y="158" width="166" height="30" rx="6" className="fill-rose-50 dark:fill-rose-950/50 stroke-rose-300 dark:stroke-rose-700" strokeWidth="1.5" />
+      <text x="313" y="177" textAnchor="middle" className="fill-rose-700 dark:fill-rose-300 font-semibold" fontSize="10.5">Ausschaltvorrang + drahtbruchsicher</text>
+    </svg>
+  );
+}
+
+function LogicGatesSvg() {
+  const gates = [
+    { x: 18, y: 18, op: '&', neg: false, label: 'UND (AND)' },
+    { x: 154, y: 18, op: '≥1', neg: false, label: 'ODER (OR)' },
+    { x: 290, y: 18, op: '1', neg: true, label: 'NICHT (NOT)' },
+    { x: 18, y: 108, op: '&', neg: true, label: 'NAND' },
+    { x: 154, y: 108, op: '≥1', neg: true, label: 'NOR' },
+    { x: 290, y: 108, op: '=1', neg: false, label: 'XOR (Antivalenz)' },
+  ];
+  return (
+    <svg viewBox="0 0 420 198" className="w-full max-w-md mx-auto" role="img" aria-label={DIAGRAM_LABELS['logic-gates']}>
+      {gates.map((g) => (
+        <g key={g.label} transform={`translate(${g.x}, ${g.y})`}>
+          {/* Inputs */}
+          {g.label === 'NICHT (NOT)' ? (
+            <line x1="6" y1="28" x2="28" y2="28" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+          ) : (
+            <>
+              <line x1="6" y1="18" x2="28" y2="18" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+              <line x1="6" y1="38" x2="28" y2="38" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+            </>
+          )}
+          {/* Box */}
+          <rect x="28" y="6" width="52" height="44" rx="4" className="fill-indigo-50 dark:fill-slate-800 stroke-indigo-600 dark:stroke-indigo-400" strokeWidth="2.5" />
+          <text x="54" y="34" textAnchor="middle" className="fill-indigo-700 dark:fill-indigo-300 font-bold" fontSize="18">{g.op}</text>
+          {/* Negation circle */}
+          {g.neg && (
+            <circle cx="85" cy="28" r="5" className="fill-white dark:fill-slate-900 stroke-rose-600 dark:stroke-rose-400" strokeWidth="2.5" />
+          )}
+          {/* Output */}
+          <line x1={g.neg ? 90 : 80} y1="28" x2="108" y2="28" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+          <text x="54" y="70" textAnchor="middle" className="fill-slate-700 dark:fill-slate-200 font-semibold" fontSize="11.5">{g.label}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function BathroomZonesSvg() {
+  return (
+    <svg viewBox="0 0 430 225" className="w-full max-w-md mx-auto" role="img" aria-label={DIAGRAM_LABELS['bathroom-zones']}>
+      {/* Floor and ceiling */}
+      <line x1="20" y1="196" x2="410" y2="196" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="3" />
+      <line x1="40" y1="196" x2="40" y2="20" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="3" />
+      {/* Zone 1 (above tub up to 2.25 m) */}
+      <rect x="42" y="36" width="160" height="118" className="fill-amber-400/25 stroke-amber-500" strokeWidth="2" strokeDasharray="5 4" />
+      <text x="122" y="90" textAnchor="middle" className="fill-amber-800 dark:fill-amber-300 font-bold" fontSize="15">Bereich 1</text>
+      <text x="122" y="109" textAnchor="middle" className="fill-amber-700 dark:fill-amber-200" fontSize="10.5">IPX4 · max. 2,25 m Höhe</text>
+      {/* Zone 2 (+0.60 m right) */}
+      <rect x="202" y="36" width="90" height="160" className="fill-sky-400/20 stroke-sky-500" strokeWidth="2" strokeDasharray="5 4" />
+      <text x="247" y="90" textAnchor="middle" className="fill-sky-800 dark:fill-sky-300 font-bold" fontSize="14">Bereich 2</text>
+      <text x="247" y="109" textAnchor="middle" className="fill-sky-700 dark:fill-sky-200" fontSize="10">IPX4 · 0,60 m</text>
+      <text x="247" y="124" textAnchor="middle" className="fill-rose-600 dark:fill-rose-400 font-semibold" fontSize="9.5">keine 230V-Dose!</text>
+      {/* Outside zone */}
+      <rect x="292" y="36" width="110" height="160" className="fill-emerald-400/12 stroke-emerald-500" strokeWidth="1.5" strokeDasharray="4 4" />
+      <text x="347" y="90" textAnchor="middle" className="fill-emerald-700 dark:fill-emerald-300 font-bold" fontSize="12.5">Außenbereich</text>
+      <text x="347" y="108" textAnchor="middle" className="fill-emerald-700 dark:fill-emerald-300" fontSize="10">Steckdosen mit</text>
+      <text x="347" y="122" textAnchor="middle" className="fill-emerald-700 dark:fill-emerald-300" fontSize="10">RCD ≤ 30 mA</text>
+      {/* Zone 0 (inside tub) */}
+      <rect x="46" y="154" width="152" height="36" rx="4" className="fill-rose-500/30 stroke-rose-600" strokeWidth="2.5" />
+      <text x="122" y="172" textAnchor="middle" className="fill-rose-800 dark:fill-rose-200 font-bold" fontSize="13">Bereich 0</text>
+      <text x="122" y="185" textAnchor="middle" className="fill-rose-700 dark:fill-rose-200" fontSize="9.5">IPX7 · SELV ≤ 12 V AC</text>
+      {/* Tub rim */}
+      <polyline points="42,154 42,196 202,196 202,154" fill="none" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="3" />
+      {/* Height arrow */}
+      <line x1="28" y1="36" x2="28" y2="196" className="stroke-slate-500" strokeWidth="1.5" />
+      <text x="22" y="118" textAnchor="middle" transform="rotate(-90 22 118)" className="fill-slate-600 dark:fill-slate-300 font-semibold" fontSize="10.5">2,25 m</text>
+      {/* Width label */}
+      <text x="247" y="213" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-semibold" fontSize="11">0,60 m</text>
+      <line x1="202" y1="202" x2="292" y2="202" className="stroke-slate-500" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function InstallZonesSvg() {
+  return (
+    <svg viewBox="0 0 430 225" className="w-full max-w-md mx-auto" role="img" aria-label={DIAGRAM_LABELS['install-zones']}>
+      {/* Wall outline */}
+      <rect x="28" y="14" width="374" height="196" className="fill-slate-50 dark:fill-slate-900 stroke-slate-600 dark:stroke-slate-300" strokeWidth="2.5" />
+      {/* Horizontal zones */}
+      <rect x="29" y="28" width="372" height="28" className="fill-teal-500/20 stroke-teal-500" strokeWidth="1.5" strokeDasharray="5 4" />
+      <rect x="29" y="102" width="372" height="28" className="fill-teal-500/20 stroke-teal-500" strokeWidth="1.5" strokeDasharray="5 4" />
+      <rect x="29" y="168" width="372" height="28" className="fill-teal-500/20 stroke-teal-500" strokeWidth="1.5" strokeDasharray="5 4" />
+      {/* Vertical zones (left corner, door, right corner) */}
+      <rect x="38" y="15" width="22" height="194" className="fill-amber-500/20 stroke-amber-500" strokeWidth="1.5" strokeDasharray="5 4" />
+      <rect x="190" y="15" width="22" height="194" className="fill-amber-500/20 stroke-amber-500" strokeWidth="1.5" strokeDasharray="5 4" />
+      <rect x="370" y="15" width="22" height="194" className="fill-amber-500/20 stroke-amber-500" strokeWidth="1.5" strokeDasharray="5 4" />
+      {/* Door opening */}
+      <rect x="216" y="70" width="70" height="140" className="fill-slate-200 dark:fill-slate-800 stroke-slate-500" strokeWidth="2" />
+      <text x="251" y="145" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-semibold" fontSize="11">Tür</text>
+      {/* Labels */}
+      <text x="130" y="46" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 font-bold" fontSize="10.5">Obere Zone: 15–45 cm unter Decke</text>
+      <text x="130" y="120" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 font-bold" fontSize="10.5">Mitte: 100–130 cm</text>
+      <text x="130" y="186" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 font-bold" fontSize="10.5">Unten: 15–45 cm über Boden</text>
+      <text x="330" y="218" textAnchor="middle" className="fill-amber-700 dark:fill-amber-400 font-semibold" fontSize="10">Senkrechte Zonen: 10–30 cm ab Ecke / Tür</text>
+      {/* Socket/Switch dots */}
+      <circle cx="201" cy="116" r="5" className="fill-rose-500" />
+      <circle cx="201" cy="182" r="5" className="fill-sky-500" />
+    </svg>
+  );
+}
+
+function BridgeRectifierSvg() {
+  return (
+    <svg viewBox="0 0 430 185" className="w-full max-w-md mx-auto" role="img" aria-label={DIAGRAM_LABELS['bridge-rectifier']}>
+      {/* AC source */}
+      <circle cx="44" cy="92" r="20" className="fill-violet-50 dark:fill-slate-800 stroke-violet-500" strokeWidth="2.5" />
+      <text x="44" y="98" textAnchor="middle" className="fill-violet-600 dark:fill-violet-400 font-bold" fontSize="20">~</text>
+      <text x="44" y="130" textAnchor="middle" className="fill-slate-500 dark:fill-slate-400" fontSize="10.5">AC (z. B. 12 V)</text>
+      <polyline points="64,92 108,92 108,48 164,48" fill="none" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.2" />
+      <polyline points="64,92 108,92 108,136 164,136" fill="none" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.2" />
+      {/* Diamond bridge */}
+      <polygon points="164,92 214,42 264,92 214,142" fill="none" className="stroke-fuchsia-600 dark:stroke-fuchsia-400" strokeWidth="2.8" />
+      <circle cx="164" cy="92" r="3.5" className="fill-slate-800 dark:fill-slate-200" />
+      <circle cx="264" cy="92" r="3.5" className="fill-slate-800 dark:fill-slate-200" />
+      <circle cx="214" cy="42" r="3.5" className="fill-rose-500" />
+      <circle cx="214" cy="142" r="3.5" className="fill-slate-600 dark:fill-slate-300" />
+      <text x="214" y="96" textAnchor="middle" className="fill-fuchsia-700 dark:fill-fuchsia-300 font-bold" fontSize="12">4× Diode</text>
+      <text x="214" y="110" textAnchor="middle" className="fill-slate-500 dark:fill-slate-400" fontSize="9.5">(B2U)</text>
+      {/* Output + and - rails */}
+      <polyline points="214,42 390,42" fill="none" className="stroke-rose-600 dark:stroke-rose-400" strokeWidth="2.5" />
+      <polyline points="214,142 390,142" fill="none" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.5" />
+      {/* Smoothing capacitor C */}
+      <line x1="316" y1="42" x2="316" y2="85" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.2" />
+      <line x1="300" y1="85" x2="332" y2="85" className="stroke-sky-600 dark:stroke-sky-400" strokeWidth="3.5" />
+      <line x1="300" y1="97" x2="332" y2="97" className="stroke-sky-600 dark:stroke-sky-400" strokeWidth="3.5" />
+      <line x1="316" y1="97" x2="316" y2="142" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2.2" />
+      <text x="342" y="96" className="fill-sky-600 dark:fill-sky-400 font-bold" fontSize="11.5">C (Elko)</text>
+      {/* + / - terminals */}
+      <text x="398" y="46" className="fill-rose-600 dark:fill-rose-400 font-bold" fontSize="14">+</text>
+      <text x="398" y="146" className="fill-slate-600 dark:fill-slate-300 font-bold" fontSize="14">−</text>
+      <text x="355" y="170" textAnchor="middle" className="fill-slate-500 dark:fill-slate-400" fontSize="10.5">DC ≈ U_eff · √2 − 1,4 V</text>
+    </svg>
+  );
+}
+
+function PvWallboxOverviewSvg() {
+  const boxes = [
+    { x: 10, y: 26, w: 80, h: 52, title: 'PV-Module', sub: 'DC-String', cls: 'fill-lime-50 dark:fill-lime-950/40 stroke-lime-600 dark:stroke-lime-400' },
+    { x: 112, y: 26, w: 66, h: 52, title: 'DC-SPD', sub: 'Ü-Schutz', cls: 'fill-amber-50 dark:fill-amber-950/40 stroke-amber-500' },
+    { x: 200, y: 26, w: 94, h: 52, title: 'Wechselrichter', sub: 'DC → AC (MPPT)', cls: 'fill-sky-50 dark:fill-sky-950/40 stroke-sky-500' },
+    { x: 318, y: 26, w: 100, h: 52, title: 'Verteilung', sub: 'Zähler / RCD / LS', cls: 'fill-slate-100 dark:fill-slate-800 stroke-slate-500' },
+  ];
+  return (
+    <svg viewBox="0 0 430 165" className="w-full max-w-md mx-auto" role="img" aria-label={DIAGRAM_LABELS['pv-wallbox-overview']}>
+      {boxes.map((b) => (
+        <g key={b.title}>
+          <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="8" className={b.cls} strokeWidth="2" />
+          <text x={b.x + b.w / 2} y={b.y + 23} textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 font-bold" fontSize="11">{b.title}</text>
+          <text x={b.x + b.w / 2} y={b.y + 39} textAnchor="middle" className="fill-slate-600 dark:fill-slate-300" fontSize="9.5">{b.sub}</text>
+        </g>
+      ))}
+      {/* Connecting arrows */}
+      <line x1="90" y1="52" x2="112" y2="52" className="stroke-amber-500" strokeWidth="2.5" />
+      <line x1="178" y1="52" x2="200" y2="52" className="stroke-amber-500" strokeWidth="2.5" />
+      <line x1="294" y1="52" x2="318" y2="52" className="stroke-sky-500" strokeWidth="2.5" />
+      <text x="145" y="16" textAnchor="middle" className="fill-amber-600 dark:fill-amber-400 font-bold" fontSize="10">bis 1 000 V DC</text>
+      <text x="306" y="16" textAnchor="middle" className="fill-sky-600 dark:fill-sky-400 font-bold" fontSize="10">230/400 V AC</text>
+      {/* Branch down to Wallbox & Battery */}
+      <line x1="368" y1="78" x2="368" y2="104" className="stroke-sky-500" strokeWidth="2.5" />
+      <rect x="306" y="104" width="112" height="48" rx="8" className="fill-emerald-50 dark:fill-emerald-950/40 stroke-emerald-600 dark:stroke-emerald-400" strokeWidth="2" />
+      <text x="362" y="125" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 font-bold" fontSize="11">Wallbox (Typ 2)</text>
+      <text x="362" y="140" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300" fontSize="9.5">11 kW · RCD A+6mA DC</text>
+      {/* Branch to Home Storage */}
+      <line x1="247" y1="78" x2="247" y2="104" className="stroke-lime-600" strokeWidth="2.5" />
+      <rect x="184" y="104" width="108" height="48" rx="8" className="fill-lime-50 dark:fill-lime-950/40 stroke-lime-600 dark:stroke-lime-400" strokeWidth="2" />
+      <text x="238" y="125" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 font-bold" fontSize="11">Heimspeicher</text>
+      <text x="238" y="140" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300" fontSize="9.5">LiFePO4 · BMS</text>
+    </svg>
+  );
+}
+
 export function ElectroDiagram({ id, caption }: ElectroDiagramProps) {
   const renderSvg = () => {
     switch (id) {
@@ -483,6 +715,18 @@ export function ElectroDiagram({ id, caption }: ElectroDiagramProps) {
         return <MultimeterMeasurementSvg />;
       case 'circuit-symbols':
         return <InteractiveCircuitSymbols />;
+      case 'self-holding-circuit':
+        return <SelfHoldingCircuitSvg />;
+      case 'logic-gates':
+        return <LogicGatesSvg />;
+      case 'bathroom-zones':
+        return <BathroomZonesSvg />;
+      case 'install-zones':
+        return <InstallZonesSvg />;
+      case 'bridge-rectifier':
+        return <BridgeRectifierSvg />;
+      case 'pv-wallbox-overview':
+        return <PvWallboxOverviewSvg />;
     }
   };
 

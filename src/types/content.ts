@@ -7,7 +7,10 @@ export type CategoryIconName =
   | 'gauge'
   | 'book-open'
   | 'wrench'
-  | 'lightbulb';
+  | 'lightbulb'
+  | 'cog'
+  | 'home'
+  | 'sun';
 
 export type CategoryColor =
   | 'amber'
@@ -17,7 +20,10 @@ export type CategoryColor =
   | 'rose'
   | 'cyan'
   | 'indigo'
-  | 'orange';
+  | 'orange'
+  | 'teal'
+  | 'lime'
+  | 'fuchsia';
 
 export type DiagramId =
   | 'uri-triangle'
@@ -31,7 +37,13 @@ export type DiagramId =
   | 'five-safety-rules'
   | 'tn-cs-network'
   | 'multimeter-measurement'
-  | 'circuit-symbols';
+  | 'circuit-symbols'
+  | 'self-holding-circuit'
+  | 'logic-gates'
+  | 'bathroom-zones'
+  | 'install-zones'
+  | 'bridge-rectifier'
+  | 'pv-wallbox-overview';
 
 export const DIAGRAM_IDS: readonly DiagramId[] = [
   'uri-triangle',
@@ -46,6 +58,12 @@ export const DIAGRAM_IDS: readonly DiagramId[] = [
   'tn-cs-network',
   'multimeter-measurement',
   'circuit-symbols',
+  'self-holding-circuit',
+  'logic-gates',
+  'bathroom-zones',
+  'install-zones',
+  'bridge-rectifier',
+  'pv-wallbox-overview',
 ] as const;
 
 export type Difficulty = 'basis' | 'fortgeschritten' | 'pruefung';

@@ -184,6 +184,23 @@
             "title": "Sauber zeichnen spart Punkte",
             "body": "Skizziere in der Prüfung für jeden Vereinfachungsschritt ein kleines Ersatzschaltbild mit R₂₃ oder R₁₂₃. So behältst du den Überblick und sicherst Teilpunkte, selbst bei einem Tippfehler."
           }
+        },
+        {
+          "heading": "Durchgerechnetes Beispiel (R₁ in Reihe zu R₂ || R₃)",
+          "paragraphs": [
+            "Gegeben: U_ges = 24 V, R₁ = 20 Ω, R₂ = 60 Ω, R₃ = 30 Ω."
+          ],
+          "table": {
+            "caption": "Lösungsweg Schritt für Schritt",
+            "headers": ["Schritt", "Rechnung", "Ergebnis"],
+            "rows": [
+              ["1. Parallelblock R₂₃", "(60 · 30) / (60 + 30)", "20 Ω"],
+              ["2. Gesamtwiderstand", "R_ges = R₁ + R₂₃ = 20 + 20", "40 Ω"],
+              ["3. Gesamtstrom", "I_ges = 24 V / 40 Ω", "0,6 A"],
+              ["4. Teilspannungen", "U₁ = 0,6 · 20 = 12 V; U₂₃ = 24 − 12", "je 12 V"],
+              ["5. Zweigströme", "I₂ = 12 / 60 = 0,2 A; I₃ = 12 / 30 = 0,4 A", "Summe = 0,6 A ✓"]
+            ]
+          }
         }
       ]
     }
@@ -303,6 +320,61 @@
       "options": ["0,7 A", "1,1 A", "1,3 A", "4,2 A"],
       "correctIndex": 1,
       "explanation": "Nach der Knotenregel: I_zu = 2,4 + 1,8 = 4,2 A. Also I₄ = 4,2 − 3,1 = 1,1 A."
+    },
+    {
+      "id": "q-sc-11",
+      "categoryId": "schaltungen",
+      "articleId": "reihenschaltung",
+      "difficulty": "basis",
+      "question": "Was passiert in einer Reihenschaltung aus zwei Glühlampen, wenn eine Lampe durchbrennt (Unterbrechung)?",
+      "options": [
+        "Die zweite Lampe leuchtet doppelt so hell",
+        "Die zweite Lampe erlischt ebenfalls sofort",
+        "Die Spannung halbiert sich",
+        "Es fließt ein Kurzschlussstrom"
+      ],
+      "correctIndex": 1,
+      "explanation": "In der Reihenschaltung gibt es nur einen einzigen Strompfad – eine Unterbrechung öffnet den gesamten Stromkreis."
+    },
+    {
+      "id": "q-sc-12",
+      "categoryId": "schaltungen",
+      "articleId": "parallelschaltung",
+      "difficulty": "fortgeschritten",
+      "question": "Wie ändert sich der Gesamtwiderstand einer Parallelschaltung, wenn man einen weiteren Widerstand parallel dazuschaltet?",
+      "options": [
+        "Er wird größer",
+        "Er bleibt unverändert",
+        "Er wird immer kleiner",
+        "Er verdoppelt sich"
+      ],
+      "correctIndex": 2,
+      "explanation": "Jeder zusätzliche parallele Zweig bietet dem Strom einen weiteren Weg – der Gesamtleitwert steigt, also sinkt R_ges."
+    },
+    {
+      "id": "q-sc-13",
+      "categoryId": "schaltungen",
+      "articleId": "gemischte-schaltungen-kirchhoff",
+      "difficulty": "pruefung",
+      "question": "Was besagt die 2. Kirchhoffsche Regel (Maschenregel)?",
+      "options": [
+        "Der Strom ist in jedem Knoten null",
+        "In jedem geschlossenen Umlauf (Masche) ist die Summe aller Spannungen unter Berücksichtigung ihrer Richtung gleich null",
+        "Alle Widerstände sind gleich groß",
+        "Die Leistung addiert sich nur in Parallelschaltung"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Quellspannung entspricht stets der Summe der entlang der Masche abfallenden Teilspannungen: ∑ U = 0."
+    },
+    {
+      "id": "q-sc-14",
+      "categoryId": "schaltungen",
+      "articleId": "reihenschaltung",
+      "difficulty": "fortgeschritten",
+      "question": "In einer Reihenschaltung liegen R₁ = 100 Ω und R₂ = 300 Ω. An welchem Widerstand fällt die größere Spannung ab?",
+      "options": ["An R₁ (100 Ω)", "An R₂ (300 Ω) – genau 3× so viel", "An beiden exakt gleich", "Kommt auf die Stromrichtung an"],
+      "correctIndex": 1,
+      "explanation": "Bei gleichem Strom I gilt U = R · I: Am dreimal größeren Widerstand fällt auch die dreimal größere Teilspannung ab."
     }
   ],
   "calcTemplates": [
@@ -381,6 +453,30 @@
         { "label": "Zweigstrom I₁", "latex": "I_1 = \\frac{{{U}}\\,\\text{V}}{{{R1}}\\,\\Omega} = {{I1:2}}\\,\\text{A}" },
         { "label": "Zweigstrom I₂", "latex": "I_2 = \\frac{{{U}}\\,\\text{V}}{{{R2}}\\,\\Omega} = {{I2:2}}\\,\\text{A}" },
         { "label": "Knotenregel", "latex": "I_{\\text{ges}} = I_1 + I_2 = {{I1:2}} + {{I2:2}} = {{answer:2}}\\,\\text{A}" }
+      ]
+    },
+    {
+      "id": "calc-gemischt-rges",
+      "categoryId": "schaltungen",
+      "articleId": "gemischte-schaltungen-kirchhoff",
+      "difficulty": "pruefung",
+      "title": "Gesamtwiderstand gemischte Schaltung",
+      "prompt": "R₁ = {{R1}} Ω liegt in Reihe zu einer Parallelschaltung aus R₂ = {{R2}} Ω und R₃ = {{R3}} Ω. Berechne den Gesamtwiderstand R_ges in Ω.",
+      "hintLatex": "R_{\\text{ges}} = R_1 + \\frac{R_2 \\cdot R_3}{R_2 + R_3}",
+      "unit": "Ω",
+      "variables": {
+        "R1": { "pick": [10, 15, 20, 30, 50] },
+        "R2": { "pick": [20, 30, 40, 60, 100] },
+        "R3": { "pick": [30, 40, 60, 120, 150] }
+      },
+      "derived": {
+        "R23": "(R2 * R3) / (R2 + R3)"
+      },
+      "answerExpression": "R1 + R23",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Parallelblock R₂₃", "latex": "R_{23} = \\frac{{{R2}} \\cdot {{R3}}}{{{R2}} + {{R3}}} = {{R23:2}}\\,\\Omega" },
+        { "label": "Reihenschaltung", "latex": "R_{\\text{ges}} = R_1 + R_{23} = {{R1}} + {{R23:2}} = {{answer:2}}\\,\\Omega" }
       ]
     }
   ]

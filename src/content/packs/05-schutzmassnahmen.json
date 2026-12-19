@@ -168,6 +168,24 @@
             "title": "RCD schützt NICHT vor Überlast/Kurzschluss!",
             "body": "Ein reiner FI/RCD hat keinen Überstromauslöser – er muss immer mit einer passenden Vorsicherung oder einem LS-Schalter kombiniert werden (außer es ist ein kombinierter FI/LS = RCBO)."
           }
+        },
+        {
+          "heading": "Wirkung des Stroms auf den Menschen & Abschaltzeiten",
+          "table": {
+            "caption": "Körperdurchströmung (50 Hz AC) & max. Abschaltzeiten (230 V)",
+            "headers": ["Stromstärke (AC)", "Wirkung auf den Körper"],
+            "rows": [
+              ["~ 0,5–1 mA", "Wahrnehmungsschwelle (leichtes Kribbeln)"],
+              ["~ 10–15 mA", "Loslassgrenze (Muskelverkrampfung möglich)"],
+              ["~ 30 mA", "Atemnot / Gefahr bei längerer Einwirkung (RCD-Schutzgrenze!)"],
+              ["> 50 mA (ab ~0,2 s)", "Lebensgefahr: Herzkammerflimmern möglich"],
+              ["> 500 mA", "Sofortiges Herzkammerflimmern & innere Verbrennungen"]
+            ]
+          },
+          "bullets": [
+            "Maximale Abschaltzeit im 230-V-Endstromkreis (≤ 63 A): im TN-Netz max. 0,4 s · im TT-Netz max. 0,2 s.",
+            "Faustformel für den Körperwiderstand (trocken, Hand–Hand): ca. 1 000 Ω → bei 230 V fließen tödliche ~230 mA!"
+          ]
         }
       ]
     },
@@ -359,6 +377,51 @@
       "options": ["≤ 40 ms", "≤ 150 ms", "≤ 300 ms", "≤ 400 ms"],
       "correctIndex": 0,
       "explanation": "Bei 1 × I_ΔN gilt ≤ 300 ms, bei 5 × I_ΔN (150 mA) muss der RCD innerhalb von ≤ 40 ms abschalten!"
+    },
+    {
+      "id": "q-sm-13",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "schutzklassen-ls-rcd",
+      "difficulty": "fortgeschritten",
+      "question": "Bei ungefähr welcher Wechselstromstärke (50 Hz) liegt die sogenannte Loslassgrenze beim Menschen?",
+      "options": ["ca. 0,5 mA", "ca. 10–15 mA", "ca. 100 mA", "ca. 500 mA"],
+      "correctIndex": 1,
+      "explanation": "Ab ca. 10–15 mA AC verkrampft die Muskulatur so stark, dass man den unter Spannung stehenden Gegenstand nicht mehr selbst loslassen kann."
+    },
+    {
+      "id": "q-sm-14",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "schutzklassen-ls-rcd",
+      "difficulty": "pruefung",
+      "question": "Welche maximale Abschaltzeit fordert DIN VDE 0100-410 für einen 230-V-Steckdosenstromkreis (≤ 63 A) im TN-Netz?",
+      "options": ["0,1 s", "0,4 s", "1,0 s", "5,0 s"],
+      "correctIndex": 1,
+      "explanation": "TN-Netz 230 V: max. 0,4 s (TT-Netz 230 V: max. 0,2 s; Verteilerstromkreise im TN: max. 5 s)."
+    },
+    {
+      "id": "q-sm-15",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "schutzklassen-ls-rcd",
+      "difficulty": "basis",
+      "question": "Was ist ein RCBO (FI/LS-Kombischalter)?",
+      "options": [
+        "Ein reiner Überspannungsableiter",
+        "Ein Gerät, das RCD (Personenschutz) und LS-Schalter (Überlast/Kurzschluss) vereint",
+        "Ein Drehstromzähler",
+        "Eine Schmelzsicherung mit LED"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ein RCBO schützt einen Stromkreis gleichzeitig vor Fehlerströmen (I_ΔN) sowie Überlast und Kurzschluss."
+    },
+    {
+      "id": "q-sm-16",
+      "categoryId": "schutzmassnahmen",
+      "articleId": "schutzklassen-ls-rcd",
+      "difficulty": "fortgeschritten",
+      "question": "Welche Schutzart (IP) bedeutet „staubdicht und geschützt gegen Strahlwasser“?",
+      "options": ["IP44", "IP54", "IP65", "IP20"],
+      "correctIndex": 2,
+      "explanation": "1. Kennziffer 6 = staubdicht, 2. Kennziffer 5 = Strahlwasser aus beliebigem Winkel (typisch für Außenleuchten und Verteiler im Freien)."
     }
   ],
   "calcTemplates": [

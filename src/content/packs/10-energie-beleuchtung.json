@@ -1,0 +1,437 @@
+{
+  "packId": "10-energie-beleuchtung",
+  "title": "Energie, PV, Wallbox & Beleuchtung",
+  "description": "Lichttechnik (lm/lx/K), Photovoltaik-Grundlagen, E-Mobilität / Wallbox sowie Akkus & Batteriespeicher.",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "energie-beleuchtung",
+      "title": "Energie, PV & Beleuchtung",
+      "shortTitle": "PV, Wallbox & Licht",
+      "description": "Lumen/Lux/Kelvin, Photovoltaik, 11/22 kW Wallbox & Akkutechnik.",
+      "icon": "sun",
+      "color": "lime",
+      "order": 10
+    }
+  ],
+  "articles": [
+    {
+      "id": "lichttechnik-beleuchtung",
+      "categoryId": "energie-beleuchtung",
+      "title": "Lichttechnik: Lumen, Lux, Kelvin & LED-Treiber",
+      "subtitle": "Beleuchtung richtig planen, messen und dimmen",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Licht", "Lumen", "Lux", "Kelvin", "CRI", "Ra", "DALI", "Dimmer", "Beleuchtungsstärke", "LED-Treiber"],
+      "keyTakeaway": "Lumen (lm) = gesamte Lichtmenge der Lampe. Lux (lx = lm/m²) = was auf der Arbeitsfläche ankommt. Kelvin (K) = Lichtfarbe (2 700 K warm, 4 000 K neutral, 6 500 K kalt).",
+      "summary": "Die Grundgrößen der Lichttechnik (lm, lx, K, CRI, lm/W), empfohlene Beleuchtungsstärken nach Arbeitsstätte sowie Konstantstrom- vs. Konstantspannungs-LED-Treiber.",
+      "sections": [
+        {
+          "heading": "Grundgrößen der Lichttechnik",
+          "table": {
+            "caption": "Begriffe, die in jeder Beleuchtungsplanung vorkommen",
+            "headers": ["Größe", "Zeichen", "Einheit", "Bedeutung"],
+            "rows": [
+              ["Lichtstrom", "Φ", "Lumen (lm)", "Gesamt abgegebene sichtbare Lichtmenge einer Quelle"],
+              ["Beleuchtungsstärke", "E", "Lux (lx)", "Lichtstrom pro Fläche (E = Φ / A) – mit Luxmeter messbar"],
+              ["Farbtemperatur", "T_K", "Kelvin (K)", "2 700 K warmweiß · 4 000 K neutralweiß · 6 500 K tageslichtweiß"],
+              ["Farbwiedergabeindex", "CRI / R_a", "0 bis 100", "Wie natürlich Farben wirken (Wohnraum/Büro ≥ 80, Werkstatt/Druck ≥ 90)"],
+              ["Lichtausbeute", "η_L", "lm/W", "Effizienz (Glühlampe ≈ 12 lm/W · LED ≈ 100–150 lm/W)"]
+            ]
+          },
+          "formulas": [
+            {
+              "label": "Grundformel Beleuchtungsstärke",
+              "latex": "E = \\frac{\\Phi}{A} \\quad \\Leftrightarrow \\quad \\Phi = \\frac{E \\cdot A}{\\eta_{\\text{Bel}}}",
+              "note": "In der Praxis berücksichtigt η_Bel (Wirkungsgrad/Wartungsfaktor, z. B. 0,5–0,7) Verluste durch Wände, Decke und Alterung."
+            }
+          ]
+        },
+        {
+          "heading": "Typische Sollwerte & LED-Ansteuerung",
+          "bullets": [
+            "Richtwerte Beleuchtungsstärke: Flur/Lager 100–150 lx · Wohnzimmer 150–300 lx · Büro/Schreibtisch 500 lx · Feinwerkstatt/Elektronikplatz 750–1 000 lx.",
+            "Konstantstrom-Treiber (CC, z. B. 350 mA / 700 mA): LEDs in Reihe schalten! Niemals sekundär bei eingeschaltetem Treiber ab- oder anklemmen (hohe Leerlaufspannung zerstört LEDs!).",
+            "Konstantspannung-Netzteil (CV, z. B. 12 V / 24 V DC): LED-Streifen parallel schalten.",
+            "Steuerung: DALI (Digital Addressable Lighting Interface) ist der Standard für dimmbare Gebäude-Beleuchtungsanlagen (2-adriger Bus, polaritätsfrei)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photovoltaik-grundlagen",
+      "categoryId": "energie-beleuchtung",
+      "title": "Photovoltaik-Grundlagen & DC-Sicherheit",
+      "subtitle": "String-Spannung, MPPT, Wechselrichter und warum DC-Lichtbögen gefährlich sind",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 7,
+      "tags": ["Photovoltaik", "PV", "Solar", "String", "MPPT", "Wechselrichter", "DC-Lichtbogen", "Balkonkraftwerk", "800 VA"],
+      "keyTakeaway": "PV-Module liefern bei Licht IMMER Gleichspannung (in Reihe oft 600–1 000 V DC!). Gleichstrom hat keinen Nulldurchgang – deshalb niemals einen PV-Stecker unter Last ziehen!",
+      "summary": "Aufbau einer Photovoltaikanlage mit DC-SPD, Wechselrichter und Speicher, Gefahren hoher String-Gleichspannungen sowie Regeln für Steckersolargeräte.",
+      "sections": [
+        {
+          "heading": "Aufbau einer PV-Anlage",
+          "diagramId": "pv-wallbox-overview",
+          "diagramCaption": "Prinzip einer modernen PV-Anlage mit Überspannungsschutz, Speicher und Wallbox",
+          "bullets": [
+            "Reihenschaltung (String): Spannungen addieren sich (z. B. 15 Module × 40 V = 600 V DC), der Strom bleibt gleich. Achtung: Im Winter steigt die Leerlaufspannung U_OC deutlich!",
+            "Parallelschaltung zweier Strings: Spannung bleibt gleich, Ströme addieren sich.",
+            "Wechselrichter mit MPPT (Maximum Power Point Tracking): Sucht ständig den optimalen Arbeitspunkt aus Spannung und Strom und wandelt DC in netzsynchrones 230/400 V AC.",
+            "DC-Überspannungsschutz (SPD) und sauber verpresste MC4-Stecker (immer vom selben Hersteller!) verhindern Brände und Isolationsfehler."
+          ]
+        },
+        {
+          "heading": "Besondere Gefahr: DC-Lichtbogen",
+          "callout": {
+            "variant": "warning",
+            "title": "PV-Anlage lässt sich bei Tageslicht nicht „abschalten“!",
+            "body": "Solange Licht auf die Module fällt, liegt auf den DC-Leitungen volle Spannung an. Weil Gleichstrom keinen Nulldurchgang hat, erlischt ein gezogener Lichtbogen nicht von selbst! Immer erst AC/Wechselrichter trennen und lastfrei über DC-Trennschalter schalten."
+          }
+        },
+        {
+          "heading": "Steckersolargerät („Balkonkraftwerk“)",
+          "paragraphs": [
+            "Vereinfacht anmeldbare Anlagen in Deutschland dürfen maximal 800 VA Wechselrichter-Ausgangsleistung einspeisen (modulseitig bis 2 000 Wp). Überwachung auf eigene, sauber abgesicherte Leitung ist trotzdem wichtig."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallbox-emobilitaet",
+      "categoryId": "energie-beleuchtung",
+      "title": "Wallbox & E-Mobilität (11 kW / 22 kW)",
+      "subtitle": "Typ-2-Stecker, DC-Fehlerstromerkennung und § 14a EnWG",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 6,
+      "tags": ["Wallbox", "E-Auto", "Typ 2", "11 kW", "22 kW", "RCD Typ B", "6 mA DC", "14a EnWG", "CP", "PP"],
+      "keyTakeaway": "Jede Wallbox braucht eine eigene Zuleitung (Gleichzeitigkeitsfaktor 1!) und Schutz gegen glatte DC-Fehlerströme: RCD Typ B ODER Typ A + integrierte 6-mA-DC-Erkennung.",
+      "summary": "Ladeleistungen (3,7 / 11 / 22 kW), Aufbau des Typ-2-Steckers (CP/PP-Signale), Pflichten für RCD und Absicherung sowie Steuerbarkeit nach § 14a EnWG.",
+      "sections": [
+        {
+          "heading": "Ladeleistungen im Vergleich (AC)",
+          "table": {
+            "caption": "Gängige Wallbox-Klassen im Privathaushalt",
+            "headers": ["Leistung", "Phasen / Strom", "Typ. Absicherung", "Hinweis"],
+            "rows": [
+              ["3,7 kW", "1-phasig, 16 A", "B16 (2,5 mm² bei Länge)", "Langsames Laden (ca. 20 km/h)"],
+              ["11 kW", "3-phasig, 16 A", "3×B16 / C16", "Standard (Anmeldepflicht beim Netzbetreiber)"],
+              ["22 kW", "3-phasig, 32 A", "3×B32 / C32 (min. 6 mm²+)", "Genehmigungspflichtig durch Netzbetreiber!"]
+            ]
+          }
+        },
+        {
+          "heading": "Schutz, Typ-2-Kommunikation & § 14a EnWG",
+          "bullets": [
+            "Fehlerstromschutz: Ein Lader kann glatte Gleichfehlerströme verursachen. Deshalb entweder RCD Typ B in der Verteilung ODER RCD Typ A kombiniert mit einer zertifizierten 6-mA-DC-Fehlerstromerkennung (RDC-DD) in der Wallbox!",
+            "Typ-2-Stecker-Signalkontakte: CP (Control Pilot) regelt per PWM-Signal den erlaubten Ladestrom; PP (Proximity Pilot) erkennt über einen Widerstand die Strombelastbarkeit des Ladekabels.",
+            "§ 14a EnWG: Neu installierte Wallboxen über 4,2 kW müssen als steuerbare Verbrauchseinrichtung (dimmbar bei Netzengpass auf min. 4,2 kW) angebunden werden."
+          ],
+          "callout": {
+            "variant": "exam",
+            "title": "Keine Schuko-Steckdose für Dauerlast!",
+            "body": "Normale Schutzkontaktsteckdosen sind nicht für stundenlange 16-A-Dauerlast (3,7 kW) ausgelegt – es droht Überhitzung an den Kontakten. Für E-Autos immer eine Wallbox oder zumindest CEE-Camping/Drehstromdose nutzen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "akkus-batterien",
+      "categoryId": "energie-beleuchtung",
+      "title": "Akkus, Batteriespeicher & Verschaltung",
+      "subtitle": "Reihen- vs. Parallelschaltung von Zellen, Wh berechnen und BMS verstehen",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Akku", "Batterie", "Li-Ion", "LiFePO4", "Blei-Akku", "BMS", "Ah", "Wh", "Reihenschaltung", "Parallelschaltung"],
+      "keyTakeaway": "Zellen in REIHE = Spannung addiert sich (Kapazität Ah bleibt). Zellen PARALLEL = Kapazität Ah addiert sich (Spannung bleibt). Energiegehalt: E = U · Q_Ah (Wh)!",
+      "summary": "Zellverschaltung von Akkupacks, Energieberechnung in Wattstunden, Vergleich von Blei-, Li-Ion- und LiFePO4-Akkus sowie Aufgaben des Batterie-Management-Systems (BMS).",
+      "sections": [
+        {
+          "heading": "Zellen verschalten & Energiegehalt",
+          "formulas": [
+            {
+              "label": "Energiegehalt eines Akkus (Wattstunden)",
+              "latex": "E = U \\cdot Q_{\\text{Ah}} \\quad [\\text{Wh}]",
+              "note": "Beispiel: 18 V × 5 Ah = 90 Wh (ein 48-V-Speicher mit 100 Ah fasst 4 800 Wh = 4,8 kWh)."
+            }
+          ],
+          "bullets": [
+            "Reihenschaltung (z. B. „10S“): Spannungen addieren sich (10 × 3,6 V = 36 V), Kapazität in Ah bleibt gleich.",
+            "Parallelschaltung (z. B. „2P“): Kapazität Ah (und möglicher Strom) addieren sich, Spannung bleibt gleich."
+          ]
+        },
+        {
+          "heading": "Zellchemien im Überblick",
+          "table": {
+            "caption": "Wichtige Akkutechnologien",
+            "headers": ["Typ", "Nennspannung / Zelle", "Eigenschaften & Sicherheit"],
+            "rows": [
+              ["Blei-Säure / AGM", "2,0 V (6 Stück = 12 V)", "Günstig, schwer; Knallgas beim Laden (lüften!), keine Tiefentladung"],
+              ["Li-Ion (NMC)", "3,6–3,7 V (voll: 4,2 V)", "Hohe Energiedichte (E-Auto, Akkuwerkzeug); BMS zwingend nötig"],
+              ["LiFePO4 (LFP)", "3,2 V (voll: 3,65 V)", "Sehr zyklenfest & eigensicher – Standard für Heimspeicher!"]
+            ]
+          },
+          "callout": {
+            "variant": "tip",
+            "title": "Aufgabe des BMS (Batterie-Management-System)",
+            "body": "Überwacht jede Einzelzelle gegen Überladung, Tiefentladung, Überstrom und Übertemperatur und gleicht Spannungsunterschiede der Zellen aus (Balancing)."
+          }
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-eb-01",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "lichttechnik-beleuchtung",
+      "difficulty": "basis",
+      "question": "Welche Größe gibt an, wie viel Lichtstrom pro Quadratmeter auf einer Arbeitsfläche ankommt?",
+      "options": ["Lumen (lm)", "Lux (lx)", "Kelvin (K)", "Candela (cd)"],
+      "correctIndex": 1,
+      "explanation": "Die Beleuchtungsstärke E = Φ / A wird in Lux (lx = lm/m²) angegeben und mit einem Luxmeter gemessen."
+    },
+    {
+      "id": "q-eb-02",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "lichttechnik-beleuchtung",
+      "difficulty": "basis",
+      "question": "Welche Lichtfarbe entspricht etwa 2 700 Kelvin?",
+      "options": ["Kaltweiß / Tageslicht", "Neutralweiß", "Warmweiß (gemütlich)", "Blau"],
+      "correctIndex": 2,
+      "explanation": "2 700 K = warmweiß (Wohnraum), ca. 4 000 K = neutralweiß (Büro/Küche), ca. 6 500 K = tageslichtweiß."
+    },
+    {
+      "id": "q-eb-03",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "lichttechnik-beleuchtung",
+      "difficulty": "fortgeschritten",
+      "question": "Wie viele Lux werden für einen normalen Büroarbeitsplatz typischerweise empfohlen?",
+      "options": ["50 lx", "100 lx", "500 lx", "5 000 lx"],
+      "correctIndex": 2,
+      "explanation": "Nach Arbeitsstättenrichtlinie (ASR A3.4) sind für Büroarbeitsplätze 500 lx vorgesehen (Flur: 100 lx)."
+    },
+    {
+      "id": "q-eb-04",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "lichttechnik-beleuchtung",
+      "difficulty": "pruefung",
+      "question": "Warum dürfen LED-Module an einem eingeschalteten Konstantstrom-Treiber (CC) niemals sekundär angeklemmt werden?",
+      "options": [
+        "Weil sonst die Sicherung im Zähler auslöst",
+        "Weil der Treiber im Leerlauf die maximale Ausgangsspannung aufbaut und beim Anstecken die LED sofort zerstört",
+        "Weil der Strom dann rückwärts fließt",
+        "Weil LEDs Wechselstrom brauchen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ohne Last regelt der CC-Treiber hoch auf seine Maximalspannung. Schließt man dann die LEDs an, entlädt sich der Ausgangskondensator schlagartig über die LEDs → Defekt!"
+    },
+    {
+      "id": "q-eb-05",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "photovoltaik-grundlagen",
+      "difficulty": "pruefung",
+      "question": "Warum darf man eine PV-String-Steckverbindung (z. B. MC4) bei Sonnenschein niemals unter Last trennen?",
+      "options": [
+        "Weil der Stecker danach rostet",
+        "Weil Gleichstrom keinen Nulldurchgang hat und ein gefährlicher stehender DC-Lichtbogen entsteht",
+        "Weil der Wechselrichter sonst rückwärts lädt",
+        "Weil die Spannung auf 0 V fällt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hohe DC-Spannung (oft 600–1 000 V DC) erzeugt beim Trennen unter Last einen extrem heißen Lichtbogen, der Verbrennungen und Brände auslöst."
+    },
+    {
+      "id": "q-eb-06",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "photovoltaik-grundlagen",
+      "difficulty": "basis",
+      "question": "Was passiert mit Spannung und Strom, wenn 10 gleiche PV-Module in Reihe (zu einem String) geschaltet werden?",
+      "options": [
+        "Spannung bleibt gleich, Strom × 10",
+        "Spannung × 10, Strom bleibt gleich",
+        "Beide × 10",
+        "Beide bleiben gleich"
+      ],
+      "correctIndex": 1,
+      "explanation": "In der Reihenschaltung addieren sich die Modulspannungen, während der Stringstrom durch die Module gleich bleibt."
+    },
+    {
+      "id": "q-eb-07",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "photovoltaik-grundlagen",
+      "difficulty": "basis",
+      "question": "Wie hoch ist die maximal zulässige Wechselrichter-Ausgangsleistung für ein vereinfacht angemeldetes Steckersolargerät („Balkonkraftwerk“) in Deutschland?",
+      "options": ["300 VA", "600 VA", "800 VA", "2 000 VA"],
+      "correctIndex": 2,
+      "explanation": "Die vereinfachte Grenze für die Wechselrichter-Einspeiseleistung liegt bei 800 VA (modulseitig bis 2 000 Wp)."
+    },
+    {
+      "id": "q-eb-08",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "photovoltaik-grundlagen",
+      "difficulty": "fortgeschritten",
+      "question": "Wozu dient der MPPT-Regler im PV-Wechselrichter?",
+      "options": [
+        "Zum Messen der Dachneigung",
+        "Er regelt Spannung/Strom laufend auf den Punkt maximaler Leistungsausbeute",
+        "Er ersetzt den Fundamenterder",
+        "Er schaltet die Netzfrequenz auf 60 Hz um"
+      ],
+      "correctIndex": 1,
+      "explanation": "Maximum Power Point Tracking passt den Arbeitspunkt laufend an Einstrahlung und Temperatur an, um immer maximale Watt aus dem String zu holen."
+    },
+    {
+      "id": "q-eb-09",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "wallbox-emobilitaet",
+      "difficulty": "pruefung",
+      "question": "Welche RCD-Lösung ist beim Anschluss einer Wallbox zulässig?",
+      "options": [
+        "Ein einfacher RCD Typ AC",
+        "RCD Typ A allein ohne weitere Überwachung",
+        "RCD Typ B ODER RCD Typ A in Kombination mit 6-mA-DC-Fehlerstromerkennung",
+        "Gar kein RCD erforderlich"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wegen möglicher glatter DC-Fehlerströme im On-Board-Lader darf kein normaler Typ A allein verwendet werden."
+    },
+    {
+      "id": "q-eb-10",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "wallbox-emobilitaet",
+      "difficulty": "basis",
+      "question": "Wie hoch ist der Ladestrom pro Außenleiter bei einer dreiphasigen 11-kW-Wallbox am 400-V-Netz?",
+      "options": ["6 A", "10 A", "16 A", "32 A"],
+      "correctIndex": 2,
+      "explanation": "P = √3 · 400 V · 16 A ≈ 11 085 W ≈ 11 kW."
+    },
+    {
+      "id": "q-eb-11",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "wallbox-emobilitaet",
+      "difficulty": "fortgeschritten",
+      "question": "Welche Aufgabe hat der CP-Kontakt (Control Pilot) im Typ-2-Ladestecker?",
+      "options": [
+        "Erdung des Fahrzeugs",
+        "Kommunikation zwischen Wallbox und Auto (z. B. maximal zulässiger Ladestrom per PWM)",
+        "Übertragung von 400 V Drehstrom",
+        "Temperaturmessung des Asphalts"
+      ],
+      "correctIndex": 1,
+      "explanation": "Über das CP-PWM-Signal teilt die Wallbox dem Fahrzeug mit, wie viel Ampere es ziehen darf, und steuert den Ladestart."
+    },
+    {
+      "id": "q-eb-12",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "akkus-batterien",
+      "difficulty": "basis",
+      "question": "Zwei 12-V-Batterien mit je 50 Ah werden in Reihe geschaltet. Welche Gesamtwerte ergeben sich?",
+      "options": ["12 V / 100 Ah", "24 V / 50 Ah", "24 V / 100 Ah", "6 V / 50 Ah"],
+      "correctIndex": 1,
+      "explanation": "Reihenschaltung: Spannungen addieren sich (12 + 12 = 24 V), die Kapazität (50 Ah) bleibt gleich."
+    },
+    {
+      "id": "q-eb-13",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "akkus-batterien",
+      "difficulty": "basis",
+      "question": "Wie viel Energie speichert ein 18-V-Werkzeugakku mit 4 Ah Kapazität?",
+      "options": ["22 Wh", "4,5 Wh", "72 Wh", "180 Wh"],
+      "correctIndex": 2,
+      "explanation": "E = U · Q_Ah = 18 V · 4 Ah = 72 Wh."
+    },
+    {
+      "id": "q-eb-14",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "akkus-batterien",
+      "difficulty": "fortgeschritten",
+      "question": "Warum wird in modernen PV-Heimspeichern bevorzugt die LiFePO4-Chemie (LFP) eingesetzt?",
+      "options": [
+        "Weil sie nur 1 Jahr hält",
+        "Wegen hoher Zyklenfestigkeit, thermischer Sicherheit und fehlendem Kobalt",
+        "Weil sie kein BMS braucht",
+        "Weil sie beim Laden Knallgas erzeugt"
+      ],
+      "correctIndex": 1,
+      "explanation": "LiFePO4-Zellen sind deutlich eigensicherer als klassische NMC-Zellen und schaffen oft 6 000+ Ladezyklen."
+    },
+    {
+      "id": "q-eb-15",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "wallbox-emobilitaet",
+      "difficulty": "fortgeschritten",
+      "question": "Ab welcher Leistung müssen neu installierte private Wallboxen laut § 14a EnWG steuerbar angebunden sein?",
+      "options": ["Ab 1,0 kW", "Ab 2,3 kW", "Über 4,2 kW", "Erst ab 50 kW"],
+      "correctIndex": 2,
+      "explanation": "Steuerbare Verbrauchseinrichtungen (Wallbox, Wärmepumpe, Speicher) über 4,2 kW müssen bei drohender Netzüberlastung zeitweise auf min. 4,2 kW gedimmt werden können."
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-licht-lux",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "lichttechnik-beleuchtung",
+      "difficulty": "fortgeschritten",
+      "title": "Benötigten Lichtstrom (Lumen) berechnen",
+      "prompt": "Ein Raum mit einer Fläche von A = {{A}} m² soll eine Beleuchtungsstärke von E = {{E}} lx erreichen. Der Beleuchtungswirkungsgrad beträgt η_Bel = {{eta:2}}. Berechne den benötigten Gesamtlichtstrom Φ in Lumen (lm).",
+      "hintLatex": "\\Phi = \\frac{E \\cdot A}{\\eta_{\\text{Bel}}}",
+      "unit": "lm",
+      "variables": {
+        "A": { "pick": [12, 16, 20, 24, 30, 40, 50] },
+        "E": { "pick": [150, 300, 500, 750] },
+        "eta": { "pick": [0.5, 0.55, 0.6, 0.65, 0.7] }
+      },
+      "derived": {
+        "nutz": "E * A"
+      },
+      "answerExpression": "(E * A) / eta",
+      "answerDecimals": 0,
+      "steps": [
+        { "label": "Nutzlichtstrom", "text": "E × A = {{E}} lx × {{A}} m² = {{nutz}} lm" },
+        { "label": "Gesamtlichtstrom mit Wirkungsgrad", "latex": "\\Phi = \\frac{{{nutz}}}{{{eta:2}}} = {{answer:0}}\\,\\text{lm}" }
+      ]
+    },
+    {
+      "id": "calc-wallbox-ladezeit",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "wallbox-emobilitaet",
+      "difficulty": "basis",
+      "title": "Ladezeit eines E-Autos abschätzen",
+      "prompt": "In eine E-Auto-Batterie sollen E = {{E_kWh}} kWh Energie an einer {{P_kW}}-kW-Wallbox nachgeladen werden (vereinfacht ohne Ladeverluste). Berechne die Ladezeit t in Stunden (h).",
+      "hintLatex": "t = \\frac{E}{P}",
+      "unit": "h",
+      "variables": {
+        "E_kWh": { "pick": [22, 33, 44, 55, 66, 77] },
+        "P_kW": { "pick": [3.7, 11, 22] }
+      },
+      "answerExpression": "E_kWh / P_kW",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Formel", "latex": "t = \\frac{E}{P}" },
+        { "label": "Einsetzen", "latex": "t = \\frac{{{E_kWh}}\\,\\text{kWh}}{{{P_kW}}\\,\\text{kW}} = {{answer:2}}\\,\\text{h}" },
+        { "label": "Praxishinweis", "text": "Durch Ladeverluste (ca. 10 %) dauert es real etwas länger." }
+      ]
+    },
+    {
+      "id": "calc-akku-wh",
+      "categoryId": "energie-beleuchtung",
+      "articleId": "akkus-batterien",
+      "difficulty": "basis",
+      "title": "Energiegehalt (Wh) eines Akkupacks",
+      "prompt": "Ein Akkupack hat eine Nennspannung von U = {{U}} V und eine Kapazität von Q_Ah = {{Ah}} Ah. Berechne den Energiegehalt E in Wattstunden (Wh).",
+      "hintLatex": "E = U \\cdot Q_{\\text{Ah}}",
+      "unit": "Wh",
+      "variables": {
+        "U": { "pick": [12, 18, 24, 36, 48] },
+        "Ah": { "pick": [2.5, 4, 5, 10, 20, 50, 100] }
+      },
+      "answerExpression": "U * Ah",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Formel", "latex": "E = U \\cdot Q_{\\text{Ah}}" },
+        { "label": "Einsetzen", "latex": "E = {{U}}\\,\\text{V} \\cdot {{Ah}}\\,\\text{Ah} = {{answer:1}}\\,\\text{Wh}" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "packId": "09-gebaeudeinstallation",
+  "title": "Gebäudeinstallation & Normen",
+  "description": "Kabel & Leitungen, Verlegearten & Strombelastbarkeit, Schutzbereiche im Bad (VDE 0100-701), Installationszonen & Überspannungsschutz.",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "gebaeudeinstallation",
+      "title": "Gebäudeinstallation & Normen",
+      "shortTitle": "Installation",
+      "description": "NYM/NYY, Verlegearten, Bad-Schutzbereiche, Installationszonen, HES & SPD.",
+      "icon": "home",
+      "color": "teal",
+      "order": 9
+    }
+  ],
+  "articles": [
+    {
+      "id": "kabel-leitungen-typen",
+      "categoryId": "gebaeudeinstallation",
+      "title": "Kabel & Leitungen: NYM, NYY, H07V & Co.",
+      "subtitle": "Typenbezeichnungen sicher entschlüsseln und richtig einsetzen",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["NYM-J", "NYY-J", "H07V-U", "H07V-K", "H05VV-F", "H07RN-F", "Aderendhülse", "Leitungstypen", "Erdkabel"],
+      "keyTakeaway": "NYM-J darf NICHT im Erdreich und nicht dauerhaft im UV-Licht verlegt werden – dafür nutzt man NYY-J (schwarzer PVC-Mantel). Flexible Adern (-K / -F) brauchen in Schraubklemmen Aderendhülsen!",
+      "summary": "Übersicht aller wichtigen Leitungs- und Kabeltypen in der Gebäude- und Werkstattinstallation, Bedeutung von -J vs. -O sowie Regeln für Litzenleiter.",
+      "sections": [
+        {
+          "heading": "Die wichtigsten Typen im Überblick",
+          "table": {
+            "caption": "Gängige Kabel und Leitungen in Deutschland",
+            "headers": ["Typ", "Leiterart", "Einsatz / Wichtige Grenze"],
+            "rows": [
+              ["NYM-J", "Starr (re/rm), grauer Mantel", "Trockene, feuchte & nasse Räume, auf/unter Putz. NICHT im Erdreich, nicht UV-beständig!"],
+              ["NYY-J", "Starr, schwarzer Mantel", "Erdkabel (im Erdreich, Freien, Wasser, Beton) – UV-beständig"],
+              ["H07V-U", "Aderleitung starr (eindrähtig)", "Verdrahtung in Leerrohr & Verteilung (feste Verlegung)"],
+              ["H07V-K", "Aderleitung flexibel (feindrähtig)", "Schaltschrank-Verdrahtung – Aderendhülsen für Schraubklemmen!"],
+              ["H05VV-F", "Schlauchleitung flexibel", "Haushaltsgeräte in trockenen Räumen (z. B. Lampe, Staubsauger)"],
+              ["H07RN-F", "Gummischlauchleitung (schwer)", "Baustelle, Außenbereich, mechanische & ölige Beanspruchung"]
+            ]
+          }
+        },
+        {
+          "heading": "Bedeutung von -J und -O",
+          "bullets": [
+            "-J (z. B. NYM-J 3×1,5): MIT grün-gelbem Schutzleiter (PE).",
+            "-O (z. B. NYM-O 3×1,5): OHNE grün-gelben Schutzleiter (z. B. für geschaltete Adern oder SELV).",
+            "Aderendhülsen: Feindrähtige Leiter (H07V-K, H05VV-F) dürfen in normalen Schraubklemmen NIEMALS verzinnt werden (Lötzinn fließt unter Druck weg → Brandgefahr!)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verlegearten-strombelastbarkeit",
+      "categoryId": "gebaeudeinstallation",
+      "title": "Verlegearten & Strombelastbarkeit (I_B ≤ I_N ≤ I_Z)",
+      "subtitle": "Warum 1,5 mm² nicht immer mit B16 abgesichert werden darf",
+      "difficulty": "pruefung",
+      "readTimeMinutes": 7,
+      "tags": ["Verlegeart", "A1", "A2", "B1", "B2", "C", "E", "Strombelastbarkeit", "I_Z", "I_B", "Häufung", "Querschnitt"],
+      "keyTakeaway": "Die goldene Schutzbedingung lautet: Betriebsstrom I_B ≤ Nennstrom der Sicherung I_N ≤ zulässige Strombelastbarkeit der Leitung I_Z!",
+      "summary": "Referenz-Verlegearten (A1 bis E), die Schutzbedingung I_B ≤ I_N ≤ I_Z sowie Reduktionsfaktoren für Umgebungstemperatur und Leitungshäufung.",
+      "sections": [
+        {
+          "heading": "Die Grundbedingung der Leitungsabsicherung",
+          "formulas": [
+            {
+              "label": "Überlastschutz-Bedingung (DIN VDE 0100-430)",
+              "latex": "I_{\\text{B}} \\le I_{\\text{N}} \\le I_{\\text{Z}}",
+              "note": "I_B = Betriebsstrom der Last, I_N = Sicherung (z. B. 16 A), I_Z = Belastbarkeit der Leitung unter den echten Verlegebedingungen."
+            },
+            {
+              "label": "Korrekturfaktoren anwenden",
+              "latex": "I_{\\text{Z}} = I_{\\text{r}} \\cdot f_1 \\cdot f_2",
+              "note": "f₁ = Temperaturfaktor (Basis 30 °C Umgebung), f₂ = Häufungsfaktor (mehrere Leitungen nebeneinander erwärmen sich!)."
+            }
+          ]
+        },
+        {
+          "heading": "Wichtige Referenz-Verlegearten (DIN VDE 0298-4)",
+          "table": {
+            "caption": "Kurzübersicht – je schlechter die Wärmeabfuhr, desto kleiner I_Z!",
+            "headers": ["Art", "Beschreibung", "Typisches Beispiel"],
+            "rows": [
+              ["A1 / A2", "In wärmegedämmter Wand (Ader / mehradrig)", "Hohlwand mit Glaswolle (schlechteste Kühlung!)"],
+              ["B1 / B2", "Im Elektroinstallationsrohr auf/in Wand", "Leerrohr im Mauerwerk"],
+              ["C", "Direkt auf / in der Wand oder im Putz", "NYM-J direkt unter Putz (gute Wärmeabfuhr)"],
+              ["E", "Frei in Luft (z. B. Kabelpritsche / -rinne)", "Industriehalle auf Gitterrinne (beste Kühlung)"]
+            ]
+          },
+          "callout": {
+            "variant": "warning",
+            "title": "Wärmedämmung = dickerer Querschnitt!",
+            "body": "Bei 1,5 mm² Cu (2 belastete Adern) sinkt I_r in gedämmter Wand (A2) auf ca. 16 A – kommt auch nur eine zweite Leitung daneben (Häufung f₂ = 0,80), bleiben nur noch 12,8 A übrig → B16 ist unzulässig! Lösung: B13/B10 oder 2,5 mm²."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schutzbereiche-bad-vde-0100-701",
+      "categoryId": "gebaeudeinstallation",
+      "title": "Schutzbereiche im Bad (DIN VDE 0100-701)",
+      "subtitle": "Bereiche 0, 1 und 2, Schutzarten IPX7/IPX4 und RCD-Pflicht sicher beherrschen",
+      "difficulty": "pruefung",
+      "readTimeMinutes": 6,
+      "tags": ["Bad", "Feuchtraum", "VDE 0100-701", "Bereich 0", "Bereich 1", "Bereich 2", "IPX7", "IPX4", "SELV", "Steckdose"],
+      "keyTakeaway": "Im Bad gilt für ALLE Stromkreise ein 30-mA-RCD! In Bereich 0, 1 und 2 sind normale 230-V-Steckdosen komplett verboten.",
+      "summary": "Anschauliche Grafik und kompakte Tabelle der Badezimmer-Schutzbereiche 0, 1 und 2 mit allen Höhen, Abständen, IP-Schutzarten und zulässigen Betriebsmitteln.",
+      "sections": [
+        {
+          "heading": "Aufteilung der Schutzbereiche",
+          "diagramId": "bathroom-zones",
+          "diagramCaption": "Querschnitt Badewanne/Dusche nach DIN VDE 0100-701 (Bereich 0, 1 und 2)",
+          "table": {
+            "caption": "Grenzwerte & erlaubte Betriebsmittel",
+            "headers": ["Bereich", "Abmessung", "Min. IP", "Erlaubte Betriebsmittel"],
+            "rows": [
+              ["Bereich 0", "Innerhalb Wanne / Duschtasse", "IPX7", "Nur fest installiert, max. 12 V AC / 30 V DC SELV (Trafo außerhalb!)"],
+              ["Bereich 1", "Über Wanne/Dusche bis 2,25 m Höhe", "IPX4", "Fest installiert: Boiler, Durchlauferhitzer, Lüfter, SELV ≤ 25 V AC"],
+              ["Bereich 2", "0,60 m neben Bereich 1 (bis 2,25 m)", "IPX4", "Leuchten & Rasierersteckdosen (Schutztrenntrafo) – keine normalen 230V-Dosen!"],
+              ["Außerhalb", "Ab 0,60 m von Wanne/Dusche", "IPX1/IP44", "Normale Steckdosen & Schalter erlaubt (mit RCD ≤ 30 mA!)"]
+            ]
+          },
+          "callout": {
+            "variant": "exam",
+            "title": "Duschbereich ohne Duschwanne (bodengleich)!",
+            "body": "Ohne Wanne entfällt Bereich 0 (außer ggf. vertieft) und Bereich 1 reicht 1,20 m im Radius vom Brausekopf (bei fest montiertem Auslass). Alle Leitungen im Bad müssen zusätzlich über einen 30-mA-RCD geschützt sein."
+          }
+        }
+      ]
+    },
+    {
+      "id": "installationszonen-erdung-spd",
+      "categoryId": "gebaeudeinstallation",
+      "title": "Installationszonen, Erdung & Überspannungsschutz",
+      "subtitle": "DIN 18015-3 Maße, Haupterdungsschiene (HES) und SPD Typ 1 / 2 / 3",
+      "difficulty": "basis",
+      "readTimeMinutes": 6,
+      "tags": ["Installationszonen", "DIN 18015", "Erdung", "Fundamenterder", "HES", "Potentialausgleich", "SPD", "Überspannungsschutz", "Typ 1", "Typ 2", "Typ 3"],
+      "keyTakeaway": "Waagerechte Installationszonen liegen 15–45 cm unter Decke, 15–45 cm über Boden und 100–130 cm Mitte. Überspannungsschutz (SPD) ist seit VDE 0100-443 Pflicht!",
+      "summary": "Normmaße der Leitungsführung nach DIN 18015-3, Aufgaben des Schutzpotentialausgleichs (HES) sowie die dreistufige Überspannungsschutz-Kaskade SPD Typ 1, 2 und 3.",
+      "sections": [
+        {
+          "heading": "Installationszonen nach DIN 18015-3",
+          "diagramId": "install-zones",
+          "diagramCaption": "Normgerechte Zonen, damit später niemand beim Bohren eine Leitung trifft",
+          "bullets": [
+            "Waagerecht oben: 15–45 cm unterhalb der Decke (Vorzugsmaß 30 cm).",
+            "Waagerecht unten: 15–45 cm über Fertigfußboden (Vorzugsmaß 30 cm für Steckdosen).",
+            "Waagerecht Mitte (Arbeitsflächen/Küche): 100–130 cm über Boden (Vorzugsmaß 115 cm).",
+            "Senkrecht: 10–30 cm ab Raumecken, Türen und Fenstern (Schalter ca. 105 cm hoch)."
+          ]
+        },
+        {
+          "heading": "Erdung & Schutzpotentialausgleich (HES)",
+          "paragraphs": [
+            "Die Haupterdungsschiene (HES, früher PAS) verbindet den Fundamenterder / Tiefenerder mit dem PE-Leiter der Anlage sowie allen fremden leitfähigen Teilen (Wasser-, Gas-, Heizungsrohre, PV-Gestell, Blitzschutz). So können im Fehlerfall keine gefährlichen Berührungsspannungen zwischen Rohren und Gehäusen entstehen."
+          ]
+        },
+        {
+          "heading": "Überspannungsschutz (SPD Typ 1, 2, 3)",
+          "table": {
+            "caption": "Dreistufiges Schutzkonzept nach DIN VDE 0100-443 / -534",
+            "headers": ["Typ", "Stufe", "Einbauort", "Schützt vor"],
+            "rows": [
+              ["Typ 1", "Grobschutz (Blitzstromableiter)", "Vorzählerbereich (Zählerschrank)", "Direkte/nahe Blitzeinschläge (Freileitung/Blitzschutz)"],
+              ["Typ 2", "Mittelschutz (Überspannungsableiter)", "Unterverteilung / Zählerschrank", "Indirekte Blitze & Schalthandlungen (oft Kombi Typ 1+2)"],
+              ["Typ 3", "Feinschutz", "Kurz vor empfindlichen Geräten (Steckdose)", "Rest-Überspannungen für PC, TV, Heizungsregelung"]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-gi-01",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "kabel-leitungen-typen",
+      "difficulty": "basis",
+      "question": "Welches Kabel darf direkt im Erdreich und dauerhaft im UV-Licht im Freien verlegt werden?",
+      "options": ["NYM-J", "NYY-J", "H05VV-F", "H07V-U"],
+      "correctIndex": 1,
+      "explanation": "NYY-J (schwarzer PVC-Mantel) ist speziell als Erdkabel und für UV-Belastung im Außenbereich zugelassen – NYM-J nicht!"
+    },
+    {
+      "id": "q-gi-02",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "kabel-leitungen-typen",
+      "difficulty": "basis",
+      "question": "Wofür steht der Zusatz „-J“ bei der Leitung NYM-J 5×2,5?",
+      "options": [
+        "Mit grün-gelbem Schutzleiter (PE)",
+        "Ohne Schutzleiter",
+        "Nur für Jugendliche / Übung",
+        "Besonders hitzebeständig"
+      ],
+      "correctIndex": 0,
+      "explanation": "-J bedeutet mit grün-gelber PE-Ader; -O bedeutet ohne grün-gelbe Ader."
+    },
+    {
+      "id": "q-gi-03",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "kabel-leitungen-typen",
+      "difficulty": "basis",
+      "question": "Warum dürfen feindrähtige Kupferlitzen (z. B. H07V-K) vor Schraubklemmen NICHT verlötet (verzinnt) werden?",
+      "options": [
+        "Weil Zinn nicht leitet",
+        "Weil Lötzinn unter Klemmdruck „kriecht“ (fließt), die Klemme lockert und ein Brand entstehen kann",
+        "Weil es verboten ist, einen Lötkolben zu benutzen",
+        "Weil die Ader sonst dicker wird"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lötzinn gibt unter Feder-/Schraubdruck dauerhaft nach (Kaltfließen) → erhöhter Übergangswiderstand → Überhitzung/Brand. Stattdessen Aderendhülsen aufcrimpen!"
+    },
+    {
+      "id": "q-gi-04",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "verlegearten-strombelastbarkeit",
+      "difficulty": "pruefung",
+      "question": "Welche Grundbedingung muss beim Überlastschutz von Leitungen gelten?",
+      "options": [
+        "I_Z ≤ I_N ≤ I_B",
+        "I_B ≤ I_N ≤ I_Z",
+        "I_N ≤ I_B ≤ I_Z",
+        "I_B = 2 × I_Z"
+      ],
+      "correctIndex": 1,
+      "explanation": "Der Betriebsstrom I_B darf die Sicherung I_N nicht überlasten, und die Sicherung I_N darf nicht größer sein als die zulässige Strombelastbarkeit I_Z der Leitung."
+    },
+    {
+      "id": "q-gi-05",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "verlegearten-strombelastbarkeit",
+      "difficulty": "fortgeschritten",
+      "question": "Welche Verlegeart bietet die SCHLECHTESTE Wärmeabfuhr (niedrigste Strombelastbarkeit)?",
+      "options": ["Verlegeart E (frei in Luft)", "Verlegeart C (unter Putz)", "Verlegeart A1 / A2 (in wärmegedämmter Wand)", "Verlegeart B2 (Rohr im Mauerwerk)"],
+      "correctIndex": 2,
+      "explanation": "Wärmedämmung isoliert auch die Verlustwärme der Leitung – in A1/A2 ist die Strombelastbarkeit am geringsten."
+    },
+    {
+      "id": "q-gi-06",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "verlegearten-strombelastbarkeit",
+      "difficulty": "fortgeschritten",
+      "question": "Wie wirkt sich die Häufung (mehrere belastete Leitungen dicht gebündelt) auf I_Z aus?",
+      "options": [
+        "I_Z steigt deutlich",
+        "I_Z sinkt (Reduktionsfaktor f₂ < 1)",
+        "Kein Einfluss",
+        "Nur bei Gleichstrom relevant"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nebeneinanderliegende Leitungen heizen sich gegenseitig auf – der Häufungsfaktor reduziert die zulässige Strombelastbarkeit."
+    },
+    {
+      "id": "q-gi-07",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "schutzbereiche-bad-vde-0100-701",
+      "difficulty": "pruefung",
+      "question": "Welche Mindest-Schutzart ist für Betriebsmittel im Bereich 0 (innerhalb der Badewanne/Duschtasse) gefordert?",
+      "options": ["IPX1", "IPX4", "IPX5", "IPX7 (zeitweiliges Untertauchen)"],
+      "correctIndex": 3,
+      "explanation": "Im Bereich 0 können Betriebsmittel zeitweise unter Wasser stehen – daher IPX7 und maximal 12 V AC / 30 V DC SELV."
+    },
+    {
+      "id": "q-gi-08",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "schutzbereiche-bad-vde-0100-701",
+      "difficulty": "basis",
+      "question": "Wie breit ist der Schutzbereich 2 neben dem Bereich 1 (Badewanne/Dusche) nach DIN VDE 0100-701?",
+      "options": ["0,30 m", "0,60 m", "1,20 m", "2,25 m"],
+      "correctIndex": 1,
+      "explanation": "Bereich 2 erstreckt sich 0,60 m (60 cm) horizontal neben dem Bereich 1 und ebenfalls bis 2,25 m Höhe."
+    },
+    {
+      "id": "q-gi-09",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "schutzbereiche-bad-vde-0100-701",
+      "difficulty": "pruefung",
+      "question": "Dürfen im Schutzbereich 2 eines Badezimmers normale 230-V-Schutzkontaktsteckdosen montiert werden?",
+      "options": [
+        "Ja, wenn sie eine Klappe haben",
+        "Nein – normale 230-V-Steckdosen sind in Bereichen 0, 1 und 2 verboten",
+        "Ja, bis 10 A",
+        "Ja, ab 1,50 m Höhe"
+      ],
+      "correctIndex": 1,
+      "explanation": "In den Bereichen 0, 1 und 2 sind normale Steckdosen komplett verboten (Ausnahme in Bereich 2: Rasierersteckdose mit Schutztrennung)."
+    },
+    {
+      "id": "q-gi-10",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "schutzbereiche-bad-vde-0100-701",
+      "difficulty": "basis",
+      "question": "Welche Fehlerstromschutz-Anforderung gilt im Badezimmer (VDE 0100-701)?",
+      "options": [
+        "Nur für Steckdosen RCD 30 mA",
+        "Alle Stromkreise im Bad (auch Licht!) benötigen einen RCD ≤ 30 mA",
+        "RCD 300 mA reicht aus",
+        "Kein RCD nötig"
+      ],
+      "correctIndex": 1,
+      "explanation": "Durch Nässe und geringen Körperwiderstand gilt die 30-mA-RCD-Pflicht für alle durch den Raum führenden / darin versorgten Endstromkreise (Ausnahme: SELV/Schutztrennung)."
+    },
+    {
+      "id": "q-gi-11",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "installationszonen-erdung-spd",
+      "difficulty": "basis",
+      "question": "In welchem Höhenbereich verläuft die mittlere waagerechte Installationszone nach DIN 18015-3?",
+      "options": ["15–45 cm", "60–90 cm", "100–130 cm", "180–210 cm"],
+      "correctIndex": 2,
+      "explanation": "Obere Zone: 15–45 cm unter Decke · Mittlere Zone: 100–130 cm · Untere Zone: 15–45 cm über Boden."
+    },
+    {
+      "id": "q-gi-12",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "installationszonen-erdung-spd",
+      "difficulty": "basis",
+      "question": "Welche Aufgabe hat die Haupterdungsschiene (HES)?",
+      "options": [
+        "Spannung auf 400 V erhöhen",
+        "Alle Erdungs-, Schutzleiter- und leitfähigen Rohrsysteme auf ein gemeinsames Potential verbinden",
+        "Den Stromzähler ersetzen",
+        "Nur als Kabelhalter dienen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Der Schutzpotentialausgleich verhindert gefährliche Potentialunterschiede (Berührungsspannungen) zwischen z. B. Heizungsrohr und Schutzleiter."
+    },
+    {
+      "id": "q-gi-13",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "installationszonen-erdung-spd",
+      "difficulty": "fortgeschritten",
+      "question": "Welche SPD-Stufe schützt in der Unterverteilung / im Zählerschrank als Mittelschutz vor indirekten Blitzen und Schaltüberspannungen?",
+      "options": ["Typ 1 allein", "Typ 2", "Nur Typ 3", "LS-Schalter B16"],
+      "correctIndex": 1,
+      "explanation": "Typ 1 = Blitzstromableiter (Grobschutz), Typ 2 = Überspannungsableiter (Mittelschutz), Typ 3 = Geräteschutz (Feinschutz)."
+    },
+    {
+      "id": "q-gi-14",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "installationszonen-erdung-spd",
+      "difficulty": "basis",
+      "question": "Welchen Abstand ab einer Türzarge oder Raumecke haben senkrechte Installationszonen?",
+      "options": ["0–5 cm", "10–30 cm", "50–80 cm", "100–120 cm"],
+      "correctIndex": 1,
+      "explanation": "Senkrechte Installationszonen sind 20 cm breit und liegen zwischen 10 cm und 30 cm Abstand von Ecken, Türen und Fenstern."
+    },
+    {
+      "id": "q-gi-15",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "kabel-leitungen-typen",
+      "difficulty": "fortgeschritten",
+      "question": "Welche Leitung wählst du für eine raue Baustelle oder den mobilen Außeneinsatz einer Baumaschine?",
+      "options": ["H05VV-F", "H07RN-F (Gummischlauchleitung)", "NYM-J", "H07V-U"],
+      "correctIndex": 1,
+      "explanation": "H07RN-F (schwere Gummischlauchleitung) ist mechanisch hoch belastbar, flexibel, witterungs- und ölbeständig."
+    },
+    {
+      "id": "q-gi-16",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "schutzbereiche-bad-vde-0100-701",
+      "difficulty": "fortgeschritten",
+      "question": "Bis zu welcher Höhe über dem fertigen Fußboden reichen die Schutzbereiche 1 und 2 im Bad?",
+      "options": ["1,80 m", "2,00 m", "2,25 m", "3,00 m"],
+      "correctIndex": 2,
+      "explanation": "Sowohl Bereich 1 als auch Bereich 2 enden in einer Höhe von 2,25 m über dem fertigen Fußboden (sofern die Brause nicht höher sitzt)."
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-leitung-iz",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "verlegearten-strombelastbarkeit",
+      "difficulty": "pruefung",
+      "title": "Korrigierte Strombelastbarkeit I_Z berechnen",
+      "prompt": "Eine Leitung hat eine Tabellen-Strombelastbarkeit von I_r = {{I_r}} A. Durch höhere Umgebungstemperatur gilt der Faktor f₁ = {{f1:2}} und durch Häufung der Faktor f₂ = {{f2:2}}. Berechne die tatsächlich zulässige Belastbarkeit I_Z in Ampere.",
+      "hintLatex": "I_{\\text{Z}} = I_{\\text{r}} \\cdot f_1 \\cdot f_2",
+      "unit": "A",
+      "variables": {
+        "I_r": { "pick": [16, 19.5, 21, 24, 27, 32, 36] },
+        "f1": { "pick": [0.87, 0.91, 0.94, 1.0] },
+        "f2": { "pick": [0.7, 0.75, 0.8, 0.85] }
+      },
+      "answerExpression": "I_r * f1 * f2",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Formel", "latex": "I_{\\text{Z}} = I_{\\text{r}} \\cdot f_1 \\cdot f_2" },
+        { "label": "Einsetzen", "latex": "I_{\\text{Z}} = {{I_r:1}} \\cdot {{f1:2}} \\cdot {{f2:2}} = {{answer:2}}\\,\\text{A}" },
+        { "label": "Prüfungs-Check", "text": "Die gewählte Sicherung I_N muss kleiner oder gleich {{answer:2}} A sein!" }
+      ]
+    },
+    {
+      "id": "calc-absicherung-pmax",
+      "categoryId": "gebaeudeinstallation",
+      "articleId": "verlegearten-strombelastbarkeit",
+      "difficulty": "basis",
+      "title": "Maximale Leistung an einem 230-V-Stromkreis",
+      "prompt": "Ein einphasiger 230-V-Steckdosenstromkreis ist mit einem LS-Schalter {{I_N}} A abgesichert. Welche maximale Wirkleistung P_max (in Watt) darf bei rein ohmscher Last (cos φ = 1) dauerhaft angeschlossen werden?",
+      "hintLatex": "P_{\\max} = U \\cdot I_{\\text{N}}",
+      "unit": "W",
+      "variables": {
+        "I_N": { "pick": [10, 13, 16, 20] }
+      },
+      "answerExpression": "230 * I_N",
+      "answerDecimals": 0,
+      "steps": [
+        { "label": "Formel", "latex": "P_{\\max} = U \\cdot I_{\\text{N}}" },
+        { "label": "Einsetzen", "latex": "P_{\\max} = 230\\,\\text{V} \\cdot {{I_N}}\\,\\text{A} = {{answer:0}}\\,\\text{W}" }
+      ]
+    }
+  ]
+}

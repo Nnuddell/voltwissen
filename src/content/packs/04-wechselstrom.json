@@ -187,6 +187,19 @@
             "title": "Häufige Prüfungsfalle!",
             "body": "Wer einen 230/400-V-Motor direkt in Dreieck an 400 V anschließt, legt 400 V statt der zulässigen 230 V an jede Wicklung – der Motor überhitzt und brennt durch!"
           }
+        },
+        {
+          "heading": "Neutralleiterstrom & Sternpunktverschiebung",
+          "bullets": [
+            "Symmetrische Belastung (alle 3 Stränge gleich): Durch die 120°-Phasenverschiebung heben sich die Ströme im Sternpunkt gegenseitig auf → Neutralleiterstrom I_N = 0 A!",
+            "Unsymmetrische Belastung (z. B. Wohnung): Es fließt ein Ausgleichsstrom über N (bei rein ohmschen Lasten maximal so groß wie der größte Außenleiterstrom).",
+            "Neutralleiterbruch (N-Unterbrechung im Drehstromkreis!): Der Sternpunkt verschiebt sich – an schwach belasteten Stromkreisen können bis zu ~400 V anliegen und angeschlossene 230-V-Geräte sofort zerstören!"
+          ],
+          "callout": {
+            "variant": "exam",
+            "title": "Prüfungs-Regel: N immer zuerst verbinden!",
+            "body": "Beim Anklemmen eines 5-adrigen Verteilers oder Herdanschlusses den Neutralleiter N besonders sorgfältig auf festen Sitz prüfen und beim Abschalten allpolig (L1–L3 + N) trennen."
+          }
         }
       ]
     }
@@ -306,6 +319,52 @@
       ],
       "correctIndex": 2,
       "explanation": "In Dreieckschaltung liegt an jedem Strang die √3-fache Spannung an, wodurch auch der Strangstrom √3-mal so groß wird → P_Δ = 3 · P_Y (deshalb dient der Stern-Anlauf zur Strombegrenzung!)."
+    },
+    {
+      "id": "q-ac-11",
+      "categoryId": "wechselstrom",
+      "articleId": "drehstrom-stern-dreieck",
+      "difficulty": "fortgeschritten",
+      "question": "Wie groß ist der Neutralleiterstrom I_N in einer exakt symmetrisch belasteten Sternschaltung?",
+      "options": ["3 × I_L", "√3 × I_L", "0 A", "I_L"],
+      "correctIndex": 2,
+      "explanation": "Durch die 120° Phasenverschiebung summieren sich die drei gleich großen Ströme im Sternpunkt zu exakt 0 A."
+    },
+    {
+      "id": "q-ac-12",
+      "categoryId": "wechselstrom",
+      "articleId": "drehstrom-stern-dreieck",
+      "difficulty": "pruefung",
+      "question": "Was droht bei einem Neutralleiterbruch (N-Unterbrechung) in einem unsymmetrisch belasteten 230/400-V-Drehstromnetz?",
+      "options": [
+        "Alle Geräte schalten sicher auf 12 V",
+        "Sternpunktverschiebung – an einzelnen 230-V-Geräten können bis zu ~400 V auftreten und sie zerstören",
+        "Es ändert sich gar nichts",
+        "Die Frequenz springt auf 100 Hz"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die 230-V-Verbraucher hängen dann quasi in Reihe zwischen zwei Außenleitern (400 V): An den hochohmigen/kleinen Geräten fällt weit über 230 V ab!"
+    },
+    {
+      "id": "q-ac-13",
+      "categoryId": "wechselstrom",
+      "articleId": "blindwiderstaende-leistung",
+      "difficulty": "fortgeschritten",
+      "question": "Wie verändert sich der kapazitive Blindwiderstand X_C eines Kondensators, wenn die Frequenz steigt?",
+      "options": ["Er steigt linear", "Er sinkt umgekehrt proportional zur Frequenz", "Er bleibt gleich", "Er wird negativ"],
+      "correctIndex": 1,
+      "explanation": "X_C = 1 / (2 · π · f · C): Je höher die Frequenz f, desto leichter leitet der Kondensator den Wechselstrom (X_C sinkt)."
+    },
+    {
+      "id": "q-ac-14",
+      "categoryId": "wechselstrom",
+      "articleId": "blindwiderstaende-leistung",
+      "difficulty": "pruefung",
+      "question": "Eine R-L-Reihenschaltung hat R = 30 Ω und X_L = 40 Ω. Wie groß ist die Impedanz (Scheinwiderstand) Z?",
+      "latex": "Z = \\sqrt{R^2 + X_{\\text{L}}^2}",
+      "options": ["70 Ω", "50 Ω", "10 Ω", "35 Ω"],
+      "correctIndex": 1,
+      "explanation": "Pythagoras (3-4-5-Dreieck!): Z = √(30² + 40²) = √(900 + 1 600) = √2 500 = 50 Ω."
     }
   ],
   "calcTemplates": [
@@ -399,6 +458,30 @@
         { "label": "Formel", "latex": "P = \\sqrt{3} \\cdot U_{\\text{L}} \\cdot I_{\\text{L}} \\cdot \\cos\\varphi" },
         { "label": "In Watt berechnen", "latex": "P = 1{,}732 \\cdot {{U}} \\cdot {{I}} \\cdot {{cosphi:2}} = {{P_W:0}}\\,\\text{W}" },
         { "label": "In kW umrechnen", "text": "P = {{P_W:0}} W ÷ 1 000 = {{answer:2}} kW" }
+      ]
+    },
+    {
+      "id": "calc-ac-xc",
+      "categoryId": "wechselstrom",
+      "articleId": "blindwiderstaende-leistung",
+      "difficulty": "fortgeschritten",
+      "title": "Kapazitiver Blindwiderstand X_C",
+      "prompt": "Ein Kondensator mit C = {{C_uF}} µF liegt an einer Wechselspannung mit f = {{f}} Hz. Berechne den kapazitiven Blindwiderstand X_C in Ω.",
+      "hintLatex": "X_{\\text{C}} = \\frac{1}{2 \\cdot \\pi \\cdot f \\cdot C}",
+      "unit": "Ω",
+      "variables": {
+        "f": { "pick": [50, 60, 100] },
+        "C_uF": { "pick": [10, 22, 33, 47, 68, 100] }
+      },
+      "derived": {
+        "C": "C_uF / 1000000"
+      },
+      "answerExpression": "1 / (2 * pi * f * C)",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Kapazität umrechnen", "text": "C = {{C_uF}} µF = {{C_uF}} × 10⁻⁶ F" },
+        { "label": "Formel", "latex": "X_{\\text{C}} = \\frac{1}{2 \\cdot \\pi \\cdot f \\cdot C}" },
+        { "label": "Einsetzen", "latex": "X_{\\text{C}} = \\frac{1}{2 \\cdot \\pi \\cdot {{f}} \\cdot {{C_uF}} \\cdot 10^{-6}} = {{answer:1}}\\,\\Omega" }
       ]
     }
   ]

@@ -1,0 +1,463 @@
+{
+  "packId": "07-steuerungstechnik",
+  "title": "Steuerungstechnik, Digitaltechnik & SPS",
+  "description": "Schützschaltungen, Verriegelungen, Logikgatter, SPS-Grundlagen (FUP/KOP/ST) sowie Sensoren (PNP/NPN).",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "steuerungstechnik",
+      "title": "Steuerungstechnik & SPS",
+      "shortTitle": "Steuerung / SPS",
+      "description": "Schützschaltungen, Logikgatter, SPS-Zyklus, FUP/KOP & Sensoren (PNP/NPN).",
+      "icon": "wrench",
+      "color": "indigo",
+      "order": 7
+    }
+  ],
+  "articles": [
+    {
+      "id": "schuetzschaltungen-verriegelung",
+      "categoryId": "steuerungstechnik",
+      "title": "Schützschaltungen, Verriegelung & Zeitrelais",
+      "subtitle": "Selbsthaltung, Ausschaltvorrang, Wendeschütz und anzugs-/abfallverzögert",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 7,
+      "tags": ["Schütz", "Selbsthaltung", "Ausschaltvorrang", "Einschaltvorrang", "Wendeschütz", "Verriegelung", "Zeitrelais", "TON", "TOF"],
+      "keyTakeaway": "In jeder Schützschaltung mit Drehrichtungsumkehr ist eine gegenseitige Verriegelung Pflicht – sonst entsteht beim Umschalten ein direkter Phasenkurzschluss!",
+      "summary": "Aufbau der Selbsthaltung mit Aus-/Einschaltvorrang, die drei Verriegelungsarten bei Wendeschützschaltungen sowie anzugs- und abfallverzögerte Zeitrelais.",
+      "sections": [
+        {
+          "heading": "Selbsthaltung mit Ausschaltvorrang",
+          "paragraphs": [
+            "Drückt man den Taster S1 (Schließer, 13–14), zieht die Schützspule K1 (A1–A2) an. Der parallel zu S1 liegende Hilfsschließer K1 (13–14) überbrückt den Taster – das Schütz hält sich selbst, bis S0 (Öffner, 11–12) unterbricht."
+          ],
+          "diagramId": "self-holding-circuit",
+          "diagramCaption": "Steuerstromkreis: Selbsthaltung mit Ausschaltvorrang und drahtbruchsicherem Öffner S0",
+          "bullets": [
+            "Ausschaltvorrang (Standard für Sicherheit): S0 liegt in Reihe VOR der Parallelschaltung aus S1 und K1. Drückt man EIN und AUS gleichzeitig, bleibt die Anlage AUS.",
+            "Einschaltvorrang: S0 liegt nur im Selbsthaltezweig in Reihe zu K1. Werden beide Taster gleichzeitig gedrückt, zieht K1 dennoch an (selten, nur in Sonderfällen)."
+          ]
+        },
+        {
+          "heading": "Wendeschützschaltung & Verriegelungsarten",
+          "paragraphs": [
+            "Für Links-/Rechtslauf eines Drehstrommotors vertauscht das zweite Schütz genau zwei Außenleiter (z. B. L1 und L3). Würden beide Schütze gleichzeitig anziehen, gäbe es einen satten 400-V-Kurzschluss!"
+          ],
+          "table": {
+            "caption": "Die drei Ebenen der gegenseitigen Verriegelung",
+            "headers": ["Art", "Wie wird verriegelt?", "Bemerkung"],
+            "rows": [
+              ["Schützverriegelung", "Öffner (21–22) von K2 liegt vor Spule K1 und umgekehrt", "Mindeststandard in der Praxis"],
+              ["Tasterverriegelung", "Doppeltaster (Schließer + Öffner) schaltet erst Gegen-Schütz ab", "Erlaubt direktes Umschalten ohne AUS"],
+              ["Mechanische Verriegelung", "Kunststoffschieber zwischen K1 und K2 blockiert beide Anker", "Höchste Sicherheit (auch bei hängendem Kontakt)"]
+            ]
+          },
+          "callout": {
+            "variant": "exam",
+            "title": "Typische Prüfungsfrage!",
+            "body": "Warum reicht die Tasterverriegelung allein bei schweren Motoren nicht? Weil bei einem verschweißten (klebenden) Hauptkontakt das Schütz nicht abfällt – deshalb immer zusätzlich Schützverriegelung (und ideal mechanische Verriegelung) nutzen!"
+          }
+        },
+        {
+          "heading": "Zeitrelais unterscheiden",
+          "table": {
+            "caption": "Wichtige Zeitfunktionen",
+            "headers": ["Funktion", "Kürzel / SPS", "Verhalten"],
+            "rows": [
+              ["Anzugsverzögert", "TON", "Ausgang schaltet erst NACH Ablauf der eingestellten Zeit ein"],
+              ["Abfallverzögert", "TOF", "Ausgang schaltet sofort ein und fällt erst NACH Ablauf der Zeit ab"],
+              ["Wischer (Impuls)", "TP", "Erzeugt beim Ansteuern einen fest definierten Ausgangsimpuls"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "digitaltechnik-logikgatter",
+      "categoryId": "steuerungstechnik",
+      "title": "Digitaltechnik: Logikgatter & Zahlensysteme",
+      "subtitle": "UND, ODER, NICHT, NAND, NOR, XOR sowie Dual/Dezimal/Hex sicher beherrschen",
+      "difficulty": "basis",
+      "readTimeMinutes": 7,
+      "tags": ["Digitaltechnik", "Logikgatter", "UND", "ODER", "NICHT", "NAND", "NOR", "XOR", "Wahrheitstabelle", "Binär", "Hexadezimal"],
+      "keyTakeaway": "UND = alle Eingänge 1. ODER = mindestens ein Eingang 1. XOR = genau ein Eingang 1. Ein kleiner Kreis am Ausgang invertiert das Signal (NAND, NOR).",
+      "summary": "Alle sechs wichtigen IEC-Logikgatter mit Wahrheitstabellen, Schütz-Äquivalenten sowie schnelles Umrechnen zwischen Dual (Binär), Dezimal und Hexadezimal.",
+      "sections": [
+        {
+          "heading": "Die sechs wichtigsten Logikgatter (IEC)",
+          "diagramId": "logic-gates",
+          "diagramCaption": "Normgerechte Rechteck-Symbole: & (UND), ≥1 (ODER), 1+Kreis (NICHT), NAND, NOR, =1 (XOR)",
+          "table": {
+            "caption": "Wahrheitstabelle für zwei Eingänge A und B",
+            "headers": ["A", "B", "UND (&)", "ODER (≥1)", "NAND", "NOR", "XOR (=1)"],
+            "rows": [
+              ["0", "0", "0", "0", "1", "1", "0"],
+              ["0", "1", "0", "1", "1", "0", "1"],
+              ["1", "0", "0", "1", "1", "0", "1"],
+              ["1", "1", "1", "1", "0", "0", "0"]
+            ]
+          },
+          "callout": {
+            "variant": "tip",
+            "title": "Schaltungs-Äquivalent merken",
+            "body": "UND entspricht zwei Schließern in Reihe (beide nötig). ODER entspricht zwei Schließern parallel (einer reicht). NICHT entspricht einem Öffner."
+          }
+        },
+        {
+          "heading": "Dual (Binär), Dezimal & Hexadezimal",
+          "paragraphs": [
+            "Digitale Steuerungen kennen nur 0 (LOW, 0 V) und 1 (HIGH, 24 V). 8 Bit ergeben 1 Byte (0 bis 255). Zur besseren Lesbarkeit fasst man 4 Bit zu einer Hexadezimalziffer (0–9, A–F) zusammen."
+          ],
+          "table": {
+            "caption": "Stellenwerte eines Bytes (Bit 7 bis Bit 0)",
+            "headers": ["Bit", "7", "6", "5", "4", "3", "2", "1", "0"],
+            "rows": [
+              ["Wertigkeit", "128", "64", "32", "16", "8", "4", "2", "1"]
+            ]
+          },
+          "bullets": [
+            "Beispiel Binär → Dezimal: 0001 0101₂ = 16 + 4 + 1 = 21₁₀.",
+            "Beispiel Hexadezimal: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15 (0xFF = 255)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sps-grundlagen",
+      "categoryId": "steuerungstechnik",
+      "title": "SPS-Grundlagen: Zyklus, Sprachen & Bausteine",
+      "subtitle": "Wie eine speicherprogrammierbare Steuerung (z. B. LOGO! / S7) arbeitet",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 6,
+      "tags": ["SPS", "PLC", "EVA", "PAE", "PAA", "FUP", "KOP", "AWL", "ST", "Merker", "RS", "SR", "Zykluszeit"],
+      "keyTakeaway": "Eine SPS arbeitet zyklisch nach dem EVA-Prinzip: 1. Eingänge einlesen (PAE) → 2. Programm abarbeiten → 3. Ausgänge setzen (PAA).",
+      "summary": "Zyklische Programmverarbeitung einer SPS, die Programmiersprachen nach IEC 61131-3, Merker, RS/SR-Speicherglieder, Timer und Flankenauswertung.",
+      "sections": [
+        {
+          "heading": "Das EVA-Prinzip & der SPS-Zyklus",
+          "bullets": [
+            "1. Eingaben einlesen (PAE = Prozessabbild der Eingänge): Alle Sensoren und Taster werden gleichzeitig als Momentaufnahme gespeichert.",
+            "2. Programm bearbeiten (CPU): Die Logik arbeitet Zeile für Zeile bzw. Netzwerk für Netzwerk mit den gespeicherten PAE-Werten.",
+            "3. Ausgaben schreiben (PAA = Prozessabbild der Ausgänge): Erst am Zyklusende werden Schütze, Ventile und Lampen physisch geschaltet."
+          ],
+          "callout": {
+            "variant": "info",
+            "title": "Warum das PAE so wichtig ist",
+            "body": "Verändert sich ein Eingang mitten im Zyklus, merkt die SPS das erst im nächsten Zyklus. Die gesamte Zykluszeit liegt typischerweise im Bereich von wenigen Millisekunden (z. B. 1–20 ms)."
+          }
+        },
+        {
+          "heading": "IEC 61131-3 Programmiersprachen",
+          "table": {
+            "caption": "Die wichtigsten SPS-Sprachen",
+            "headers": ["Kürzel", "Name", "Darstellung / Einsatz"],
+            "rows": [
+              ["FUP", "Funktionsbausteinsprache", "Grafische Logikblöcke (&, ≥1, TON) – Standard bei LOGO!"],
+              ["KOP", "Kontaktplan", "Ähnelt einem Stromlaufplan mit Schließer/Öffner/Spule"],
+              ["ST / SCL", "Strukturierter Text", "Hochsprache (IF / THEN / ELSE) für Berechnungen & Daten"],
+              ["AS / GRAPH", "Ablaufsprache", "Schrittketten für Maschinenabläufe (S1 → Transition → S2)"]
+            ]
+          }
+        },
+        {
+          "heading": "Speicher (RS / SR), Merker & Flanken",
+          "bullets": [
+            "RS-Flipflop (rücksetzdominant / Ausschaltvorrang): Wenn Setzen (S) und Rücksetzen (R) beide 1 sind, bleibt der Ausgang 0 (sicherer Standard!).",
+            "SR-Flipflop (setzdominant / Einschaltvorrang): Wenn beide 1 sind, gewinnt Setzen.",
+            "Merker (M): Interne virtuelle Hilfsrelais ohne direkten Hardware-Ausgang.",
+            "Flankenauswertung (P/N): Erkennt genau den Moment des Wechsels von 0→1 (steigende Flanke) oder 1→0 (fallende Flanke) für genau einen SPS-Zyklus."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sensoren-aktoren-pnp-npn",
+      "categoryId": "steuerungstechnik",
+      "title": "Sensoren & Aktoren: PNP, NPN & Wirkprinzipien",
+      "subtitle": "Induktiv, kapazitiv, optisch und Ultraschall richtig anschließen",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 6,
+      "tags": ["Sensor", "Induktiv", "Kapazitiv", "Optisch", "Ultraschall", "PNP", "NPN", "Näherungsschalter", "Aderfarben", "Braun", "Blau", "Schwarz"],
+      "keyTakeaway": "3-Leiter-Sensorfarben sind genormt: Braun = +24 V, Blau = 0 V, Schwarz = Schaltausgang. In Europa (SPS) ist fast immer PNP (plusschaltend) Standard!",
+      "summary": "Vergleich aller gängigen industriellen Näherungsschalter, Unterschied zwischen PNP und NPN sowie Standard-Anschlussbelegung von 3-Leiter-Sensoren.",
+      "sections": [
+        {
+          "heading": "Wichtigste Sensorarten im Vergleich",
+          "table": {
+            "caption": "Welcher Sensor erkennt was?",
+            "headers": ["Sensorart", "Erkennt", "Typische Reichweite / Hinweis"],
+            "rows": [
+              ["Induktiv", "Nur Metalle (Stahl am besten)", "mm bis wenige cm; unempfindlich gegen Schmutz"],
+              ["Kapazitiv", "Fast alle Stoffe (Kunststoff, Holz, Flüssigkeiten)", "Auch durch dünne Behälterwände messbar"],
+              ["Optisch (Lichtschranke)", "Undurchsichtige/reflektierende Objekte", "Einweg (große Reichweite), Reflexion, Lichttaster"],
+              ["Ultraschall", "Feste & flüssige Objekte (auch transparent)", "Gut für Füllstandsmessung (cm bis mehrere m)"]
+            ]
+          }
+        },
+        {
+          "heading": "PNP vs. NPN (Schaltausgang)",
+          "bullets": [
+            "PNP (plusschaltend, Europa-Standard!): Bei Erkennung schaltet der Ausgang +24 V auf die schwarze Ader → die Last hängt zwischen Schwarz und 0 V (Blau).",
+            "NPN (minusschaltend, oft Asien/USA): Bei Erkennung schaltet der Ausgang 0 V auf die schwarze Ader → die Last hängt zwischen +24 V (Braun) und Schwarz."
+          ],
+          "callout": {
+            "variant": "warning",
+            "title": "Achtung beim Sensor-Tausch!",
+            "body": "Schließt man versehentlich einen NPN-Sensor an einen PNP-SPS-Eingang an, zeigt die SPS nie ein 1-Signal an – immer auf dem Sensor-Typenschild PNP/NPN und NO/NC prüfen!"
+          }
+        },
+        {
+          "heading": "Genormte Aderfarben (3-Leiter & 4-Leiter)",
+          "table": {
+            "caption": "M8/M12-Sensorleitung nach IEC 60947-5-2",
+            "headers": ["Pin", "Farbe", "Funktion"],
+            "rows": [
+              ["1", "Braun (BN)", "+24 V DC Versorgung"],
+              ["3", "Blau (BU)", "0 V / Masse (GND)"],
+              ["4", "Schwarz (BK)", "Schaltausgang (meist NO / Schließer)"],
+              ["2", "Weiß (WH)", "2. Ausgang (bei 4-Leiter, oft NC / Öffner)"]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-st-01",
+      "categoryId": "steuerungstechnik",
+      "articleId": "schuetzschaltungen-verriegelung",
+      "difficulty": "basis",
+      "question": "Wie erreicht man bei einer Schütz-Selbsthaltung den sogenannten Ausschaltvorrang?",
+      "options": [
+        "AUS-Öffner liegt nur im Selbsthaltezweig in Reihe zu K1",
+        "AUS-Öffner liegt in Reihe VOR der Parallelschaltung aus EIN-Taster und K1",
+        "EIN-Taster wird als Öffner ausgeführt",
+        "Man verzichtet ganz auf einen AUS-Taster"
+      ],
+      "correctIndex": 1,
+      "explanation": "Liegt S0 (Öffner) vor beiden parallelen Zweigen, unterbricht er die Spule sofort – auch wenn S1 gleichzeitig gedrückt wird."
+    },
+    {
+      "id": "q-st-02",
+      "categoryId": "steuerungstechnik",
+      "articleId": "schuetzschaltungen-verriegelung",
+      "difficulty": "fortgeschritten",
+      "question": "Was passiert bei einer Wendeschützschaltung ohne Verriegelung, wenn beide Schütze gleichzeitig anziehen?",
+      "options": [
+        "Der Motor läuft doppelt so schnell",
+        "Der Motor bleibt stehen, sonst passiert nichts",
+        "Ein direkter Außenleiter-Kurzschluss (400 V) über die Hauptkontakte",
+        "Die Spulenspannung verdoppelt sich"
+      ],
+      "correctIndex": 2,
+      "explanation": "Weil das Wendeschütz zwei Außenleiter tauscht, werden bei gleichzeitigem Schalten zweier Schütze zwei verschiedene Phasen direkt miteinander verbunden."
+    },
+    {
+      "id": "q-st-03",
+      "categoryId": "steuerungstechnik",
+      "articleId": "schuetzschaltungen-verriegelung",
+      "difficulty": "basis",
+      "question": "Wie verhält sich ein anzugsverzögertes Zeitrelais (TON)?",
+      "options": [
+        "Schaltet sofort ein und verzögert aus",
+        "Schaltet erst nach Ablauf der eingestellten Zeit ein",
+        "Blinkt im Sekundentakt",
+        "Speichert den Zustand dauerhaft nach Stromausfall"
+      ],
+      "correctIndex": 1,
+      "explanation": "TON (Timer On-Delay) verzögert das Einschalten: Erst wenn der Eingang dauerhaft für die eingestellte Zeit ansteht, schaltet der Ausgang auf 1."
+    },
+    {
+      "id": "q-st-04",
+      "categoryId": "steuerungstechnik",
+      "articleId": "digitaltechnik-logikgatter",
+      "difficulty": "basis",
+      "question": "Wann liefert ein XOR-Gatter (Antivalenz, =1) am Ausgang eine 1?",
+      "options": [
+        "Wenn beide Eingänge 1 sind",
+        "Wenn beide Eingänge 0 sind",
+        "Wenn genau ein Eingang 1 ist (Eingänge ungleich)",
+        "Immer"
+      ],
+      "correctIndex": 2,
+      "explanation": "XOR (exklusives ODER) ergibt nur bei ungleichen Eingängen (0/1 oder 1/0) eine 1 – wie eine Wechselschaltung!"
+    },
+    {
+      "id": "q-st-05",
+      "categoryId": "steuerungstechnik",
+      "articleId": "digitaltechnik-logikgatter",
+      "difficulty": "basis",
+      "question": "Welchen Ausgangswert hat ein NAND-Gatter, wenn beide Eingänge A = 1 und B = 1 sind?",
+      "options": ["0", "1", "Unbestimmt", "Blinkt"],
+      "correctIndex": 0,
+      "explanation": "NAND ist ein negiertes UND: 1 UND 1 = 1 → invertiert ergibt 0. In allen anderen Fällen liefert NAND eine 1."
+    },
+    {
+      "id": "q-st-06",
+      "categoryId": "steuerungstechnik",
+      "articleId": "digitaltechnik-logikgatter",
+      "difficulty": "fortgeschritten",
+      "question": "Welcher Dezimalzahl entspricht die 8-Bit-Binärzahl 0010 1010?",
+      "options": ["34", "40", "42", "50"],
+      "correctIndex": 2,
+      "explanation": "Die gesetzten Bits stehen für 32 + 8 + 2 = 42."
+    },
+    {
+      "id": "q-st-07",
+      "categoryId": "steuerungstechnik",
+      "articleId": "digitaltechnik-logikgatter",
+      "difficulty": "fortgeschritten",
+      "question": "Welcher Dezimalzahl entspricht die Hexadezimalzahl 0x1F?",
+      "options": ["15", "25", "31", "32"],
+      "correctIndex": 2,
+      "explanation": "1 × 16 + F (15) = 16 + 15 = 31."
+    },
+    {
+      "id": "q-st-08",
+      "categoryId": "steuerungstechnik",
+      "articleId": "sps-grundlagen",
+      "difficulty": "basis",
+      "question": "In welcher Reihenfolge arbeitet eine SPS ihren Zyklus (EVA-Prinzip) ab?",
+      "options": [
+        "Ausgänge setzen → Programm → Eingänge einlesen",
+        "Eingänge einlesen (PAE) → Programm abarbeiten → Ausgänge schreiben (PAA)",
+        "Programm → Eingänge einlesen → Pause",
+        "Nur bei Tasterdruck"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zyklisch: Zuerst liest die SPS das PAE ein, dann bearbeitet sie das Anwenderprogramm, zum Schluss schreibt sie das PAA an die Ausgänge."
+    },
+    {
+      "id": "q-st-09",
+      "categoryId": "steuerungstechnik",
+      "articleId": "sps-grundlagen",
+      "difficulty": "fortgeschritten",
+      "question": "Was bedeutet ein RS-Speicherglied in der SPS (im Vergleich zu SR)?",
+      "options": [
+        "Setzen hat Vorrang",
+        "Rücksetzen hat Vorrang (bei S = 1 und R = 1 bleibt Ausgang 0)",
+        "Es kann nur einmal gesetzt werden",
+        "Es speichert analoge Messwerte"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bei RS dominiert der zuletzt geschriebene Buchstabe bzw. Rücksetzen (Sicherheit / Ausschaltvorrang)."
+    },
+    {
+      "id": "q-st-10",
+      "categoryId": "steuerungstechnik",
+      "articleId": "sps-grundlagen",
+      "difficulty": "basis",
+      "question": "Welche IEC-61131-3-Sprache sieht aus wie ein klassischer Stromlaufplan mit Kontakten und Spulen?",
+      "options": ["ST (Structured Text)", "KOP (Kontaktplan)", "AS (Ablaufsprache)", "C++"],
+      "correctIndex": 1,
+      "explanation": "KOP (Ladder Diagram / Kontaktplan) stellt Verknüpfungen als Schließer, Öffner und Spulen zwischen zwei Stromschienen dar."
+    },
+    {
+      "id": "q-st-11",
+      "categoryId": "steuerungstechnik",
+      "articleId": "sensoren-aktoren-pnp-npn",
+      "difficulty": "basis",
+      "question": "Welcher Näherungsschalter erkennt zuverlässig NUR Metalle?",
+      "options": ["Kapazitiver Sensor", "Induktiver Sensor", "Optischer Lichttaster", "Ultraschallsensor"],
+      "correctIndex": 1,
+      "explanation": "Induktive Näherungsschalter nutzen ein hochfrequentes Magnetfeld und reagieren ausschließlich auf elektrisch leitende Metalle."
+    },
+    {
+      "id": "q-st-12",
+      "categoryId": "steuerungstechnik",
+      "articleId": "sensoren-aktoren-pnp-npn",
+      "difficulty": "basis",
+      "question": "Welche Aderfarbe hat bei einem genormten 3-Leiter-Sensor der Schaltausgang?",
+      "options": ["Braun", "Blau", "Schwarz", "Grün-Gelb"],
+      "correctIndex": 2,
+      "explanation": "Genormt nach IEC 60947-5-2: Braun = +24 V, Blau = 0 V, Schwarz = Schaltausgang."
+    },
+    {
+      "id": "q-st-13",
+      "categoryId": "steuerungstechnik",
+      "articleId": "sensoren-aktoren-pnp-npn",
+      "difficulty": "fortgeschritten",
+      "question": "Was schaltet ein PNP-Sensor (plusschaltend) bei Objekt-Erkennung auf seinen Ausgang?",
+      "options": ["0 V (Masse)", "+24 V DC", "230 V AC", "Einen Widerstandswert"],
+      "correctIndex": 1,
+      "explanation": "Ein PNP-Sensor legt im geschalteten Zustand +24 V an die schwarze Ausgangsleitung – der Standard für europäische SPS-Eingänge."
+    },
+    {
+      "id": "q-st-14",
+      "categoryId": "steuerungstechnik",
+      "articleId": "sensoren-aktoren-pnp-npn",
+      "difficulty": "fortgeschritten",
+      "question": "Welcher Sensor eignet sich am besten, um den Füllstand einer transparenten Flüssigkeit durch eine Kunststoffwand hindurch zu erkennen?",
+      "options": ["Induktiver Sensor", "Kapazitiver Sensor", "Einweg-Lichtschranke", "Endschalter"],
+      "correctIndex": 1,
+      "explanation": "Kapazitive Sensoren reagieren auf Änderungen der Dielektrizitätskonstante – daher auch durch dünne Kunststoffwände auf Wasser oder Granulat."
+    },
+    {
+      "id": "q-st-15",
+      "categoryId": "steuerungstechnik",
+      "articleId": "sps-grundlagen",
+      "difficulty": "pruefung",
+      "question": "Wozu wird in einer SPS eine steigende Flanke (P_TRIG) verwendet?",
+      "options": [
+        "Um einen Ausgang dauerhaft einzuschalten",
+        "Um einen Wechsel von 0 auf 1 genau einmal für einen Zyklus zu erfassen (z. B. Zähler)",
+        "Um die Zykluszeit zu verlängern",
+        "Um analoge Signale in mA umzuwandeln"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ohne Flankenerkennung würde ein gedrückter Taster einen Zähler in jedem Millisekunden-Zyklus hochzählen. Die Flanke liefert genau einen Impuls."
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-sps-netzteil",
+      "categoryId": "steuerungstechnik",
+      "articleId": "sps-grundlagen",
+      "difficulty": "fortgeschritten",
+      "title": "24-V-Netzteil mit 20 % Reserve auslegen",
+      "prompt": "Eine 24-V-DC-Steuerung versorgt eine SPS (P₁ = {{P1}} W), Sensoren (P₂ = {{P2}} W) und Schützspulen/Ventile (P₃ = {{P3}} W). Berechne den benötigten Mindest-Ausgangsstrom des Netzteils inklusive 20 % Reserve in Ampere.",
+      "hintLatex": "I = \\frac{P_1 + P_2 + P_3}{24\\,\\text{V}} \\cdot 1{,}2",
+      "unit": "A",
+      "variables": {
+        "P1": { "pick": [12, 18, 24, 30] },
+        "P2": { "pick": [6, 12, 18, 24] },
+        "P3": { "pick": [24, 36, 48, 60, 72] }
+      },
+      "derived": {
+        "P_ges": "P1 + P2 + P3",
+        "I_nenn": "P_ges / 24"
+      },
+      "answerExpression": "I_nenn * 1.2",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Gesamtleistung", "text": "P_ges = {{P1}} + {{P2}} + {{P3}} = {{P_ges}} W" },
+        { "label": "Nennstrom bei 24 V", "latex": "I_{\\text{nenn}} = \\frac{{{P_ges}}\\,\\text{W}}{24\\,\\text{V}} = {{I_nenn:2}}\\,\\text{A}" },
+        { "label": "Mit 20 % Reserve", "latex": "I_{\\text{min}} = {{I_nenn:2}}\\,\\text{A} \\cdot 1{,}2 = {{answer:2}}\\,\\text{A}" }
+      ]
+    },
+    {
+      "id": "calc-sps-taktfrequenz",
+      "categoryId": "steuerungstechnik",
+      "articleId": "sps-grundlagen",
+      "difficulty": "basis",
+      "title": "Schaltfrequenz aus Periodendauer (ms)",
+      "prompt": "Ein Sensor erzeugt ein Rechtecksignal mit einer Periodendauer von T = {{T_ms}} ms. Wie groß ist die Schaltfrequenz f in Hertz (Hz)?",
+      "hintLatex": "f = \\frac{1}{T} = \\frac{1000}{T_{\\text{ms}}}",
+      "unit": "Hz",
+      "variables": {
+        "T_ms": { "pick": [2, 4, 5, 8, 10, 20, 25, 40, 50] }
+      },
+      "derived": {
+        "T_s": "T_ms / 1000"
+      },
+      "answerExpression": "1 / T_s",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "In Sekunden umrechnen", "text": "T = {{T_ms}} ms = {{T_s:3}} s" },
+        { "label": "Frequenz berechnen", "latex": "f = \\frac{1}{{{T_s:3}}\\,\\text{s}} = {{answer:1}}\\,\\text{Hz}" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "packId": "08-motoren-antriebe",
+  "title": "Motoren & Antriebstechnik",
+  "description": "Drehstrom-Asynchronmotor, Drehzahl & Schlupf, Stern-Dreieck-Anlauf, Motorschutz, Frequenzumrichter & Sondermotoren.",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "motoren-antriebe",
+      "title": "Motoren & Antriebstechnik",
+      "shortTitle": "Motoren & Antriebe",
+      "description": "Asynchronmotor, Drehzahl/Schlupf, Motorschutz, Stern-Dreieck & Frequenzumrichter.",
+      "icon": "cog",
+      "color": "orange",
+      "order": 8
+    }
+  ],
+  "articles": [
+    {
+      "id": "drehstrom-asynchronmotor",
+      "categoryId": "motoren-antriebe",
+      "title": "Drehstrom-Asynchronmotor: Drehzahl, Schlupf & Moment",
+      "subtitle": "Polpaarzahl, Synchrondrehzahl und warum der Läufer immer langsamer dreht",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 7,
+      "tags": ["Asynchronmotor", "Drehfeld", "Synchrondrehzahl", "Schlupf", "Polpaarzahl", "Drehmoment", "9550", "Drehrichtung"],
+      "keyTakeaway": "Ohne Schlupf kein Drehmoment: Der Kurzschlussläufer läuft stets 2–5 % langsamer als das Drehfeld (n_s = 60 · f / p). Zum Drehrichtungswechsel genau 2 Phasen tauschen!",
+      "summary": "Aufbau und Prinzip des Drehstrom-Asynchronmotors, Tabelle der Synchrondrehzahlen bei 50 Hz, Schlupf- und Drehmomentberechnung sowie Drehrichtungsumkehr.",
+      "sections": [
+        {
+          "heading": "Drehfeld & Synchrondrehzahl",
+          "paragraphs": [
+            "Die drei um 120° phasenverschobenen Statorwicklungen erzeugen ein rotierendes Magnetfeld. Seine Drehzahl n_s hängt ausschließlich von der Netzfrequenz f und der Polpaarzahl p ab:"
+          ],
+          "formulas": [
+            {
+              "label": "Synchrondrehzahl (in min⁻¹)",
+              "latex": "n_{\\text{s}} = \\frac{60 \\cdot f}{p}"
+            }
+          ],
+          "table": {
+            "caption": "Typische Synchrondrehzahlen im 50-Hz-Netz",
+            "headers": ["Polzahl", "Polpaarzahl p", "Synchrondrehzahl n_s", "Typ. Nenndrehzahl n"],
+            "rows": [
+              ["2-polig", "1", "3 000 min⁻¹", "ca. 2 850 min⁻¹"],
+              ["4-polig", "2", "1 500 min⁻¹", "ca. 1 420–1 450 min⁻¹"],
+              ["6-polig", "3", "1 000 min⁻¹", "ca. 940–960 min⁻¹"],
+              ["8-polig", "4", "750 min⁻¹", "ca. 700–720 min⁻¹"]
+            ]
+          }
+        },
+        {
+          "heading": "Schlupf s und Drehmoment M",
+          "paragraphs": [
+            "Nur wenn der Läufer langsamer als das Drehfeld läuft, schneiden die Feldlinien die Läuferstäbe und induzieren Strom – daraus entsteht das Drehmoment."
+          ],
+          "formulas": [
+            {
+              "label": "Schlupf in Prozent",
+              "latex": "s = \\frac{n_{\\text{s}} - n}{n_{\\text{s}}} \\cdot 100\\,\\%"
+            },
+            {
+              "label": "Drehmoment (P in kW, n in min⁻¹)",
+              "latex": "M = \\frac{P_{\\text{ab}} \\cdot 9550}{n} \\quad [\\text{N}\\cdot\\text{m}]"
+            }
+          ],
+          "callout": {
+            "variant": "tip",
+            "title": "Drehrichtung umkehren",
+            "body": "Vertausche genau zwei Außenleiter (z. B. L1 und L3) am Motor oder Schütz. Tauschst du alle drei zyklisch (L1→L2→L3→L1), bleibt die Drehrichtung gleich!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stern-dreieck-motorschutz",
+      "categoryId": "motoren-antriebe",
+      "title": "Stern-Dreieck-Anlauf & Motorschutz",
+      "subtitle": "Anlaufstrom auf ein Drittel begrenzen und den Motor sicher vor Überlast schützen",
+      "difficulty": "pruefung",
+      "readTimeMinutes": 7,
+      "tags": ["Stern-Dreieck", "Anlaufstrom", "Motorschutzschalter", "Bimetallrelais", "0,58", "Thermistor", "PTC", "Kaltleiter"],
+      "keyTakeaway": "Beim Stern-Dreieck-Anlauf sinken Anlaufstrom und Anlaufmoment auf 1/3. Achtung: Im Dreieckzweig misst ein Bimetallrelais nur den Strangstrom (0,58 · I_N)!",
+      "summary": "Voraussetzungen für den Stern-Dreieck-Anlauf, Vergleich von Motorschutzschalter, Bimetallrelais und PTC-Kaltleiter sowie die 0,58-Einstellregel.",
+      "sections": [
+        {
+          "heading": "Stern-Dreieck-Anlauf (Y/Δ)",
+          "paragraphs": [
+            "Große Asynchronmotoren ziehen beim direkten Einschalten kurzzeitig den 6- bis 8-fachen Nennstrom. Deshalb startet man sie unbelastet in Stern und schaltet nach wenigen Sekunden auf Dreieck um."
+          ],
+          "bullets": [
+            "Voraussetzung am 400-V-Netz: Typenschild muss „400 / 690 V“ (oder 400 V Δ) lauten! Ein 230/400-V-Motor darf NICHT in Dreieck an 400 V geschaltet werden.",
+            "In Sternschaltung liegen je Wicklung nur 230 V statt 400 V an → Anlaufstrom UND Anlaufmoment betragen nur 1/3 (33 %) des Dreieckwerts.",
+            "Am Klemmenbrett (U1/V1/W1, W2/U2/V2) müssen alle Brücken entfernt sein – es werden 6 Adern zum Schaltschrank geführt."
+          ]
+        },
+        {
+          "heading": "Motorschutz richtig einstellen",
+          "table": {
+            "caption": "Drei wichtige Motorschutzverfahren",
+            "headers": ["Schutzorgan", "Prinzip", "Besonderheit / Einstellung"],
+            "rows": [
+              ["Motorschutzschalter", "Thermisch + magnetisch (allpolig)", "Schützt vor Überlast, Phasenausfall & Kurzschluss; auf I_N einstellen"],
+              ["Bimetallrelais (Überlastrelais)", "Nur thermisch (braucht Vorsicherung!)", "In Hauptleitung: 1,0 × I_N · Im Dreieck-Strang: 0,58 × I_N (I_N / √3)!"],
+              ["PTC-Kaltleiter (Thermistor)", "Misst direkt Wicklungstemperatur", "Ideal bei Schweranlauf, blockiertem Lüfter oder FU-Betrieb"]
+            ]
+          },
+          "callout": {
+            "variant": "exam",
+            "title": "Klassische Prüfungsfalle: 0,58 × I_N!",
+            "body": "Sitzt das Motorschutzrelais bei einer Stern-Dreieck-Schaltung unterhalb des Hauptschützes (im Strangzweig), fließt dort nur der Strangstrom I_S = I_N / √3 ≈ 0,58 · I_N. Wer dort fälschlich 1,0 · I_N einstellt, schützt den Motor nicht!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frequenzumrichter-grundlagen",
+      "categoryId": "motoren-antriebe",
+      "title": "Frequenzumrichter (FU) & EMV-Praxis",
+      "subtitle": "Stufenlose Drehzahlregelung, Zwischenkreis-Sicherheit und RCD Typ B",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 6,
+      "tags": ["Frequenzumrichter", "FU", "PWM", "IGBT", "Zwischenkreis", "EMV", "RCD Typ B", "Schirmung"],
+      "keyTakeaway": "Ein FU wandelt AC → DC (Zwischenkreis) → variables AC (PWM). Motorleitungen geschirmt und kurz halten, für Personenschutz RCD Typ B einsetzen!",
+      "summary": "Innerer Aufbau eines Frequenzumrichters, U/f-Kennlinie, Restspannungsgefahr in Zwischenkreiskondensatoren sowie EMV- und RCD-Vorschriften.",
+      "sections": [
+        {
+          "heading": "Aufbau in drei Stufen",
+          "bullets": [
+            "1. Gleichrichter (Eingang): Wandelt 230 V oder 400 V AC in pulsierende Gleichspannung um.",
+            "2. Gleichspannungs-Zwischenkreis: Große Elektrolytkondensatoren glätten die Spannung (bei 400 V AC liegen ca. 560 V DC an!).",
+            "3. Wechselrichter (Ausgang, IGBTs): Schaltet die DC-Spannung per Pulsweitenmodulation (PWM) mit einstellbarer Frequenz (z. B. 0–100 Hz) auf den Motor."
+          ],
+          "callout": {
+            "variant": "warning",
+            "title": "Lebensgefahr nach dem Abschalten!",
+            "body": "Zwischenkreiskondensatoren speichern nach dem Freischalten noch mehrere Minuten tödliche Gleichspannung (~560 V DC). Unbedingt Hersteller-Entladezeit (typ. 5–10 min) abwarten und Spannungsfreiheit DC messen!"
+          }
+        },
+        {
+          "heading": "Wichtige Praxisregeln beim Einbau",
+          "bullets": [
+            "U/f-Verhältnis konstant halten: Wird die Frequenz halbiert, muss auch die Spannung etwa halbiert werden, damit das Magnetfeld (und Drehmoment) konstant bleibt und der Motor nicht in Sättigung überhitzt.",
+            "EMV-Schirmung: Geschirmte Motorleitung beidseitig großflächig auf Schirmklemmen auflegen (kein verdrilltes „Pigtail“!).",
+            "RCD-Auswahl: Ein 3-phasiger FU kann glatte Gleichfehlerströme erzeugen, die einen RCD Typ A „blenden“ → Typ B (allstromsensitiv) erforderlich!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gleichstrom-schrittmotoren",
+      "categoryId": "motoren-antriebe",
+      "title": "Gleichstrom-, BLDC-, Schritt- & Servomotoren",
+      "subtitle": "Sondermotoren in Automatisierung, Robotik und Akkuwerkzeugen",
+      "difficulty": "basis",
+      "readTimeMinutes": 5,
+      "tags": ["Gleichstrommotor", "DC-Motor", "BLDC", "Schrittmotor", "Servomotor", "Encoder", "Bürstenlos"],
+      "keyTakeaway": "DC-Motor umpolen: Anker ODER Feld tauschen (nicht beide!). Schrittmotoren bewegen sich exakt in festen Winkelschritten; Servomotoren regeln sich per Encoder selbst nach.",
+      "summary": "Kompakter Überblick über Aufbau, Ansteuerung und Einsatzgebiete von DC-, bürstenlosen BLDC-, Schritt- und Servomotoren.",
+      "sections": [
+        {
+          "heading": "Antriebe außerhalb des klassischen 50-Hz-Motors",
+          "table": {
+            "caption": "Moderne Antriebstypen im Vergleich",
+            "headers": ["Motortyp", "Merkmal / Ansteuerung", "Typischer Einsatz"],
+            "rows": [
+              ["DC-Motor (mit Bürsten)", "Einfach per Spannung & PWM regelbar; Bürstenverschleiß", "Kfz, ältere Akkuschrauber, Modellbau"],
+              ["BLDC (bürstenlos)", "Dauermagnet-Läufer, elektronisch kommutiert (hohes η)", "Moderne Akkuwerkzeuge, Drohnen, E-Bikes"],
+              ["Schrittmotor", "Feste Winkelschritte (z. B. 1,8° = 200 Schritte/Umdr.)", "3D-Drucker, CNC-Achsen, Ventile"],
+              ["Servomotor", "Mit Positionsgeber (Encoder) im geschlossenen Regelkreis", "Industrieroboter, hochpräzise Verpackungsmaschinen"]
+            ]
+          },
+          "callout": {
+            "variant": "exam",
+            "title": "Drehrichtung beim DC-Motor",
+            "body": "Um einen Gleichstrommotor umzupolen, tauscht man die Polarität von ENTWEDER Anker- ODER Erregerwicklung. Tauscht man beide gleichzeitig (z. B. Hauptanschluss tauschen bei Reihenschlussmotor), dreht er weiter in dieselbe Richtung!"
+          }
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-mo-01",
+      "categoryId": "motoren-antriebe",
+      "articleId": "drehstrom-asynchronmotor",
+      "difficulty": "basis",
+      "question": "Welche Synchrondrehzahl n_s hat ein 4-poliger Drehstrommotor (p = 2) am 50-Hz-Netz?",
+      "options": ["3 000 min⁻¹", "1 500 min⁻¹", "1 000 min⁻¹", "750 min⁻¹"],
+      "correctIndex": 1,
+      "explanation": "n_s = (60 · f) / p = (60 · 50) / 2 = 3 000 / 2 = 1 500 min⁻¹."
+    },
+    {
+      "id": "q-mo-02",
+      "categoryId": "motoren-antriebe",
+      "articleId": "drehstrom-asynchronmotor",
+      "difficulty": "basis",
+      "question": "Was muss man tun, um die Drehrichtung eines Drehstrommotors umzukehren?",
+      "options": [
+        "Alle drei Außenleiter zyklisch tauschen",
+        "Genau zwei Außenleiter miteinander tauschen",
+        "Den Schutzleiter PE umklemmen",
+        "Die Netzfrequenz verdoppeln"
+      ],
+      "correctIndex": 1,
+      "explanation": "Durch das Vertauschen genau zweier Phasen (z. B. L1 und L3) kehrt sich die Drehfeldrichtung um."
+    },
+    {
+      "id": "q-mo-03",
+      "categoryId": "motoren-antriebe",
+      "articleId": "drehstrom-asynchronmotor",
+      "difficulty": "fortgeschritten",
+      "question": "Warum läuft der Läufer eines Asynchronmotors im Betrieb immer etwas langsamer als das Drehfeld?",
+      "options": [
+        "Wegen eines Konstruktionsfehlers",
+        "Weil nur bei einer Drehzahldifferenz (Schlupf) Spannung im Läufer induziert und Drehmoment erzeugt wird",
+        "Weil die Spannung im Sommer sinkt",
+        "Damit der Lüfter nicht zu schnell dreht"
+      ],
+      "correctIndex": 1,
+      "explanation": "Würde der Läufer synchron drehen (s = 0), würden keine Feldlinien mehr geschnitten – ohne Induktion gäbe es kein Drehmoment."
+    },
+    {
+      "id": "q-mo-04",
+      "categoryId": "motoren-antriebe",
+      "articleId": "drehstrom-asynchronmotor",
+      "difficulty": "fortgeschritten",
+      "question": "Wie groß ist der Schlupf s bei n_s = 1 500 min⁻¹ und einer Nenndrehzahl n = 1 440 min⁻¹?",
+      "options": ["2 %", "4 %", "6 %", "60 %"],
+      "correctIndex": 1,
+      "explanation": "s = (1 500 − 1 440) / 1 500 · 100 % = 60 / 1 500 · 100 % = 4 %."
+    },
+    {
+      "id": "q-mo-05",
+      "categoryId": "motoren-antriebe",
+      "articleId": "stern-dreieck-motorschutz",
+      "difficulty": "pruefung",
+      "question": "Welchen Motor darf man am 400-V-Drehstromnetz mit einem Stern-Dreieck-Anlauf betreiben?",
+      "options": ["230 / 400 V", "400 / 690 V", "110 / 230 V", "Jeden Motor"],
+      "correctIndex": 1,
+      "explanation": "Im Endbetrieb (Dreieck) liegen 400 V an jeder Wicklung. Dafür muss der Motor für 400 V Δ (Aufschrift 400/690 V) ausgelegt sein."
+    },
+    {
+      "id": "q-mo-06",
+      "categoryId": "motoren-antriebe",
+      "articleId": "stern-dreieck-motorschutz",
+      "difficulty": "pruefung",
+      "question": "Auf welchen Strom stellt man ein Bimetallrelais ein, das bei einer Stern-Dreieck-Schaltung im Strangzweig (hinter dem Hauptschütz) sitzt?",
+      "options": ["1,0 × I_N", "1,73 × I_N", "0,58 × I_N (I_N / √3)", "0,33 × I_N"],
+      "correctIndex": 2,
+      "explanation": "Im Strang einer Dreieckschaltung fließt nur der √3-tel Teil des Außenleiterstroms: I_S = I_N / √3 ≈ 0,58 · I_N."
+    },
+    {
+      "id": "q-mo-07",
+      "categoryId": "motoren-antriebe",
+      "articleId": "stern-dreieck-motorschutz",
+      "difficulty": "fortgeschritten",
+      "question": "Auf welchen Bruchteil sinkt das Anlaufmoment bei Sternschaltung im Vergleich zur Dreieckschaltung?",
+      "options": ["Auf 1/2", "Auf 1/3 (ca. 33 %)", "Auf 2/3", "Es steigt auf das 3-Fache"],
+      "correctIndex": 1,
+      "explanation": "Sowohl der Anlaufstrom als auch das Anlaufmoment sinken im Sternbetrieb auf genau 1/3 des Dreieckwerts."
+    },
+    {
+      "id": "q-mo-08",
+      "categoryId": "motoren-antriebe",
+      "articleId": "stern-dreieck-motorschutz",
+      "difficulty": "fortgeschritten",
+      "question": "Welcher Motorschutz misst die Temperatur direkt in der Wicklung und eignet sich besonders gut bei FU-Betrieb oder Schweranlauf?",
+      "options": ["Schmelzsicherung", "PTC-Kaltleiter (Thermistor)", "LS-Schalter B16", "Aderendhülse"],
+      "correctIndex": 1,
+      "explanation": "Ein PTC-Fühler im Wickelkopf steigt bei Erreichen der Grenztemperatur sprunghaft hochohmig an und schaltet über ein Auslösegerät ab."
+    },
+    {
+      "id": "q-mo-09",
+      "categoryId": "motoren-antriebe",
+      "articleId": "frequenzumrichter-grundlagen",
+      "difficulty": "basis",
+      "question": "Aus welchen drei Hauptstufen besteht ein klassischer Frequenzumrichter?",
+      "options": [
+        "Trafo → Sicherung → Schütz",
+        "Gleichrichter → Gleichspannungs-Zwischenkreis → Wechselrichter (PWM)",
+        "Kondensator → Widerstand → Spule",
+        "Motor → Generator → Batterie"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zuerst wird AC gleichgerichtet, im Zwischenkreis (Elkos) geglättet und dann per IGBT/PWM mit Wunschfrequenz neu zusammengesetzt."
+    },
+    {
+      "id": "q-mo-10",
+      "categoryId": "motoren-antriebe",
+      "articleId": "frequenzumrichter-grundlagen",
+      "difficulty": "pruefung",
+      "question": "Welche RCD-Art ist bei dreiphasigen Frequenzumrichtern wegen möglicher glatter Gleichfehlerströme vorgeschrieben?",
+      "options": ["Typ AC", "Typ A", "Typ B (allstromsensitiv)", "Gar kein RCD zulässig"],
+      "correctIndex": 2,
+      "explanation": "Normale Typ-A-RCDs können durch glatte DC-Fehlerströme eines 3-phasigen FU vormagnetisiert (blind) werden. Typ B erkennt auch glatte Gleichfehlerströme."
+    },
+    {
+      "id": "q-mo-11",
+      "categoryId": "motoren-antriebe",
+      "articleId": "frequenzumrichter-grundlagen",
+      "difficulty": "pruefung",
+      "question": "Welche ungefähre Gleichspannung liegt im Zwischenkreis eines 400-V-Frequenzumrichters an?",
+      "options": ["ca. 24 V DC", "ca. 230 V DC", "ca. 400 V DC", "ca. 560 V DC"],
+      "correctIndex": 3,
+      "explanation": "Die Gleichspannung entspricht etwa dem Scheitelwert der 400-V-Netzspannung: 400 V · √2 ≈ 565 V DC (Lebensgefahr auch nach dem Abschalten!)."
+    },
+    {
+      "id": "q-mo-12",
+      "categoryId": "motoren-antriebe",
+      "articleId": "frequenzumrichter-grundlagen",
+      "difficulty": "fortgeschritten",
+      "question": "Wie wird der Schirm einer geschirmten FU-Motorleitung EMV-gerecht angeschlossen?",
+      "options": [
+        "Gar nicht auflegen",
+        "Nur einseitig dünn verdrillt (Pigtail)",
+        "Beidseitig großflächig über Schirmklemmen auflegen",
+        "Mit Isolierband umwickeln"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hochfrequente Störströme erfordern niederinduktive, großflächige 360°-Auflage an beiden Enden – verdrillte Zöpfe (Pigtails) wirken wie Antennen."
+    },
+    {
+      "id": "q-mo-13",
+      "categoryId": "motoren-antriebe",
+      "articleId": "gleichstrom-schrittmotoren",
+      "difficulty": "basis",
+      "question": "Wie viele Vollschritte benötigt ein Schrittmotor mit einem Schrittwinkel von 1,8° für eine volle Umdrehung (360°)?",
+      "options": ["100 Schritte", "180 Schritte", "200 Schritte", "360 Schritte"],
+      "correctIndex": 2,
+      "explanation": "360° / 1,8° = 200 Vollschritte pro Umdrehung."
+    },
+    {
+      "id": "q-mo-14",
+      "categoryId": "motoren-antriebe",
+      "articleId": "gleichstrom-schrittmotoren",
+      "difficulty": "basis",
+      "question": "Was unterscheidet einen Servomotor von einem einfachen Schrittmotor?",
+      "options": [
+        "Er benötigt keinen Strom",
+        "Er besitzt einen Rückmeldegeber (Encoder) und regelt seine Position geschlossen nach",
+        "Er funktioniert nur an 12 V DC",
+        "Er hat keine Wicklungen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Durch den Encoder erkennt der Servo-Regler sofort Schrittverluste oder Laständerungen und regelt aktiv nach."
+    },
+    {
+      "id": "q-mo-15",
+      "categoryId": "motoren-antriebe",
+      "articleId": "gleichstrom-schrittmotoren",
+      "difficulty": "fortgeschritten",
+      "question": "Welcher Vorteil macht BLDC-Motoren in modernen Akkuwerkzeugen so beliebt?",
+      "options": [
+        "Sie brauchen keine Elektronik",
+        "Keine Kohlebürsten → höherer Wirkungsgrad, weniger Verschleiß und kompaktere Bauweise",
+        "Sie laufen direkt an 400 V Drehstrom",
+        "Sie werden niemals warm"
+      ],
+      "correctIndex": 1,
+      "explanation": "BLDC-Motoren (Brushless DC) werden elektronisch kommutiert – ohne Bürstenreibung und Bürstenfeuer steigt die Lebensdauer und Laufzeit deutlich."
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-motor-synchrondrehzahl",
+      "categoryId": "motoren-antriebe",
+      "articleId": "drehstrom-asynchronmotor",
+      "difficulty": "basis",
+      "title": "Synchrondrehzahl eines Drehstrommotors",
+      "prompt": "Ein Drehstrommotor besitzt eine Polpaarzahl von p = {{p}} und wird mit einer Frequenz von f = {{f}} Hz betrieben. Berechne die Synchrondrehzahl n_s in min⁻¹.",
+      "hintLatex": "n_{\\text{s}} = \\frac{60 \\cdot f}{p}",
+      "unit": "min⁻¹",
+      "variables": {
+        "f": { "pick": [25, 40, 50, 60, 75, 100] },
+        "p": { "pick": [1, 2, 3, 4] }
+      },
+      "answerExpression": "(60 * f) / p",
+      "answerDecimals": 0,
+      "steps": [
+        { "label": "Formel", "latex": "n_{\\text{s}} = \\frac{60 \\cdot f}{p}" },
+        { "label": "Einsetzen", "latex": "n_{\\text{s}} = \\frac{60 \\cdot {{f}}}{{{p}}} = {{answer:0}}\\,\\text{min}^{-1}" }
+      ]
+    },
+    {
+      "id": "calc-motor-schlupf",
+      "categoryId": "motoren-antriebe",
+      "articleId": "drehstrom-asynchronmotor",
+      "difficulty": "fortgeschritten",
+      "title": "Schlupf s eines Asynchronmotors (%)",
+      "prompt": "Ein Drehstrom-Asynchronmotor hat eine Synchrondrehzahl von n_s = {{n_s}} min⁻¹ und eine Nenndrehzahl von n = {{n}} min⁻¹. Berechne den Schlupf s in Prozent (%).",
+      "hintLatex": "s = \\frac{n_{\\text{s}} - n}{n_{\\text{s}}} \\cdot 100\\,\\%",
+      "unit": "%",
+      "variables": {
+        "n_s": { "pick": [1000, 1500, 3000] },
+        "diff": { "pick": [25, 40, 50, 60, 75, 90, 120] }
+      },
+      "derived": {
+        "n": "n_s - diff"
+      },
+      "constraints": ["(diff / n_s) * 100 >= 1.5", "(diff / n_s) * 100 <= 8"],
+      "answerExpression": "((n_s - n) / n_s) * 100",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Drehzahldifferenz", "text": "n_s − n = {{n_s}} − {{n}} = {{diff}} min⁻¹" },
+        { "label": "Schlupf berechnen", "latex": "s = \\frac{{{diff}}}{{{n_s}}} \\cdot 100\\,\\% = {{answer:2}}\\,\\text{\\%}" }
+      ]
+    },
+    {
+      "id": "calc-motor-drehmoment",
+      "categoryId": "motoren-antriebe",
+      "articleId": "drehstrom-asynchronmotor",
+      "difficulty": "pruefung",
+      "title": "Nenndrehmoment eines Motors berechnen",
+      "prompt": "Ein Elektromotor gibt eine mechanische Nennleistung von P = {{P_kW}} kW bei einer Drehzahl von n = {{n}} min⁻¹ ab. Berechne das Drehmoment M in N·m.",
+      "hintLatex": "M = \\frac{P_{\\text{kW}} \\cdot 9550}{n}",
+      "unit": "N·m",
+      "variables": {
+        "P_kW": { "pick": [1.5, 2.2, 3, 4, 5.5, 7.5, 11] },
+        "n": { "pick": [960, 1420, 1440, 1450, 2880] }
+      },
+      "answerExpression": "(P_kW * 9550) / n",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Praxisformel", "latex": "M = \\frac{P_{\\text{kW}} \\cdot 9550}{n}" },
+        { "label": "Einsetzen", "latex": "M = \\frac{{{P_kW}} \\cdot 9550}{{{n}}} = {{answer:1}}\\,\\text{N}\\cdot\\text{m}" }
+      ]
+    }
+  ]
+}

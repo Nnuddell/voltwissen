@@ -68,6 +68,23 @@
               ["VDR", "Varistor", "Spannung ↑ → Widerstand ↓", "Überspannungsschutz (SPD Typ 2/3)"]
             ]
           }
+        },
+        {
+          "heading": "SMD-Widerstandscode ablesen (3-stellig)",
+          "paragraphs": [
+            "Auf Platinen tragen SMD-Widerstände winzige Zahlen statt Farbringe: Die ersten beiden Ziffern geben den Wert an, die dritte Ziffer die Anzahl der Nullen (10ˣ). Ein „R“ ersetzt das Komma."
+          ],
+          "table": {
+            "caption": "Beispiele für 3-stellige SMD-Beschriftung",
+            "headers": ["Aufdruck", "Rechnung", "Widerstandswert"],
+            "rows": [
+              ["102", "10 × 10² Ω", "1 000 Ω = 1 kΩ"],
+              ["472", "47 × 10² Ω", "4 700 Ω = 4,7 kΩ"],
+              ["103", "10 × 10³ Ω", "10 000 Ω = 10 kΩ"],
+              ["4R7", "R = Komma", "4,7 Ω"],
+              ["000 / 0", "Drahtbrücke", "0 Ω (Jumper)"]
+            ]
+          }
         }
       ]
     },
@@ -358,6 +375,51 @@
       "options": ["1 Diode", "2 Dioden", "4 Dioden", "6 Dioden"],
       "correctIndex": 2,
       "explanation": "Die Einphasen-Brückenschaltung B2U besteht aus 4 Dioden und richtet beide Halbwellen gleich."
+    },
+    {
+      "id": "q-be-12",
+      "categoryId": "bauelemente",
+      "articleId": "widerstaende-farbcode",
+      "difficulty": "basis",
+      "question": "Welchen Wert hat ein SMD-Widerstand mit dem Aufdruck „472“?",
+      "options": ["472 Ω", "4,7 kΩ", "47 kΩ", "4,72 Ω"],
+      "correctIndex": 1,
+      "explanation": "Die ersten beiden Ziffern (47) + zwei Nullen (10²) = 4 700 Ω = 4,7 kΩ."
+    },
+    {
+      "id": "q-be-13",
+      "categoryId": "bauelemente",
+      "articleId": "kondensator-e-feld",
+      "difficulty": "fortgeschritten",
+      "question": "Zwei Kondensatoren mit je 100 µF werden in REIHE geschaltet. Wie groß ist die Gesamtkapazität C_ges?",
+      "options": ["200 µF", "100 µF", "50 µF", "10 µF"],
+      "correctIndex": 2,
+      "explanation": "Kondensatoren in Reihe verhalten sich wie Widerstände parallel: C_ges = 100 µF / 2 = 50 µF."
+    },
+    {
+      "id": "q-be-14",
+      "categoryId": "bauelemente",
+      "articleId": "widerstaende-farbcode",
+      "difficulty": "basis",
+      "question": "Welcher Widerstandswert verbirgt sich hinter dem SMD-Aufdruck „4R7“?",
+      "options": ["470 Ω", "47 Ω", "4,7 Ω", "4,7 kΩ"],
+      "correctIndex": 2,
+      "explanation": "Der Buchstabe R steht bei kleinen Widerstandswerten anstelle des Dezimalkommas: 4R7 = 4,7 Ω."
+    },
+    {
+      "id": "q-be-15",
+      "categoryId": "bauelemente",
+      "articleId": "spule-magnetfeld-trafo",
+      "difficulty": "fortgeschritten",
+      "question": "Was bedeutet der Fachbegriff „galvanische Trennung“ bei einem Transformator?",
+      "options": [
+        "Primär- und Sekundärseite sind nur magnetisch gekoppelt, nicht elektrisch leitend verbunden",
+        "Der Eisenkern besteht aus Kunststoff",
+        "Der Trafo erzeugt Gleichspannung",
+        "Es darf nur ein Draht angeschlossen werden"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zwischen Primär- und Sekundärwicklung gibt es keine direkte leitende Verbindung – das erhöht die Sicherheit gegen elektrischen Schlag erheblich."
     }
   ],
   "calcTemplates": [
@@ -439,6 +501,26 @@
         { "label": "Übersetzungsverhältnis", "latex": "\\ddot{u} = \\frac{N_1}{N_2} = \\frac{{{N1}}}{{{N2}}} = {{ue:2}}" },
         { "label": "Formel", "latex": "U_2 = U_1 \\cdot \\frac{N_2}{N_1}" },
         { "label": "Einsetzen", "latex": "U_2 = {{U1}} \\cdot \\frac{{{N2}}}{{{N1}}} = {{answer:2}}\\,\\text{V}" }
+      ]
+    },
+    {
+      "id": "calc-cap-reihe",
+      "categoryId": "bauelemente",
+      "articleId": "kondensator-e-feld",
+      "difficulty": "fortgeschritten",
+      "title": "Reihenschaltung zweier Kondensatoren",
+      "prompt": "Zwei Kondensatoren C₁ = {{C1}} µF und C₂ = {{C2}} µF werden in Reihe geschaltet. Berechne die Gesamtkapazität C_ges in µF.",
+      "hintLatex": "C_{\\text{ges}} = \\frac{C_1 \\cdot C_2}{C_1 + C_2}",
+      "unit": "µF",
+      "variables": {
+        "C1": { "pick": [10, 22, 47, 100, 220] },
+        "C2": { "pick": [22, 47, 100, 220, 470] }
+      },
+      "answerExpression": "(C1 * C2) / (C1 + C2)",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Formel (umgekehrt zu Widerständen!)", "latex": "C_{\\text{ges}} = \\frac{C_1 \\cdot C_2}{C_1 + C_2}" },
+        { "label": "Einsetzen", "latex": "C_{\\text{ges}} = \\frac{{{C1}} \\cdot {{C2}}}{{{C1}} + {{C2}}} = {{answer:2}}\\,\\mu\\text{F}" }
       ]
     }
   ]

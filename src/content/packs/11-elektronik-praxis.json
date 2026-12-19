@@ -1,0 +1,458 @@
+{
+  "packId": "11-elektronik-praxis",
+  "title": "Elektronik & Fehlersuche",
+  "description": "Netzteile & Gleichrichtung, Transistor & MOSFET in der Praxis, Z-Diode/Optokoppler/OPV sowie systematische Fehlersuche & Oszilloskop.",
+  "version": "1.0.0",
+  "author": "VoltWissen",
+  "categories": [
+    {
+      "id": "elektronik-praxis",
+      "title": "Elektronik & Fehlersuche",
+      "shortTitle": "Elektronik & Osz.",
+      "description": "Netzteile, MOSFET, Z-Diode, Optokoppler, OPV, Fehlersuche & Oszilloskop.",
+      "icon": "lightbulb",
+      "color": "fuchsia",
+      "order": 11
+    }
+  ],
+  "articles": [
+    {
+      "id": "netzteile-gleichrichtung",
+      "categoryId": "elektronik-praxis",
+      "title": "Netzteile, Gleichrichtung & Glättung",
+      "subtitle": "Vom 230-V-Netz zur stabilen Gleichspannung (Linear- vs. Schaltnetzteil)",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 6,
+      "tags": ["Netzteil", "Gleichrichter", "B2U", "Glättung", "Elko", "Linearregler", "7805", "Schaltnetzteil", "Restwelligkeit"],
+      "keyTakeaway": "Hinter einem Brückengleichrichter mit Glättungs-Elko entsteht im Leerlauf U_DC ≈ U_eff · √2 − 1,4 V! Linearregler verheizen Überschuss-Spannung als Wärme; Schaltnetzteile sind viel effizienter.",
+      "summary": "Aufbau des klassischen Linearnetzteils (Trafo, B2U, Glättungs-Elko, 78xx-Regler), Spannungsverlust an den Dioden und Vergleich mit modernen Schaltnetzteilen.",
+      "sections": [
+        {
+          "heading": "Brückengleichrichter mit Glättungskondensator",
+          "diagramId": "bridge-rectifier",
+          "diagramCaption": "B2U-Brückengleichrichter: 4 Dioden richten beide Halbwellen gleich, C glättet die DC-Spannung",
+          "formulas": [
+            {
+              "label": "Leerlauf-Gleichspannung nach B2U & Elko",
+              "latex": "U_{\\text{DC}} \\approx U_{\\text{eff}} \\cdot \\sqrt{2} - 1{,}4\\,\\text{V}",
+              "note": "Es leiten immer 2 Silizium-Dioden gleichzeitig (2 × 0,7 V = 1,4 V Spannungsverlust)."
+            },
+            {
+              "label": "Verlustleistung am Linearregler (z. B. 7805)",
+              "latex": "P_{\\text{V}} = (U_{\\text{ein}} - U_{\\text{aus}}) \\cdot I",
+              "note": "Beispiel: 12 V → 5 V bei 1 A erzeugt (12 − 5) · 1 = 7 W Verlustwärme!"
+            }
+          ]
+        },
+        {
+          "heading": "Linearnetzteil vs. Schaltnetzteil",
+          "table": {
+            "caption": "Gegenüberstellung der Netzteil-Prinzipien",
+            "headers": ["Eigenschaft", "Linearnetzteil (50-Hz-Trafo)", "Schaltnetzteil (SMPS)"],
+            "rows": [
+              ["Wirkungsgrad", "Niedrig (ca. 40–65 %)", "Sehr hoch (ca. 80–95 %)"],
+              ["Größe & Gewicht", "Schwer & groß (Eisentrafo)", "Sehr leicht & kompakt (Hochfrequenz-Trafo)"],
+              ["Störungen (EMV)", "Sehr sauber / kaum Störungen", "Hochfrequente Störungen → EMV-Filter nötig"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "transistor-mosfet-praxis",
+      "categoryId": "elektronik-praxis",
+      "title": "Transistor & MOSFET als Schalter",
+      "subtitle": "Basisvorwiderstand berechnen und MOSFETs sicher ansteuern",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 6,
+      "tags": ["Transistor", "NPN", "PNP", "Basisvorwiderstand", "R_B", "MOSFET", "Gate", "Pulldown", "ESD"],
+      "keyTakeaway": "Bipolartransistoren sind stromgesteuert (Basisvorwiderstand R_B Pflicht!). MOSFETs sind spannungsgesteuert (Gate hochohmig → immer Pulldown-Widerstand gegen Masse!).",
+      "summary": "Unterschied zwischen NPN-Bipolartransistor und N-Kanal-MOSFET in der Schaltpraxis, Berechnung des Basisvorwiderstands sowie ESD- und Pulldown-Regeln.",
+      "sections": [
+        {
+          "heading": "NPN-Transistor als Schalter",
+          "paragraphs": [
+            "Zwischen Basis (B) und Emitter (E) liegt eine Silizium-Diodenstrecke (U_BE ≈ 0,7 V). Daher muss der Steuerstrom I_B stets durch einen Vorwiderstand R_B begrenzt werden."
+          ],
+          "formulas": [
+            {
+              "label": "Basisvorwiderstand berechnen",
+              "latex": "R_{\\text{B}} = \\frac{U_{\\text{st}} - 0{,}7\\,\\text{V}}{I_{\\text{B}}}",
+              "note": "Damit der Transistor sicher in Sättigung schaltet, wählt man I_B meist 2–5× größer als I_C / B."
+            }
+          ]
+        },
+        {
+          "heading": "MOSFET in der Praxis",
+          "bullets": [
+            "Spannungsgesteuert über Gate-Source-Spannung U_GS: Im statischen Zustand fließt praktisch kein Gate-Strom.",
+            "Extrem geringer Einschaltwiderstand R_DS(on) (oft wenige Milliohm) → minimalste Erwärmung auch bei hohen Strömen.",
+            "Gate-Pulldown-Widerstand (z. B. 10 kΩ bis 100 kΩ nach Source/GND) verhindert ungewolltes Einschalten durch offene Leitungen beim Booten.",
+            "ESD-Gefahr: Die dünne Gate-Isolierschicht kann durch statische Aufladung (Anfassen ohne Erdungsband) sofort zerstört werden!"
+          ],
+          "callout": {
+            "variant": "tip",
+            "title": "Freilaufdiode bei Relais/Motoren nicht vergessen!",
+            "body": "Schaltet ein Transistor oder MOSFET eine Spule (Relais, Ventil, Motor), immer eine Freilaufdiode antiparallel zur Spule schalten – sonst zerstört die Induktionsspitze das Bauteil!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zdiode-optokoppler-opv",
+      "categoryId": "elektronik-praxis",
+      "title": "Z-Diode, Optokoppler & Operationsverstärker",
+      "subtitle": "Spannungsstabilisierung, galvanische Trennung und Signalverstärkung",
+      "difficulty": "pruefung",
+      "readTimeMinutes": 6,
+      "tags": ["Z-Diode", "Zenerdiode", "Optokoppler", "Galvanische Trennung", "OPV", "Operationsverstärker", "Komparator"],
+      "keyTakeaway": "Z-Dioden arbeiten in Sperrrichtung (mit Vorwiderstand!). Optokoppler übertragen Signale per Licht für sichere galvanische Trennung.",
+      "summary": "Einsatz der Zenerdiode zur Spannungsstabilisierung, Aufbau und Sicherheitsfunktion von Optokopplern sowie die wichtigsten Grundschaltungen des Operationsverstärkers (OPV).",
+      "sections": [
+        {
+          "heading": "Z-Diode (Zenerdiode)",
+          "bullets": [
+            "Wird gezielt in SPERRRICHTUNG betrieben: Ab ihrer Zenerspannung U_Z (z. B. 5,1 V oder 12 V) hält sie die Spannung nahezu konstant.",
+            "Ein Vorwiderstand R_V in Reihe ist zwingend nötig, um den Strom durch die Z-Diode zu begrenzen.",
+            "Einsatz: einfache Referenzspannung, Überspannungsschutz empfindlicher Eingänge."
+          ]
+        },
+        {
+          "heading": "Optokoppler (galvanische Trennung)",
+          "paragraphs": [
+            "Im lichtdichten Gehäuse steckt eine interne IR-LED gegenüber einem Fototransistor. So lassen sich Signale zwischen einem 230-V-Netzteil oder einer rauen 24-V-Maschinenwelt und einem empfindlichen Mikrocontroller ohne elektrische Verbindung übertragen."
+          ]
+        },
+        {
+          "heading": "Operationsverstärker (OPV)",
+          "table": {
+            "caption": "Drei wichtige OPV-Grundschaltungen",
+            "headers": ["Schaltung", "Eigenschaft", "Praxis-Einsatz"],
+            "rows": [
+              ["Komparator", "Ohne Rückkopplung: vergleicht + und − Eingang", "Schwellwertschalter (z. B. Übertemperatur-Alarm)"],
+              ["Spannungsfolger", "Ausgang direkt auf − zurückgeführt (Verstärkung = 1)", "Impedanzwandler (belastet Sensoren nicht!)"],
+              ["Nicht-inv. / Inv. Verstärker", "Verstärkung über zwei Widerstände R₁, R₂ einstellbar", "Messverstärker für kleine mV-Signale"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fehlersuche-oszilloskop",
+      "categoryId": "elektronik-praxis",
+      "title": "Systematische Fehlersuche & Oszilloskop",
+      "subtitle": "Fehler schnell einkreisen und mit dem Oszilloskop sicher messen",
+      "difficulty": "fortgeschritten",
+      "readTimeMinutes": 7,
+      "tags": ["Fehlersuche", "Oszilloskop", "Tastkopf", "Timebase", "Trigger", "PE-Masse", "Kurzschluss", "Unterbrechung"],
+      "keyTakeaway": "Masseklemme eines normalen Oszilloskops liegt fast immer auf SCHUTZLEITER (PE)! Niemals direkt an L oder N des 230-V-Netzes klemmen → Kurzschlussgefahr!",
+      "summary": "Bewährte 5-Schritte-Strategie zur Fehlersuche in Schaltungen sowie Bedienung und lebenswichtige Sicherheitsregeln am Oszilloskop.",
+      "sections": [
+        {
+          "heading": "Fehlersuche in 5 logischen Schritten",
+          "bullets": [
+            "1. Fehler genau beschreiben & Sichtprüfung (verschmorte Bauteile, ausgelöste Sicherung, lose Klemme, Geruch).",
+            "2. Versorgungsspannung zuerst messen! (Kommen 230 V bzw. 24 V überhaupt stabil an?)",
+            "3. Halbierungsmethode (Signalweg in der Mitte teilen): So findest du in wenigen Messungen die defekte Baugruppe.",
+            "4. Spannung vs. Durchgang deuten: Volle Spannung über einem Schalter → Schalter ist OFFEN! 0 V über einer Sicherung → Sicherung ist HEIL!",
+            "5. Ursache beheben (nicht nur Sicherung tauschen, sondern prüfen, warum sie gefallen ist!)."
+          ]
+        },
+        {
+          "heading": "Oszilloskop sicher bedienen",
+          "bullets": [
+            "Y-Achse (V/Div): Vertikale Ablenkung (Spannung pro Kästchen).",
+            "X-Achse (s/Div bzw. ms/Div): Zeitbasis (Zeit pro Kästchen) → Periodendauer T ablesen, f = 1 / T berechnen.",
+            "Trigger: Hält ein periodisches Signal ruhig auf dem Bildschirm fest.",
+            "10:1 Tastkopf: Verringert die kapazitive Belastung der Schaltung (hoher Eingangswiderstand 10 MΩ) und erhöht die zulässige Messspannung."
+          ],
+          "callout": {
+            "variant": "warning",
+            "title": "Lebens- & Gerätegefahr: PE-Masseklemme!",
+            "body": "Die kleine Krokodil-Masseklemme eines Tisch-Oszilloskops ist leitend mit dem Schutzleiter PE verbunden. Klemmt man sie an ein Potential gegenüber Erde (z. B. Primärseite eines Schaltnetzteils / 230-V-Phase), entsteht sofort ein heftiger Kurzschluss! Für Netzmessungen nur Differenzial-Tastköpfe oder voll isolierte Hand-Oszilloskope verwenden."
+          }
+        }
+      ]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-ep-01",
+      "categoryId": "elektronik-praxis",
+      "articleId": "netzteile-gleichrichtung",
+      "difficulty": "fortgeschritten",
+      "question": "Welche ungefähre Leerlauf-Gleichspannung entsteht hinter einem B2U-Brückengleichrichter mit Glättungskondensator an einem 12-V-AC-Trafo?",
+      "options": ["ca. 10,6 V DC", "ca. 12,0 V DC", "ca. 15,6 V DC", "ca. 24,0 V DC"],
+      "correctIndex": 2,
+      "explanation": "U_DC ≈ 12 V · √2 − 1,4 V ≈ 17,0 V − 1,4 V ≈ 15,6 V DC."
+    },
+    {
+      "id": "q-ep-02",
+      "categoryId": "elektronik-praxis",
+      "articleId": "netzteile-gleichrichtung",
+      "difficulty": "basis",
+      "question": "Wie viel Verlustleistung entsteht an einem Linearspannungsregler (7805), der 12 V auf 5 V bei 1 A Strom herunterregelt?",
+      "options": ["2 W", "5 W", "7 W", "12 W"],
+      "correctIndex": 2,
+      "explanation": "P_V = (U_ein − U_aus) · I = (12 V − 5 V) · 1 A = 7 W reine Abwärme!"
+    },
+    {
+      "id": "q-ep-03",
+      "categoryId": "elektronik-praxis",
+      "articleId": "netzteile-gleichrichtung",
+      "difficulty": "basis",
+      "question": "Was ist der größte Vorteil eines Schaltnetzteils gegenüber einem klassischen Linearnetzteil?",
+      "options": [
+        "Es enthält keinerlei Kondensatoren",
+        "Deutlich höherer Wirkungsgrad und sehr kompaktes, leichtes Bauvolumen",
+        "Es funktioniert ohne Halbleiter",
+        "Es erzeugt niemals EMV-Störungen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Durch hochfrequentes Schalten kann der Transformator winzig klein sein und der Wirkungsgrad steigt auf 80–95 %."
+    },
+    {
+      "id": "q-ep-04",
+      "categoryId": "elektronik-praxis",
+      "articleId": "transistor-mosfet-praxis",
+      "difficulty": "basis",
+      "question": "Wie wird ein N-Kanal-MOSFET im Vergleich zu einem Bipolartransistor angesteuert?",
+      "options": [
+        "Über einen hohen Dauerstrom ins Gate",
+        "Spannungsgesteuert (Gate-Source-Spannung U_GS, praktisch kein statischer Steuerstrom)",
+        "Über Wechselstrom am Drain",
+        "Per Magnetfeld"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Gate ist elektrisch isoliert – der MOSFET wird praktisch leistungslos über die Spannung U_GS eingeschaltet."
+    },
+    {
+      "id": "q-ep-05",
+      "categoryId": "elektronik-praxis",
+      "articleId": "transistor-mosfet-praxis",
+      "difficulty": "fortgeschritten",
+      "question": "Wozu dient ein Pulldown-Widerstand (z. B. 10 kΩ) zwischen Gate und Source (GND) bei einem MOSFET?",
+      "options": [
+        "Zur Helligkeitsregelung",
+        "Er verhindert ein undefiniertes, ungewolltes Einschalten bei offenem Steuerpin",
+        "Er verdoppelt die Ausgangsspannung",
+        "Er ersetzt die Sicherung"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ohne Pulldown könnte ein hochohmiges, offenes Gate Störladungen einfangen und den MOSFET unkontrolliert durchschalten."
+    },
+    {
+      "id": "q-ep-06",
+      "categoryId": "elektronik-praxis",
+      "articleId": "transistor-mosfet-praxis",
+      "difficulty": "basis",
+      "question": "Welche ungefähre Spannung fällt an der Basis-Emitter-Strecke (U_BE) eines leitenden Silizium-NPN-Transistors ab?",
+      "options": ["ca. 0,0 V", "ca. 0,7 V", "ca. 3,3 V", "ca. 5,0 V"],
+      "correctIndex": 1,
+      "explanation": "Die Basis-Emitter-Strecke verhält sich wie eine Silizium-Diode: U_BE ≈ 0,7 V."
+    },
+    {
+      "id": "q-ep-07",
+      "categoryId": "elektronik-praxis",
+      "articleId": "zdiode-optokoppler-opv",
+      "difficulty": "basis",
+      "question": "In welcher Betriebsrichtung wird eine Z-Diode zur Spannungsstabilisierung eingesetzt?",
+      "options": [
+        "Immer in Durchlassrichtung",
+        "In Sperrrichtung (mit Vorwiderstand in Reihe)",
+        "Ohne Vorwiderstand direkt an 230 V",
+        "Nur im Wechselstrombetrieb"
+      ],
+      "correctIndex": 1,
+      "explanation": "In Sperrrichtung bricht die Z-Diode gezielt bei ihrer Zenerspannung U_Z durch und klemmt die Spannung konstant."
+    },
+    {
+      "id": "q-ep-08",
+      "categoryId": "elektronik-praxis",
+      "articleId": "zdiode-optokoppler-opv",
+      "difficulty": "basis",
+      "question": "Welche zentrale Eigenschaft bietet ein Optokoppler?",
+      "options": [
+        "Er speichert große Energiemengen",
+        "Galvanische Trennung zwischen Eingangs- und Ausgangskreis durch Lichtübertragung",
+        "Er verstärkt Drehstrommotoren direkt",
+        "Er misst die Luftfeuchtigkeit"
+      ],
+      "correctIndex": 1,
+      "explanation": "LED und Fototransistor sind nur optisch gekoppelt – die beiden Stromkreise können völlig unterschiedliche Potentiale haben."
+    },
+    {
+      "id": "q-ep-09",
+      "categoryId": "elektronik-praxis",
+      "articleId": "zdiode-optokoppler-opv",
+      "difficulty": "fortgeschritten",
+      "question": "Wie nennt man eine OPV-Schaltung, bei der der Ausgang direkt auf den invertierenden Eingang (−) zurückgeführt wird?",
+      "options": ["Komparator", "Spannungsfolger (Impedanzwandler)", "Gleichrichter", "Oszillator"],
+      "correctIndex": 1,
+      "explanation": "Der Spannungsfolger hat eine Spannungsverstärkung von genau 1, belastet aber die hochohmige Signalquelle praktisch nicht."
+    },
+    {
+      "id": "q-ep-10",
+      "categoryId": "elektronik-praxis",
+      "articleId": "fehlersuche-oszilloskop",
+      "difficulty": "pruefung",
+      "question": "Du misst an einer geschlossenen 230-V-Steuerung über einer Feinsicherung genau 230 V. Was bedeutet das?",
+      "options": [
+        "Die Sicherung ist in Ordnung",
+        "Die Sicherung ist durchgebrannt (Unterbrechung!)",
+        "Die Stromversorgung ist ausgeschaltet",
+        "Das Multimeter ist defekt"
+      ],
+      "correctIndex": 1,
+      "explanation": "An einer intakten Sicherung (R ≈ 0 Ω) liegen ca. 0 V an. Misst man die volle Quellspannung darüber, ist der Strompfad genau dort unterbrochen!"
+    },
+    {
+      "id": "q-ep-11",
+      "categoryId": "elektronik-praxis",
+      "articleId": "fehlersuche-oszilloskop",
+      "difficulty": "pruefung",
+      "question": "Warum ist das Anklemmen der Massekrokoklemme eines normalen Tisch-Oszilloskops an ein 230-V-Netzpotential extrem gefährlich?",
+      "options": [
+        "Weil der Bildschirm sonst zu hell wird",
+        "Weil die Masseklemme meist direkt mit dem Schutzleiter (PE) verbunden ist → sofortiger Kurzschluss!",
+        "Weil ein Tastkopf nur Gleichspannung verträgt",
+        "Weil das Kabel zu kurz ist"
+      ],
+      "correctIndex": 1,
+      "explanation": "Schließt man PE-Masse an L (oder N unter Last) an, entsteht ein satter Erdkurzschluss über Tastkopf und Messgerät."
+    },
+    {
+      "id": "q-ep-12",
+      "categoryId": "elektronik-praxis",
+      "articleId": "fehlersuche-oszilloskop",
+      "difficulty": "basis",
+      "question": "Wozu dient der Trigger bei einem Oszilloskop?",
+      "options": [
+        "Zum Einstellen der Hintergrundbeleuchtung",
+        "Zum Stabilisieren/Einfrieren eines periodischen Signals auf dem Bildschirm",
+        "Zum Laden des internen Akkus",
+        "Zum Erhöhen des Stroms"
+      ],
+      "correctIndex": 1,
+      "explanation": "Der Trigger startet den horizontalen Zeitdurchlauf immer bei derselben Signalflanke und Spannungsschwelle."
+    },
+    {
+      "id": "q-ep-13",
+      "categoryId": "elektronik-praxis",
+      "articleId": "fehlersuche-oszilloskop",
+      "difficulty": "fortgeschritten",
+      "question": "Auf dem Oszilloskop erstreckt sich eine volle Periode eines Signals über 4 Kästchen (Divs) bei einer Zeitbasis von 5 ms/Div. Wie groß ist die Frequenz f?",
+      "options": ["20 Hz", "50 Hz", "100 Hz", "200 Hz"],
+      "correctIndex": 1,
+      "explanation": "T = 4 · 5 ms = 20 ms = 0,02 s → f = 1 / 0,02 s = 50 Hz."
+    },
+    {
+      "id": "q-ep-14",
+      "categoryId": "elektronik-praxis",
+      "articleId": "transistor-mosfet-praxis",
+      "difficulty": "fortgeschritten",
+      "question": "Warum sind MOSFETs beim Handling besonders ESD-empfindlich?",
+      "options": [
+        "Weil ihr Gehäuse aus Papier ist",
+        "Weil die ultradünne Isolierschicht unter dem Gate schon durch statische Entladungen durchschlagen kann",
+        "Weil sie sehr heiß werden im Lager",
+        "Weil sie magnetisch sind"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die dünne Siliziumdioxid-Isolierschicht verträgt nur geringe Gate-Spannungen (oft ±20 V) – statische Entladungen erreichen leicht tausende Volt."
+    },
+    {
+      "id": "q-ep-15",
+      "categoryId": "elektronik-praxis",
+      "articleId": "netzteile-gleichrichtung",
+      "difficulty": "fortgeschritten",
+      "question": "Was passiert, wenn bei einem Gleichrichternetzteil der Glättungskondensator komplett ausgetrocknet (kapazitätslos) ist?",
+      "options": [
+        "Die Ausgangsspannung steigt auf das Doppelte",
+        "Hohe Restwelligkeit / Brummen (100-Hz-Pulsspannung statt glatter DC)",
+        "Das Netzteil verwandelt sich in einen Transformator",
+        "Kein Unterschied messbar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bei B2U (beide Halbwellen bei 50 Hz) entstehen 100 Pulse pro Sekunde – ohne ausreichende Glättung bricht die Spannung zwischen den Spitzen stark ein."
+    }
+  ],
+  "calcTemplates": [
+    {
+      "id": "calc-linearregler-pv",
+      "categoryId": "elektronik-praxis",
+      "articleId": "netzteile-gleichrichtung",
+      "difficulty": "basis",
+      "title": "Verlustleistung am Linearspannungsregler",
+      "prompt": "Ein Linearspannungsregler regelt eine Eingangsspannung von U_ein = {{U_ein}} V auf U_aus = {{U_aus}} V herunter. Der Verbraucher zieht einen Strom von I = {{I_mA}} mA. Berechne die Verlustleistung P_V (Wärme) in Watt.",
+      "hintLatex": "P_{\\text{V}} = (U_{\\text{ein}} - U_{\\text{aus}}) \\cdot I",
+      "unit": "W",
+      "variables": {
+        "U_ein": { "pick": [9, 12, 15, 18, 24] },
+        "U_aus": { "pick": [3.3, 5, 9, 12] },
+        "I_mA": { "pick": [100, 200, 350, 500, 750, 1000] }
+      },
+      "derived": {
+        "U_diff": "U_ein - U_aus",
+        "I_A": "I_mA / 1000"
+      },
+      "constraints": ["U_diff >= 2"],
+      "answerExpression": "U_diff * I_A",
+      "answerDecimals": 2,
+      "steps": [
+        { "label": "Spannungsdifferenz", "text": "U_diff = {{U_ein}} − {{U_aus}} = {{U_diff:1}} V" },
+        { "label": "Strom in Ampere", "text": "I = {{I_mA}} mA = {{I_A:3}} A" },
+        { "label": "Verlustleistung", "latex": "P_{\\text{V}} = {{U_diff:1}}\\,\\text{V} \\cdot {{I_A:3}}\\,\\text{A} = {{answer:2}}\\,\\text{W}" }
+      ]
+    },
+    {
+      "id": "calc-transistor-rb",
+      "categoryId": "elektronik-praxis",
+      "articleId": "transistor-mosfet-praxis",
+      "difficulty": "fortgeschritten",
+      "title": "Basisvorwiderstand R_B berechnen",
+      "prompt": "Ein NPN-Transistor (U_BE = 0,7 V) wird von einer Steuerspannung U_st = {{U_st}} V angesteuert. Es soll ein Basisstrom von I_B = {{I_B_mA}} mA fließen. Berechne den benötigten Basisvorwiderstand R_B in Ω.",
+      "hintLatex": "R_{\\text{B}} = \\frac{U_{\\text{st}} - 0{,}7\\,\\text{V}}{I_{\\text{B}}}",
+      "unit": "Ω",
+      "variables": {
+        "U_st": { "pick": [3.3, 5, 12, 24] },
+        "I_B_mA": { "pick": [1, 2, 4, 5, 8, 10] }
+      },
+      "derived": {
+        "U_r": "U_st - 0.7",
+        "I_A": "I_B_mA / 1000"
+      },
+      "answerExpression": "U_r / I_A",
+      "answerDecimals": 0,
+      "steps": [
+        { "label": "Spannung an R_B", "text": "U_RB = {{U_st}} V − 0,7 V = {{U_r:1}} V" },
+        { "label": "Strom in Ampere", "text": "I_B = {{I_B_mA}} mA = {{I_A:3}} A" },
+        { "label": "Basisvorwiderstand", "latex": "R_{\\text{B}} = \\frac{{{U_r:1}}\\,\\text{V}}{{{I_A:3}}\\,\\text{A}} = {{answer:0}}\\,\\Omega" }
+      ]
+    },
+    {
+      "id": "calc-oszi-frequenz",
+      "categoryId": "elektronik-praxis",
+      "articleId": "fehlersuche-oszilloskop",
+      "difficulty": "fortgeschritten",
+      "title": "Frequenz vom Oszilloskop ablesen",
+      "prompt": "Auf dem Oszilloskop dauert eine volle Periodenschwingung genau {{divs}} Kästchen (Div). Die Zeitbasis steht auf {{tb_ms}} ms/Div. Berechne die Frequenz f in Hertz (Hz).",
+      "hintLatex": "T = \\text{Div} \\cdot \\text{Zeitbasis} \\qquad f = \\frac{1}{T}",
+      "unit": "Hz",
+      "variables": {
+        "divs": { "pick": [2, 2.5, 4, 5, 8] },
+        "tb_ms": { "pick": [0.5, 1, 2, 5, 10] }
+      },
+      "derived": {
+        "T_ms": "divs * tb_ms",
+        "T_s": "T_ms / 1000"
+      },
+      "answerExpression": "1 / T_s",
+      "answerDecimals": 1,
+      "steps": [
+        { "label": "Periodendauer ablesen", "text": "T = {{divs}} × {{tb_ms}} ms = {{T_ms:2}} ms = {{T_s:4}} s" },
+        { "label": "Frequenz berechnen", "latex": "f = \\frac{1}{{{T_s:4}}\\,\\text{s}} = {{answer:1}}\\,\\text{Hz}" }
+      ]
+    }
+  ]
+}

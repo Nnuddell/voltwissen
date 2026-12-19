@@ -553,6 +553,164 @@ export const FORMULA_SYMBOLS: FormulaSymbolItem[] = [
     example: '1,0 MΩ = 1 000 000 Ω',
     articleId: 'strom-spannung-widerstand',
   },
+
+  // Erweiterte Formelzeichen (Motoren, Installation, Licht, Elektronik)
+  {
+    id: 'n_s',
+    symbol: 'n_s',
+    latex: 'n_{\\text{s}}',
+    name: 'Synchrondrehzahl (Drehfeld)',
+    unit: 'min⁻¹ (U/min)',
+    group: 'wechselstrom',
+    explanation:
+      'Drehzahl des magnetischen Drehfelds im Stator eines Drehstrommotors (n_s = 60 · f / p).',
+    example: '4-poliger Motor (p = 2) bei 50 Hz → n_s = 1 500 min⁻¹',
+    articleId: 'drehstrom-asynchronmotor',
+  },
+  {
+    id: 'n_speed',
+    symbol: 'n',
+    latex: 'n',
+    name: 'Nenndrehzahl',
+    unit: 'min⁻¹ (U/min)',
+    group: 'wechselstrom',
+    explanation:
+      'Tatsächliche Drehzahl der Motorwelle unter Nennlast. Beim Asynchronmotor stets etwas kleiner als n_s.',
+    example: 'n_s = 1 500 min⁻¹, n = 1 440 min⁻¹',
+    articleId: 'drehstrom-asynchronmotor',
+  },
+  {
+    id: 'p_poles',
+    symbol: 'p',
+    latex: 'p',
+    name: 'Polpaarzahl',
+    unit: 'ohne Einheit',
+    group: 'wechselstrom',
+    explanation:
+      'Anzahl der magnetischen Polpaare (Nord + Süd) je Wicklung im Stator. Polzahl = 2 · p.',
+    example: '2-polig: p = 1 (3 000 min⁻¹); 4-polig: p = 2 (1 500 min⁻¹)',
+    articleId: 'drehstrom-asynchronmotor',
+  },
+  {
+    id: 's_slip',
+    symbol: 's',
+    latex: 's',
+    name: 'Schlupf',
+    unit: '% oder ohne Einheit',
+    group: 'wechselstrom',
+    explanation:
+      'Drehzahldifferenz zwischen Drehfeld und Läufer bezogen auf n_s: s = (n_s − n) / n_s.',
+    example: 'Typisch bei Drehstrom-Asynchronmotoren: 2 % bis 5 %',
+    articleId: 'drehstrom-asynchronmotor',
+  },
+  {
+    id: 'M_torque',
+    symbol: 'M',
+    latex: 'M',
+    name: 'Drehmoment',
+    unit: 'Newtonmeter (N·m)',
+    group: 'wechselstrom',
+    explanation:
+      'Drehkraft an der Motorwelle. Faustformel: M = P_kW · 9 550 / n.',
+    example: '3 kW bei 1 450 min⁻¹ → M ≈ 19,8 N·m',
+    articleId: 'drehstrom-asynchronmotor',
+  },
+  {
+    id: 'I_Z',
+    symbol: 'I_Z',
+    latex: 'I_{\\text{Z}}',
+    name: 'Zulässige Strombelastbarkeit',
+    unit: 'Ampere (A)',
+    group: 'sicherheit',
+    explanation:
+      'Maximaler Dauerstrom, den eine Leitung unter den realen Verlegebedingungen (Temperatur, Häufung) tragen darf.',
+    example: 'Schutzbedingung: I_B ≤ I_N ≤ I_Z',
+    articleId: 'verlegearten-strombelastbarkeit',
+  },
+  {
+    id: 'I_B_cur',
+    symbol: 'I_B',
+    latex: 'I_{\\text{B}}',
+    name: 'Betriebsstrom / Basisstrom',
+    unit: 'A bzw. mA',
+    group: 'sicherheit',
+    explanation:
+      'In der Installation der tatsächliche Strom der angeschlossenen Verbraucher; bei Transistoren der kleine Steuerstrom an der Basis.',
+    example: 'Leitungsauslegung: I_B ≤ I_N ≤ I_Z',
+    articleId: 'verlegearten-strombelastbarkeit',
+  },
+  {
+    id: 'Phi_light',
+    symbol: 'Φ',
+    latex: '\\Phi',
+    name: 'Lichtstrom (großes Phi)',
+    unit: 'Lumen (lm)',
+    group: 'einheiten',
+    explanation:
+      'Gesamte sichtbare Lichtmenge, die eine Lichtquelle in alle Richtungen abgibt.',
+    example: 'Moderne LED-Lampe (10 W) liefert ca. 800–1 000 lm',
+    articleId: 'lichttechnik-beleuchtung',
+  },
+  {
+    id: 'E_lux',
+    symbol: 'E',
+    latex: 'E',
+    name: 'Beleuchtungsstärke',
+    unit: 'Lux (lx = lm/m²)',
+    group: 'einheiten',
+    explanation:
+      'Lichtstrom, der pro Quadratmeter auf eine Fläche trifft (E = Φ / A).',
+    example: 'Büroarbeitsplatz: 500 lx; Flur: 100 lx; Werkstatt: 500–750 lx',
+    articleId: 'lichttechnik-beleuchtung',
+  },
+  {
+    id: 'eta_light',
+    symbol: 'η_L',
+    latex: '\\eta_{\\text{L}}',
+    name: 'Lichtausbeute',
+    unit: 'lm/W',
+    group: 'einheiten',
+    explanation:
+      'Effizienz einer Lampe: abgegebener Lichtstrom pro aufgenommener elektrischer Leistung.',
+    example: 'Glühlampe ≈ 12 lm/W; LED ≈ 100–150 lm/W',
+    articleId: 'lichttechnik-beleuchtung',
+  },
+  {
+    id: 'U_Z',
+    symbol: 'U_Z',
+    latex: 'U_{\\text{Z}}',
+    name: 'Zenerspannung',
+    unit: 'Volt (V)',
+    group: 'bauelemente',
+    explanation:
+      'Spannung, bei der eine Z-Diode in Sperrrichtung kontrolliert durchbricht und die Spannung stabil hält.',
+    example: 'Typische Werte: 3,3 V, 5,1 V, 12 V',
+    articleId: 'zdiode-optokoppler-opv',
+  },
+  {
+    id: 'Q_ah',
+    symbol: 'Q (Ah)',
+    latex: 'Q_{\\text{Ah}}',
+    name: 'Akkukapazität',
+    unit: 'Amperestunde (Ah)',
+    group: 'bauelemente',
+    explanation:
+      'Entnehmbare Ladungsmenge eines Akkus (z. B. 5 Ah = 1 h lang 5 A). Energiegehalt: E = U · Q_Ah (in Wh).',
+    example: '18 V · 5 Ah = 90 Wh',
+    articleId: 'akkus-batterien',
+  },
+  {
+    id: 'R_B',
+    symbol: 'R_B',
+    latex: 'R_{\\text{B}}',
+    name: 'Basisvorwiderstand',
+    unit: 'Ohm (Ω / kΩ)',
+    group: 'bauelemente',
+    explanation:
+      'Begrenzt den Basisstrom I_B eines Bipolartransistors auf einen sicheren Wert (R_B = (U_st − 0,7 V) / I_B).',
+    example: 'Bei 5 V Steuerung und I_B = 4,3 mA → R_B = 1 kΩ',
+    articleId: 'transistor-mosfet-praxis',
+  },
 ];
 
 export type CircuitSymbolId =
@@ -573,7 +731,13 @@ export type CircuitSymbolId =
   | 'contactor-coil'
   | 'transformer'
   | 'motor'
-  | 'ground-pe';
+  | 'ground-pe'
+  | 'zener-diode'
+  | 'transistor-npn'
+  | 'mosfet'
+  | 'opamp'
+  | 'pushbutton-no'
+  | 'surge-protector';
 
 export type CircuitSymbolGroup = 'passiv' | 'halbleiter' | 'schalter' | 'schutz' | 'antrieb';
 
@@ -801,6 +965,77 @@ export const CIRCUIT_SYMBOLS: CircuitSymbolItem[] = [
     examTip: 'Grün-Gelb darf ausschließlich für PE bzw. PEN verwendet werden!',
     articleId: 'netzformen-aderfarben',
   },
+  {
+    id: 'zener-diode',
+    name: 'Z-Diode (Zenerdiode)',
+    shortName: 'Z-Diode',
+    codeLetter: 'V',
+    group: 'halbleiter',
+    terminals: 'Betrieb in Sperrrichtung',
+    explanation:
+      'Spezielle Diode zur Spannungsstabilisierung oder Überspannungsbegrenzung. Erkennbar am abgewinkelten Kathodenbalken.',
+    examTip: 'Immer mit Vorwiderstand in Reihe betreiben!',
+    articleId: 'zdiode-optokoppler-opv',
+  },
+  {
+    id: 'transistor-npn',
+    name: 'Bipolartransistor (NPN)',
+    shortName: 'Transistor NPN',
+    codeLetter: 'V / Q',
+    group: 'halbleiter',
+    terminals: 'Basis (B), Kollektor (C), Emitter (E)',
+    explanation:
+      'Ein kleiner Basisstrom I_B steuert einen großen Strom I_C vom Kollektor zum Emitter (Pfeil zeigt beim NPN „nicht rein“ → nach außen).',
+    examTip: 'Merkspruch NPN = „Nicht Pfeil rein“; PNP = „Pfeil rein“.',
+    articleId: 'transistor-mosfet-praxis',
+  },
+  {
+    id: 'mosfet',
+    name: 'MOSFET (N-Kanal)',
+    shortName: 'MOSFET',
+    codeLetter: 'V / Q',
+    group: 'halbleiter',
+    terminals: 'Gate (G), Drain (D), Source (S)',
+    explanation:
+      'Spannungsgesteuerter Leistungsschalter (fast kein Steuerstrom nötig). Extrem niedriger Einschaltwiderstand R_DS(on).',
+    examTip: 'Gate nie offen lassen (Pulldown-Widerstand!) und ESD-Schutz beachten.',
+    articleId: 'transistor-mosfet-praxis',
+  },
+  {
+    id: 'opamp',
+    name: 'Operationsverstärker (OPV)',
+    shortName: 'OPV',
+    codeLetter: 'N',
+    group: 'halbleiter',
+    terminals: '+ (nicht inv.), − (inv.), Out',
+    explanation:
+      'Differenzverstärker mit extrem hoher Leerlaufverstärkung. Dient als Komparator, Spannungsfolger oder Messverstärker.',
+    articleId: 'zdiode-optokoppler-opv',
+  },
+  {
+    id: 'pushbutton-no',
+    name: 'Taster (Schließer, tastend)',
+    shortName: 'Taster (NO)',
+    codeLetter: 'S',
+    group: 'schalter',
+    terminals: '13 – 14',
+    explanation:
+      'Schließt nur so lange, wie er gedrückt wird (Federrückstellung). Typisch für EIN-Taster in Schützschaltungen und Stromstoßschaltungen.',
+    examTip: 'Erkennbar an der gestrichelten Betätigungslinie mit kleinem Druckknopf-Bügel.',
+    articleId: 'schuetzschaltungen-verriegelung',
+  },
+  {
+    id: 'surge-protector',
+    name: 'Überspannungsschutzgerät (SPD)',
+    shortName: 'SPD (Ü-Schutz)',
+    codeLetter: 'F',
+    group: 'schutz',
+    terminals: 'L/N → PE / PAS',
+    explanation:
+      'Leitet gefährliche Überspannungen (Blitz / Schalthandlungen) blitzschnell gegen Erde ab. Typ 1 (Blitz), Typ 2 (Verteilung), Typ 3 (Gerät).',
+    examTip: 'Seit VDE 0100-443 in Neuanlagen im Zählerschrank Pflicht!',
+    articleId: 'installationszonen-erdung-spd',
+  },
 ];
 
 const SYMBOL_BY_ID = new Map<string, FormulaSymbolItem>(
@@ -831,6 +1066,14 @@ const SPECIFIC_LATEX_PATTERNS: Array<{ id: string; regex: RegExp }> = [
   { id: 'R_iso', regex: /R_\{\\text\{iso\}\}|R_iso\b/ },
   { id: 'R_PE', regex: /R_\{\\text\{PE\}\}|R_PE\b/ },
   { id: 'I_K', regex: /I_\{\\text\{K\}\}|I_K\b/ },
+  { id: 'n_s', regex: /n_\{\\text\{s\}\}|n_s\b/ },
+  { id: 'I_Z', regex: /I_\{\\text\{Z\}\}|I_Z\b/ },
+  { id: 'I_B_cur', regex: /I_\{\\text\{B\}\}|I_B\b/ },
+  { id: 'Phi_light', regex: /\\Phi/ },
+  { id: 'eta_light', regex: /\\eta_\{\\text\{L\}\}/ },
+  { id: 'U_Z', regex: /U_\{\\text\{Z\}\}|U_Z\b/ },
+  { id: 'Q_ah', regex: /Q_\{\\text\{Ah\}\}|Q_Ah\b/ },
+  { id: 'R_B', regex: /R_\{\\text\{B\}\}|R_B\b/ },
 ];
 
 const SINGLE_LETTER_VARS: Array<{ id: string; letter: string }> = [
@@ -849,6 +1092,11 @@ const SINGLE_LETTER_VARS: Array<{ id: string; letter: string }> = [
   { id: 'S', letter: 'S' },
   { id: 'A_area', letter: 'A' },
   { id: 'l_len', letter: 'l' },
+  { id: 'n_speed', letter: 'n' },
+  { id: 'p_poles', letter: 'p' },
+  { id: 's_slip', letter: 's' },
+  { id: 'M_torque', letter: 'M' },
+  { id: 'E_lux', letter: 'E' },
 ];
 
 function stripLatexForVariables(latex: string): string {
@@ -861,7 +1109,7 @@ function stripLatexForVariables(latex: string): string {
     .replace(/\\hat\{U\}/g, ' ')
     .replace(/\\Delta\s*U/g, ' ')
     .replace(/I_\{\\Delta\s*N\}/g, ' ')
-    .replace(/X_\{[^}]*\}|P_\{[^}]*\}|R_\{[^}]*\}|U_\{[^}]*\}|Z_\{[^}]*\}|I_\{[^}]*\}/g, ' ')
+    .replace(/X_\{[^}]*\}|P_\{[^}]*\}|R_\{[^}]*\}|U_\{[^}]*\}|Z_\{[^}]*\}|I_\{[^}]*\}|n_\{[^}]*\}|Q_\{[^}]*\}|\\eta_\{[^}]*\}/g, ' ')
     // Remove subscripts like _L, _S, _V, _K, _1
     .replace(/_[A-Za-z0-9]+/g, ' ')
     // Remove remaining LaTeX command names like \frac, \cdot, \sqrt
@@ -930,6 +1178,13 @@ const PLAIN_TEXT_MARKERS: Array<{ id: string; regex: RegExp }> = [
   { id: 'R_iso', regex: /\bR_iso\b/ },
   { id: 'R_PE', regex: /\bR_PE\b/ },
   { id: 'I_K', regex: /\bI_K\b/ },
+  { id: 'n_s', regex: /\bn_s\b/ },
+  { id: 'I_Z', regex: /\bI_Z\b/ },
+  { id: 'I_B_cur', regex: /\bI_B\b/ },
+  { id: 'Phi_light', regex: /Φ/ },
+  { id: 'U_Z', regex: /\bU_Z\b/ },
+  { id: 'Q_ah', regex: /\bQ_Ah\b/ },
+  { id: 'R_B', regex: /\bR_B\b/ },
 ];
 
 export function detectFormulaSymbolsInArticle(article: Article): FormulaSymbolItem[] {

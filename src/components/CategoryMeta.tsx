@@ -1,11 +1,14 @@
 import {
   Activity,
   BookOpen,
+  Cog,
   Cpu,
   Gauge,
   GitBranch,
+  Home,
   Lightbulb,
   ShieldCheck,
+  Sun,
   Wrench,
   Zap,
 } from 'lucide-react';
@@ -35,6 +38,12 @@ export function CategoryIcon({
       return <Wrench className={className} />;
     case 'lightbulb':
       return <Lightbulb className={className} />;
+    case 'cog':
+      return <Cog className={className} />;
+    case 'home':
+      return <Home className={className} />;
+    case 'sun':
+      return <Sun className={className} />;
     case 'book-open':
     default:
       return <BookOpen className={className} />;
@@ -100,6 +109,27 @@ export const CATEGORY_COLOR_CLASSES: Record<
     bar: 'bg-orange-500 dark:bg-orange-400',
     border: 'border-orange-200 dark:border-orange-800/60',
     badge: 'bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300',
+  },
+  teal: {
+    bg: 'bg-teal-500/12 dark:bg-teal-400/15',
+    text: 'text-teal-600 dark:text-teal-400',
+    bar: 'bg-teal-500 dark:bg-teal-400',
+    border: 'border-teal-200 dark:border-teal-800/60',
+    badge: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300',
+  },
+  lime: {
+    bg: 'bg-lime-500/12 dark:bg-lime-400/15',
+    text: 'text-lime-700 dark:text-lime-400',
+    bar: 'bg-lime-500 dark:bg-lime-400',
+    border: 'border-lime-200 dark:border-lime-800/60',
+    badge: 'bg-lime-100 text-lime-800 dark:bg-lime-900/50 dark:text-lime-300',
+  },
+  fuchsia: {
+    bg: 'bg-fuchsia-500/12 dark:bg-fuchsia-400/15',
+    text: 'text-fuchsia-600 dark:text-fuchsia-400',
+    bar: 'bg-fuchsia-500 dark:bg-fuchsia-400',
+    border: 'border-fuchsia-200 dark:border-fuchsia-800/60',
+    badge: 'bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/50 dark:text-fuchsia-300',
   },
 };
 
